@@ -1,0 +1,28 @@
+concurrency:
+  cancel-in-progress: true
+  group: ${{ forge.ref }}-${{ forge.workflow }}
+
+jobs:
+  check:
+    container:
+      image: git.zarantonello.dev/university/parallel-deliverable-ci:v2026.12.1.1
+    name: Checks
+    runs-on: srv-home
+    steps:
+      - name: Clone the repository
+        run: |
+          git clone --filter=blob:none --no-checkout https://${{ forge.token }}:x-oauth-basic@git.zarantonello.dev/${{ forge.repository }} ${{ forge.workspace }};
+          git checkout --quiet ${{ forge.sha }};
+      - name: Run clang-format
+        run: make clang-format/check
+      - name: Run clang-tidy
+        run: make clang-tidy/check
+      - name: Run compiler checks
+        run: make build-debug
+
+name: check.yaml
+
+"on":
+  pull_request:
+    branches:
+      - main

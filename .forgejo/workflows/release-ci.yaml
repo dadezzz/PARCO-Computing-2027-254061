@@ -1,0 +1,43 @@
+concurrency:
+  cancel-in-progress: true
+  group: ${{ forge.ref }}-${{ forge.workflow }}
+
+jobs:
+  release:
+    container:
+      image: git.zarantonello.dev/infra/ci-semantic-release:v2026.11.25.1@sha256:a6bc213b378fac218395dc351e16f29a29f7b5c6cea3000bf725d884964dbe3b
+    name: Generate next CI release tag
+    runs-on: srv-generic
+    steps:
+      - name: Clone the repository
+        run: |
+          git clone --filter=blob:none --no-checkout https://${{ secrets.CI_BOT_TOKEN }}:x-oauth-basic@git.zarantonello.dev/${{ forge.repository }} ${{ forge.workspace }};
+          git checkout --quiet ${{ forge.sha }};
+      - name: Generate and push the tag
+        run: |
+          git config --global user.name "CI [bot]"
+          git config --global user.email "ci-bot@git.zarantonello.dev"
+
+          DATE=$(date -u +'%Y.%m.%d')
+          PREV_TAG=$(git tag -l "ci-v${DATE}.*" | sort -V | tail -n1)
+
+          if [ -z "$PREV_TAG" ]; then
+            REVISION=1
+          else
+            REVISION=$(( ${PREV_TAG##*.} + 1 ))
+          fi
+
+          NEW_TAG="ci-v${DATE}.${REVISION}"
+
+          git tag "$NEW_TAG"
+          git push origin "$NEW_TAG"
+
+name: release-ci.yaml
+
+"on":
+  push:
+    branches:
+      - main
+    paths:
+      - ci.Dockerfile
+  workflow_dispatch: {}

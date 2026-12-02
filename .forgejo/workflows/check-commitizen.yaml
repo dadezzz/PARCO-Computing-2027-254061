@@ -1,0 +1,23 @@
+concurrency:
+  cancel-in-progress: true
+  group: ${{ forge.ref }}-${{ forge.workflow }}
+
+jobs:
+  check-commitizen:
+    container:
+      image: git.zarantonello.dev/infra/ci-commitizen:v2026.11.25.1@sha256:6417c7ed8cf91c34c5ebfc5c4d27b6c279f0d4104489beb630c52d78fb766a2f
+    name: Check the PR title
+    runs-on: srv-generic
+    steps:
+      - name: Run commitizen
+        run: cz check --message '${{ forge.event.pull_request.title }}' >> $FORGEJO_STEP_SUMMARY
+
+name: check-commitizen.yaml
+
+"on":
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - edited

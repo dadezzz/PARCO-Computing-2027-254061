@@ -1,0 +1,31 @@
+concurrency:
+  # Pushing a new release on main would cancel the job that pushed it.
+  cancel-in-progress: false
+  group: ${{ forge.ref }}-${{ forge.workflow }}
+
+jobs:
+  release:
+    container:
+      image: git.zarantonello.dev/infra/ci-semantic-release:v2026.11.25.1@sha256:a6bc213b378fac218395dc351e16f29a29f7b5c6cea3000bf725d884964dbe3b
+    name: Generate next release tag
+    runs-on: srv-generic
+    steps:
+      - name: Clone the repository
+        run: |
+          git clone --filter=blob:none --no-checkout https://${{ secrets.CI_BOT_TOKEN }}:x-oauth-basic@git.zarantonello.dev/${{ forge.repository }} ${{ forge.workspace }};
+          git checkout --quiet ${{ forge.sha }};
+      - env:
+          FORGEJO_API_TOKEN: ${{ secrets.CI_BOT_TOKEN }}
+          GIT_AUTHOR_EMAIL: ci-bot@git.zarantonello.dev
+          GIT_AUTHOR_NAME: CI [bot]
+          GIT_COMMITTER_EMAIL: ci-bot@git.zarantonello.dev
+          GIT_COMMITTER_NAME: CI [bot]
+        name: Run semantic-release
+        run: semantic-release
+
+name: release.yaml
+
+"on":
+  push:
+    branches:
+      - main

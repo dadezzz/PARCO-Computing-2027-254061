@@ -1,0 +1,43 @@
+concurrency:
+  cancel-in-progress: true
+  group: ${{ forge.ref }}-${{ forge.workflow }}
+
+jobs:
+  build:
+    container:
+      image: git.zarantonello.dev/infra/ci-podman:v2026.11.17.14@sha256:36d3efe22d65834f2abde80050d6c4c93b2a2e03d003bc2a6e83593f4f820111
+      volumes:
+        - forgejo-runner-cache-podman:/var/lib/containers/storage
+    name: Build the CI container
+    runs-on: srv-hetz-nbg-0
+    steps:
+      - name: Set environment variables
+        run: |
+          RAW_TAG="${{ forge.ref_name }}"
+          TAG="${RAW_TAG#ci-}"
+          echo "TAG=$TAG" >> $FORGEJO_ENV
+          echo "IMAGE=git.zarantonello.dev/${{ forge.repository }}-ci:$TAG" >> $FORGEJO_ENV
+      - name: Clone the repository
+        run: |
+          git clone --filter=blob:none --no-checkout https://${{ forge.token }}:x-oauth-basic@git.zarantonello.dev/${{ forge.repository }} ${{ forge.workspace }};
+          git checkout --quiet ${{ forge.sha }};
+      - name: Login to the container registry
+        run: podman login git.zarantonello.dev -u ci-bot -p ${{ secrets.CI_BOT_REGISTRY_TOKEN }}
+      - name: Build the container image
+        run: |
+          podman build --network=host --jobs=2 \
+            --annotation org.opencontainers.image.source="https://git.zarantonello.dev/${{ forge.repository }}" \
+            --annotation org.opencontainers.image.url="https://git.zarantonello.dev/${{ forge.repository }}" \
+            --annotation org.opencontainers.image.revision="${{ forge.sha }}" \
+            --annotation org.opencontainers.image.version="${{ env.TAG }}" \
+            --file ci.Dockerfile \
+            --tag ${{ env.IMAGE }} .
+      - name: Push the container image
+        run: podman push ${{ env.IMAGE }}
+
+name: build-ci.yaml
+
+"on":
+  push:
+    tags:
+      - ci-v*
