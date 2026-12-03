@@ -1,9 +1,11 @@
 #include "dataset.h"
 
 #include <assert.h>
+#include <stdatomic.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "edge.h"
 #include "result.h"
@@ -31,9 +33,16 @@ static Result parse_line(Vec* line, Edge* edge) {
   Result res = RESULT_OK;
 
   Vec vertex_a_digits;
-  vec_init(&vertex_a_digits, sizeof(char), 1);
+  res = vec_init(&vertex_a_digits, sizeof(char), 1);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
+
   Vec vertex_b_digits;
-  vec_init(&vertex_b_digits, sizeof(char), 1);
+  res = vec_init(&vertex_b_digits, sizeof(char), 1);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
 
   bool found_separator = false;
 
@@ -74,115 +83,130 @@ static Result parse_line(Vec* line, Edge* edge) {
   res = parse_uint32_t(&vertex_b_digits, &edge->b);
 
 exit:
-  vec_drop(&vertex_a_digits);
   vec_drop(&vertex_b_digits);
+  vec_drop(&vertex_a_digits);
   return res;
 }
 
-static Result normalize_and_push_edge(Vec* edges, Edge* edge) {
-  // Invert edges order.
-  if (edge->a > edge->b) {
-    auto tmp = edge->a;
-    edge->a = edge->b;
-    edge->b = tmp;
+static Result parse_lines(Vec* lines, Vec* edges) {
+  // Pre-allocate memory enough for all lines.
+  Result res = vec_reserve(edges, lines->length);
+  if (res != RESULT_OK) {
+    return res;
   }
 
-  if (edge->a == edge->b) {
-    return RESULT_DATASET_EDGE_LOOP;
+  edges->length = lines->length;  // Done to satisfy vec_at assertion.
+  atomic_uint lines_skipped = 0;
+
+#pragma omp parallel for
+  for (size_t i = 0; i < lines->length; i++) {
+    Vec* line = vec_at(lines, i);
+    Edge edge;
+
+    res = parse_line(line, &edge);
+    if (res != RESULT_OK) {
+      res = RESULT_OK;
+      atomic_fetch_add(&lines_skipped, 1);
+      continue;
+    }
+
+    // Invert edges order.
+    if (edge.a > edge.b) {
+      auto tmp = edge.a;
+      edge.a = edge.b;
+      edge.b = tmp;
+    }
+
+    if (edge.a == edge.b) {
+      atomic_fetch_add(&lines_skipped, 1);
+      continue;
+    }
+
+    auto position = i - atomic_load(&lines_skipped);
+    memcpy(vec_at(edges, position), &edge, sizeof(Edge));
   }
 
-  vec_push(edges, edge);
-  return RESULT_OK;
+  edges->length = lines->length - lines_skipped;
+  printf("Skipped loading %d edges because they were loops or malformed.\n",
+         lines_skipped);
+
+  return res;
 }
 
-Result load_dataset(char* datasetPath,
-                    DatasetFormat datasetFormat,
-                    Vec* edges) {
-  FILE* file = fopen(datasetPath, "r");
-  if (file == nullptr) {
-    return RESULT_DATASET_NOT_OPENED;
+static Result read_lines(FILE* file, bool skip_first, Vec* lines) {
+  Vec line_tmp;
+  // Usually at least 3/4 chars per line.
+  Result res = vec_init(&line_tmp, sizeof(char), 4);
+  if (res != RESULT_OK) {
+    goto exit;
   }
 
-  // Skip header when file is a csv.
-  bool skip_line = datasetFormat == DATASET_FORMAT_CSV;
-
-  // Count looping edges, where edge.a == edge.b.
-  auto loop_counter = 0;
-  // Count malformed lines.
-  auto malformed_counter = 0;
-
-  Edge edge;
-
-  Vec line;
-  vec_init(&line, sizeof(char), 1);
-
-  Result res = RESULT_OK;
-
   while (true) {
-    char c = (char)getc(file);
+    int c = getc(file);
 
-    switch (c) {
-      case EOF: {
-        // File had final newline and that's ok.
-        if (line.length == 0) {
-          goto exit;
-        }
-
-        res = parse_line(&line, &edge);
-        line.length = 0;
-
-        if (res == RESULT_DATASET_INVALID) {
-          res = RESULT_OK;
-          malformed_counter++;
-          goto exit;
-        }
-
-        res = normalize_and_push_edge(edges, &edge);
-
-        if (res == RESULT_DATASET_EDGE_LOOP) {
-          res = RESULT_OK;
-          loop_counter++;
-        }
-
+    // If the last line in the file is empty it's ok.
+    if ((c == EOF && line_tmp.length != 0) || c == '\n') {
+      res = vec_push(lines, &line_tmp);
+      if (res != RESULT_OK) {
         goto exit;
       }
-      case '\n': {
-        if (skip_line) {
-          skip_line = false;
-          continue;
-        }
 
-        res = parse_line(&line, &edge);
-        line.length = 0;
+      res = vec_init(&line_tmp, sizeof(char), 4);
+      skip_first = false;
+      continue;
+    }
 
-        if (res == RESULT_DATASET_INVALID) {
-          res = RESULT_OK;
-          malformed_counter++;
-          continue;
-        }
+    if (c == EOF) {
+      break;
+    }
 
-        res = normalize_and_push_edge(edges, &edge);
-
-        if (res == RESULT_DATASET_EDGE_LOOP) {
-          res = RESULT_OK;
-          loop_counter++;
-        }
-
-        continue;
-      }
-      default: {
-        if (!skip_line) {
-          vec_push(&line, &c);
-        }
+    if (!skip_first) {
+      res = vec_push(&line_tmp, &c);
+      if (res != RESULT_OK) {
+        goto exit;
       }
     }
   }
 
 exit:
-  printf("Skipped loading %d edges because they were loops.\n", loop_counter);
-  printf("Skipped loading %d edges because they were malformed.\n",
-         malformed_counter);
+  vec_drop(&line_tmp);
+  return res;
+}
 
-  vec_drop(&line);
+Result load_dataset(char* dataset_path,
+                    DatasetFormat dataset_format,
+                    Vec* edges) {
+  FILE* file = fopen(dataset_path, "r");
+  if (file == nullptr) {
+    return RESULT_DATASET_NOT_OPENED;
+  }
+
+  // Skip header when file is a csv.
+  bool skip_first_line = dataset_format == DATASET_FORMAT_CSV;
+
+  Result res = RESULT_OK;
+
+  Vec lines;
+  res = vec_init(&lines, sizeof(Vec), 1);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
+
+  res = read_lines(file, skip_first_line, &lines);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
+
+  res = parse_lines(&lines, edges);
+
+exit:
+#pragma omp parallel for
+  for (size_t i = 0; i < lines.length; i++) {
+    Vec* line = vec_at(&lines, i);
+    vec_drop(line);
+  }
+
+  vec_drop(&lines);
+  fclose(file);
   return res;
 }

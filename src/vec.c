@@ -2,13 +2,13 @@
 
 #include <assert.h>
 #include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "result.h"
-#include "sort.h"
 
-static Result vec_reserve(Vec* vec, size_t capacity) {
+Result vec_reserve(Vec* vec, size_t capacity) {
   if (vec->capacity < capacity) {
     size_t new_capacity =
         capacity > vec->capacity * 2 ? capacity : vec->capacity * 2;
@@ -57,7 +57,19 @@ void* vec_at(Vec* vec, size_t position) {
   return vec->values + (vec->value_size * position);
 }
 
-static void vec_deduplicate(Vec* vec, CompareFn compare) {
+void vec_slice_init(Vec* vec, Vec* slice, size_t start, size_t end) {
+  assert(end <= vec->length);
+  slice->capacity = 0;
+  slice->length = end - start;
+  slice->value_size = vec->value_size;
+  slice->values = vec_at(vec, start);
+}
+
+void vec_deduplicate(Vec* vec, CompareFn compare) {
+  if (vec->length == 0) {
+    return;
+  }
+
   size_t last_i = 0;
 
   for (size_t i = 0; i < vec->length; i++) {
@@ -70,4 +82,35 @@ static void vec_deduplicate(Vec* vec, CompareFn compare) {
   }
 
   vec->length = last_i + 1;
+}
+
+bool vec_find(Vec* vec, size_t* idx, CompareFn compare, void* compare_args) {
+  size_t start = 0;
+  size_t end = vec->length;
+
+  while (true) {
+    size_t length = end - start;
+    *idx = start + (length / 2);
+
+    if (length == 0) {
+      return false;
+    }
+
+    switch (compare(compare_args, vec_at(vec, *idx))) {
+      case -1: {
+        end = *idx;
+        break;
+      }
+      case 0: {
+        return true;
+      }
+      case 1: {
+        start = *idx + 1;
+        break;
+      }
+      default: {
+        assert(false);
+      }
+    }
+  }
 }

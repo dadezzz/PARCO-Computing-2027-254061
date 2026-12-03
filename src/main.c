@@ -1,28 +1,61 @@
+#include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "compare.h"
+#include "csr.h"
 #include "dataset.h"
 #include "edge.h"
 #include "result.h"
 #include "sort.h"
 #include "vec.h"
 
-static int compare_edge_ids(const void* a, const void* b) {
-  auto av = *(const uint32_t*)a;
-  auto bv = *(const uint32_t*)b;
-
-  if (av < bv) {
-    return -1;
+static Result remap_ids(Vec* edges) {
+  Vec ids_map;
+  Result res = vec_init(&ids_map, sizeof(uint32_t), 2 * edges->length);
+  if (res != RESULT_OK) {
+    goto exit;
   }
 
-  if (av > bv) {
-    return 1;
+  for (size_t i = 0; i < edges->length; i++) {
+    Edge* edge = vec_at(edges, i);
+    // Allocation cannot fail since we already reserved capacity.
+    (void)vec_push(&ids_map, &edge->a);
+    (void)vec_push(&ids_map, &edge->b);
   }
 
-  return 0;
+  res = merge_sort(&ids_map, compare_ids);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
+
+  vec_deduplicate(&ids_map, compare_ids);
+
+#pragma omp parallel for
+  for (size_t i = 0; i < edges->length; i++) {
+    Edge* edge = vec_at(edges, i);
+
+    size_t new_idx;
+    uint32_t search;
+    bool found;
+
+    search = edge->a;
+    found = vec_find(&ids_map, &new_idx, compare_ids, &search);
+    assert(found);
+    edge->a = (uint32_t)new_idx;
+
+    search = edge->b;
+    found = vec_find(&ids_map, &new_idx, compare_ids, &search);
+    assert(found);
+    edge->b = (uint32_t)new_idx;
+  }
+
+exit:
+  vec_drop(&ids_map);
+  return res;
 }
 
 int main(int argc, char* argv[]) {
@@ -53,45 +86,33 @@ int main(int argc, char* argv[]) {
     goto exit;
   }
 
-  printf("Loaded %lu wedges from dataset.\n", edges.length);
+  printf("Loaded %lu edges from dataset.\n", edges.length);
 
-  Vec edges_map;
-  res = vec_init(&edges_map, sizeof(uint32_t), 2 * edges.length);
+  res = merge_sort(&edges, compare_edges);
   if (res != RESULT_OK) {
     goto exit;
   }
 
-  for (size_t i = 0; i < edges.length; i++) {
-    Edge* edge = vec_at(&edges, i);
-    vec_push(&edges_map, &edge->a);
-    vec_push(&edges_map, &edge->b);
+  vec_deduplicate(&edges, compare_edges);
+
+  res = remap_ids(&edges);
+  if (res != RESULT_OK) {
+    goto exit;
   }
 
-  merge_sort(&edges_map, &compare_edge_ids);
-  vec_deduplicate(&edges_map, &compare_edge_ids);
-
-  for (size_t i = 0; i < edges_map.length; i++) {
-    auto v = *(uint32_t*)vec_at(&edges_map, i);
-    printf("%u\n", v);
+  res = merge_sort(&edges, compare_edges);
+  if (res != RESULT_OK) {
+    goto exit;
   }
 
-  // Vec edges_dedup;
-  // res = vec_init(&edges_dedup_compressed, sizeof(Edge), 1);
-  // if (res != RESULT_OK) {
-  //   goto exit;
-  // }
-
-  vec_drop(&edges_map);
-
-  /*
-   * TODO:
-   * - deduplicate entries
-   * - build csr matrix (entries are min_id to max_id)
-   * - sort csr matrix (entries become max_deg to min_deg)
-   * -
-   */
+  CSRMatrix csr;
+  res = csr_adjacency_init(&csr, &edges);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
 
 exit:
+  csr_drop(&csr);
   vec_drop(&edges);
   return (int)res;
 }

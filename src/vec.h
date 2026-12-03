@@ -4,8 +4,8 @@
 #include <stddef.h>
 #include <stdio.h>
 
+#include "compare.h"
 #include "result.h"
-#include "utils.h"
 
 typedef struct {
   void* values;
@@ -16,10 +16,19 @@ typedef struct {
   size_t length;
 } Vec;
 
+Result vec_reserve(Vec* vec, size_t capacity);
 Result vec_init(Vec* vec, size_t value_size, size_t capacity);
 void vec_drop(Vec* vec);
 Result vec_push(Vec* vec, void* new_value);
 void* vec_at(Vec* vec, size_t position);
+void vec_slice_init(Vec* vec, Vec* slice, size_t start, size_t end);
+
+// Compare must return 0 to signal that values are duplicate.
 void vec_deduplicate(Vec* vec, CompareFn compare);
+
+// Return value false indicates not found.
+// The compare_arg0 value is passed as first argument of compare, the second
+// argument is the value to compare.
+bool vec_find(Vec* vec, size_t* idx, CompareFn compare, void* compare_arg0);
 
 #endif

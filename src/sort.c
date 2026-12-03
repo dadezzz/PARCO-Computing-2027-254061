@@ -2,22 +2,19 @@
 
 #include <string.h>
 
+#include "compare.h"
 #include "result.h"
 #include "vec.h"
 
 #define MERGE_SORT_CUTOFF 10
 
-static void merge_sorted(Vec* values,
-                         Vec* tmp,
-                         CompareFn compare,
-                         size_t start,
-                         size_t end) {
-  size_t length = end - start;
-  size_t half = start + (length / 2);
+static void merge_sorted(Vec* values, Vec* tmp, CompareFn compare) {
+  size_t half = values->length / 2;
 
-  size_t a = start;
+  size_t a = 0;
   size_t b = half;
-  for (size_t t = start; t < end; t++) {
+
+  for (size_t t = 0; t < values->length; t++) {
     void* vt = vec_at(tmp, t);
 
     if (a == half) {
@@ -26,7 +23,7 @@ static void merge_sorted(Vec* values,
       continue;
     }
 
-    if (b == end) {
+    if (b == values->length) {
       memcpy(vt, vec_at(values, a), values->value_size);
       a++;
       continue;
@@ -47,45 +44,54 @@ static void merge_sorted(Vec* values,
   }
 
   // The merged run lives in tmp, so copy it back into edges for the caller.
-  memcpy(vec_at(values, start), vec_at(tmp, start),
-         values->value_size * (end - start));
+  memcpy(vec_at(values, 0), vec_at(tmp, 0),
+         values->value_size * values->length);
 }
 
-static void merge_sort_sequential(Vec* values,
-                                  Vec* tmp,
-                                  CompareFn compare,
-                                  size_t start,
-                                  size_t end) {
-  size_t length = end - start;
-  if (length < 2) {
+static void merge_sort_sequential(Vec* values, Vec* tmp, CompareFn compare) {
+  if (values->length < 2) {
     return;
   }
 
-  size_t half = start + (length / 2);
-  merge_sort_sequential(values, tmp, compare, start, half);
-  merge_sort_sequential(values, tmp, compare, half, end);
-  merge_sorted(values, tmp, compare, start, end);
+  size_t half = values->length / 2;
+
+  Vec values0;
+  vec_slice_init(values, &values0, 0, half);
+  Vec values1;
+  vec_slice_init(values, &values1, half, values->length);
+  Vec tmp0;
+  vec_slice_init(tmp, &tmp0, 0, half);
+  Vec tmp1;
+  vec_slice_init(tmp, &tmp1, half, tmp->length);
+
+  merge_sort_sequential(&values0, &tmp0, compare);
+  merge_sort_sequential(&values1, &tmp1, compare);
+  merge_sorted(values, tmp, compare);
 }
 
-static void merge_sort_parallel(Vec* values,
-                                Vec* tmp,
-                                CompareFn compare,
-                                size_t start,
-                                size_t end) {
-  size_t length = end - start;
-  if (length < MERGE_SORT_CUTOFF) {
-    merge_sort_sequential(values, tmp, compare, start, end);
+static void merge_sort_parallel(Vec* values, Vec* tmp, CompareFn compare) {
+  if (values->length < MERGE_SORT_CUTOFF) {
+    merge_sort_sequential(values, tmp, compare);
     return;
   }
 
-  size_t half = start + (length / 2);
+  size_t half = values->length / 2;
+
+  Vec values0;
+  vec_slice_init(values, &values0, 0, half);
+  Vec values1;
+  vec_slice_init(values, &values1, half, values->length);
+  Vec tmp0;
+  vec_slice_init(tmp, &tmp0, 0, half);
+  Vec tmp1;
+  vec_slice_init(tmp, &tmp1, half, tmp->length);
 
 #pragma omp task
-  merge_sort_parallel(values, tmp, compare, start, half);
-  merge_sort_parallel(values, tmp, compare, half, end);
+  merge_sort_parallel(&values0, &tmp0, compare);
+  merge_sort_parallel(&values1, &tmp1, compare);
 #pragma omp taskwait
 
-  merge_sorted(values, tmp, compare, start, end);
+  merge_sorted(values, tmp, compare);
 }
 
 Result merge_sort(Vec* values, CompareFn compare) {
@@ -100,9 +106,7 @@ Result merge_sort(Vec* values, CompareFn compare) {
 
 #pragma omp parallel
 #pragma omp single
-  merge_sort_parallel(values, &tmp, compare, 0, values->length);
-
-  memcpy(values->values, tmp.values, values->length * values->value_size);
+  merge_sort_parallel(values, &tmp, compare);
 
 exit:
   vec_drop(&tmp);
