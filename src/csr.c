@@ -21,19 +21,16 @@ Result csr_adjacency_init(CSRMatrix* csr, Vec* edges, size_t vertex_count) {
     goto exit;
   }
 
-  csr->rows.length = vertex_count;
+  csr->rows.length = vertex_count + 1;
   memset(csr->rows.values, 0, csr->rows.length * csr->rows.value_size);
 
+  csr->cols.length = edges->length;
   for (size_t i = 0; i < edges->length; i++) {
     Edge* edge = vec_at(edges, i);
     uint32_t* row_count = vec_at(&csr->rows, edge->a + 1);
     (*row_count)++;
-
-    // Assuming edge->b is already deduplicated.
-    res = vec_push(&csr->cols, &edge->b);
-    if (res != RESULT_OK) {
-      goto exit;
-    }
+    uint32_t* b = vec_at(&csr->cols, i);
+    *b = edge->b;
   }
 
   for (size_t i = 1; i < csr->rows.length; i++) {
