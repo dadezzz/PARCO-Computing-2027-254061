@@ -9,8 +9,8 @@ all: build-debug
 CPPFLAGS += -MMD -MP
 # Set C standard to 23, parse openmp directives and enable some stricter diagnostics.
 CFLAGS   += -std=c17 -fopenmp -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow
-# Link to openmp library.
-LDFLAGS  += -fopenmp
+# Link to openmp library and libm (used by the benchmark statistics).
+LDFLAGS  += -fopenmp -lm
 
 # Include the header files generated with -MMD in $CPPFLAGS.
 -include $(DEPS)

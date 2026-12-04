@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
+#include <string.h>
 
 #include "edge.h"
 #include "result.h"
@@ -21,32 +21,26 @@ Result csr_adjacency_init(CSRMatrix* csr, Vec* edges, size_t vertex_count) {
     goto exit;
   }
 
-  uint32_t zero = 0;
-  for (size_t row = 0; row <= vertex_count; row++) {
-    (void)vec_push(&csr->rows, &zero);
-  }
+  csr->rows.length = vertex_count;
+  memset(csr->rows.values, 0, csr->rows.length * csr->rows.value_size);
 
   for (size_t i = 0; i < edges->length; i++) {
     Edge* edge = vec_at(edges, i);
-    uint32_t* row_count = vec_at(&csr->rows, (size_t)edge->a + 1);
+    uint32_t* row_count = vec_at(&csr->rows, edge->a + 1);
     (*row_count)++;
 
-    // edge->b is already deduplicated.
+    // Assuming edge->b is already deduplicated.
     res = vec_push(&csr->cols, &edge->b);
     if (res != RESULT_OK) {
       goto exit;
     }
   }
 
-  for (size_t row = 1; row < csr->rows.length; row++) {
-    uint32_t* row_start = vec_at(&csr->rows, row - 1);
-    uint32_t* row_end = vec_at(&csr->rows, row);
+  for (size_t i = 1; i < csr->rows.length; i++) {
+    uint32_t* row_start = vec_at(&csr->rows, i - 1);
+    uint32_t* row_end = vec_at(&csr->rows, i);
     *row_end += *row_start;
   }
-
-  printf("Built CSR matrix.\n");
-  printf("Length of col index is %lu.\n", csr->cols.length);
-  printf("Length of row index is %lu.\n", csr->rows.length);
 
 exit:
   return res;

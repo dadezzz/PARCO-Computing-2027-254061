@@ -3,15 +3,18 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
+#include "bench.h"
 #include "compare.h"
-#include "csr.h"
+#include "count.h"
 #include "dataset.h"
 #include "edge.h"
 #include "result.h"
 #include "sort.h"
 #include "vec.h"
+
+#define DEFAULT_WARMUP_RUNS 1
+#define DEFAULT_MEASURED_RUNS 5
 
 static Result remap_ids(Vec* edges, size_t* vertex_count) {
   *vertex_count = 0;
@@ -63,20 +66,53 @@ exit:
   return res;
 }
 
-int main(int argc, char* argv[]) {
-  if (argc != 2) {
-    fprintf(stderr, "Usage: counter <DATASET_PATH>\n");
-    exit(1);
+static int parse_size(char* value, size_t* out) {
+  char* end = NULL;
+  unsigned long parsed = strtoul(value, &end, 10);
+
+  if (end == value || *end != '\0') {
+    return 0;
   }
 
-  Vec edges = {};
-  CSRMatrix csr = {};
+  *out = (size_t)parsed;
+  return 1;
+}
+
+int main(int argc, char* argv[]) {
+  if (argc < 2 || argc > 4) {
+    fprintf(stderr,
+            "Usage: counter <DATASET_PATH> [WARMUP_RUNS] [MEASURED_RUNS]\n");
+    return RESULT_INVALID_ARGS;
+  }
+
+  BenchConfig config = {
+      .warmup_runs = DEFAULT_WARMUP_RUNS,
+      .measured_runs = DEFAULT_MEASURED_RUNS,
+  };
+
+  if (argc >= 3 && !parse_size(argv[2], &config.warmup_runs)) {
+    fprintf(stderr, "Invalid WARMUP_RUNS value: %s\n", argv[2]);
+    return RESULT_INVALID_ARGS;
+  }
+
+  if (argc >= 4 && !parse_size(argv[3], &config.measured_runs)) {
+    fprintf(stderr, "Invalid MEASURED_RUNS value: %s\n", argv[3]);
+    return RESULT_INVALID_ARGS;
+  }
+
+  if (config.measured_runs == 0) {
+    fprintf(stderr, "MEASURED_RUNS must be at least 1.\n");
+    return RESULT_INVALID_ARGS;
+  }
+
+  Vec edges;
 
   Result res = vec_init(&edges, sizeof(Edge), 1);
   if (res != RESULT_OK) {
     goto exit;
   }
 
+  // Data preparation: everything below up to the benchmark is not measured.
   res = load_dataset(argv[1], &edges);
   if (res != RESULT_OK) {
     goto exit;
@@ -96,48 +132,28 @@ int main(int argc, char* argv[]) {
     goto exit;
   }
 
-  res = csr_adjacency_init(&csr, &edges, vertex_count);
+  // Benchmark: the counting strategy owns everything from here on, including
+  // any auxiliary structure it builds (e.g. the CSR matrix).
+  CountArgs count_args = {
+      .edges = &edges,
+      .vertex_count = vertex_count,
+  };
+
+  Benchmark benchmark = {
+      .name = "csr-by-id",
+      .fn = count_triangles_csr,
+      .args = &count_args,
+  };
+
+  BenchStats stats;
+  res = bench_run(&benchmark, config, &stats);
   if (res != RESULT_OK) {
     goto exit;
   }
 
-  int triangles = 0;
-
-#pragma omp parallel for reduction(+ : triangles)
-  for (size_t va = 0; va < csr.rows.length - 1; va++) {
-    Vec va_ns;
-    csr_row_slice(&csr, &va_ns, va);
-
-    for (size_t va_n_i = 0; va_n_i < va_ns.length; va_n_i++) {
-      uint32_t vb = *(uint32_t*)vec_at(&va_ns, va_n_i);
-
-      Vec vb_ns;
-      csr_row_slice(&csr, &vb_ns, vb);
-
-      size_t c = 0;
-      size_t d = 0;
-
-      while (c < va_ns.length && d < vb_ns.length) {
-        uint32_t ca = *(uint32_t*)vec_at(&va_ns, c);
-        uint32_t cb = *(uint32_t*)vec_at(&vb_ns, d);
-
-        if (ca < cb) {
-          c++;
-        } else if (ca > cb) {
-          d++;
-        } else {
-          triangles++;
-          c++;
-          d++;
-        }
-      }
-    }
-  }
-
-  printf("The number of triangles is %d\n", triangles);
+  bench_stats_print(&stats, benchmark.name);
 
 exit:
-  csr_drop(&csr);
   vec_drop(&edges);
   return (int)res;
 }

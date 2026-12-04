@@ -41,3 +41,18 @@ int compare_edges(const void* a, const void* b) {
 
   return 0;
 }
+
+int compare_doubles(const void* a, const void* b) {
+  double av = *(const double*)a;
+  double bv = *(const double*)b;
+
+  if (av < bv) {
+    return -1;
+  }
+
+  if (av > bv) {
+    return 1;
+  }
+
+  return 0;
+}

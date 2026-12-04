@@ -95,7 +95,7 @@ static Result parse_lines(Vec* lines, Vec* edges) {
     return res;
   }
 
-  Vec statuses = {};
+  Vec statuses;
   res = vec_init(&statuses, sizeof(Result), lines->length);
   if (res != RESULT_OK) {
     return res;

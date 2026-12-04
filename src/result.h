@@ -3,10 +3,12 @@
 
 __attribute__((warn_unused_result)) typedef enum {
   RESULT_OK,
+  RESULT_INVALID_ARGS,
   RESULT_DATASET_NOT_OPENED,
   RESULT_DATASET_INVALID,
   RESULT_DATASET_EDGE_LOOP,
   RESULT_VEC_OUT_OF_MEMORY,
+  RESULT_BENCH_INVALID_CONFIG,
 } Result;
 
 #endif

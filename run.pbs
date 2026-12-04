@@ -14,23 +14,28 @@ cd "${PBS_O_WORKDIR:-$PWD}"
 
 echo "Running in: $(pwd) on node $(hostname)"
 lscpu | grep -E "Model name|Socket|Core|NUMA node\(s\)"
-
-# Dataset to analyse, relative to the repository root.
-DATASET=""
+echo
 
 module load GCC/13.2.0
 gcc --version
+
+# Dataset to analyse, relative to the repository root.
+DATASET=""
+# Number of discarded warm-up runs and number of measured runs.
+WARMUP_RUNS="${WARMUP_RUNS:-1}"
+MEASURED_RUNS="${MEASURED_RUNS:-5}"
 
 echo "Host:      $(hostname)"
 echo "Directory: $(pwd)"
 echo "Dataset:   ${DATASET}"
 echo "Threads:   ${OMP_NUM_THREADS}"
+echo "Runs:      ${WARMUP_RUNS} warm-up + ${MEASURED_RUNS} measured"
 echo
 
 make build-release
 echo
 
-./build/out "${DATASET}"
+./build/out "${DATASET}" "${WARMUP_RUNS}" "${MEASURED_RUNS}"
 echo
 
 echo "./build/out finished with exit code $?"
