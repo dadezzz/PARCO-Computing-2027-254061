@@ -5,7 +5,7 @@ concurrency:
 jobs:
   check:
     container:
-      image: git.zarantonello.dev/university/ppse-board-ci:v2026.11.25.3@sha256:087655ae5c4d9f8f6aa1aa038960bcc57e1478622789e3a9620952a9e91d5d61
+      image: git.zarantonello.dev/university/ppse-board-ci:v2026.12.03.1@sha256:8bb6151571abf573133e656f7cfffc094dc847c2ce74e974eed2766d2323097c
     name: Check with formatters
     runs-on: srv-generic
     steps:
