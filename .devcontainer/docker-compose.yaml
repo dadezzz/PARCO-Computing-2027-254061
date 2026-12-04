@@ -3,7 +3,7 @@ services:
     entrypoint: sleep infinity
     environment:
       CC: clang
-    image: git.zarantonello.dev/university/parallel-deliverable-ci:v2026.12.04.1@sha256:f086153dafe5382688794387f126f6ab4beceaf9f9ee0d40620fbe5566653de8
+    image: git.zarantonello.dev/university/parallel-deliverable-ci:v2026.12.04.3@sha256:66c5af1881a1b538be9269d0cf4d1cea313f341a2c7481e990fdea0e342da4d1
     volumes:
       - ..:/workspace:z,cached
     working_dir: /workspace
