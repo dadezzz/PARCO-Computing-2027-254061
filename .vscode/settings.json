@@ -1,6 +1,11 @@
 {
+  "chat.tools.terminal.autoApprove": {
+    "build/out": true,
+    "make": true
+  },
   "files.associations": {
     ".clang-format": "yaml",
-    ".clang-tidy": "yaml"
+    ".clang-tidy": "yaml",
+    "*.pbs": "shellscript"
   }
 }

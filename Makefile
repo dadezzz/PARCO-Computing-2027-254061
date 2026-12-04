@@ -10,7 +10,7 @@ CPPFLAGS += -MMD -MP
 # Set C standard to 23, parse openmp directives and enable some stricter diagnostics.
 CFLAGS   += -std=gnu23 -fopenmp -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow
 # Link to openmp library.
-LDFLAGS  += -fopenmp -fuse-ld=lld -rtlib=compiler-rt -unwindlib=libunwind
+LDFLAGS  += -fopenmp
 
 # Include the header files generated with -MMD in $CPPFLAGS.
 -include $(DEPS)
@@ -21,6 +21,7 @@ build-debug: LDFLAGS += -fsanitize=address -fsanitize=undefined
 build-debug: build/out
 
 ifeq ($(CC),clang)
+LDFLAGS += -fuse-ld=lld -rtlib=compiler-rt -unwindlib=libunwind
 # Generate compile commands (for IDE autocomplete) only if Clang is used. GCC
 # doesn't support it.
 build-debug: CPPFLAGS += -MJ $(@:%.o=%.json)

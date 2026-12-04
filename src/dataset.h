@@ -3,10 +3,6 @@
 
 #include "vec.h"
 
-typedef enum { DATASET_FORMAT_CSV, DATASET_FORMAT_CSV_NO_HEADER } DatasetFormat;
-
-Result load_dataset(char* dataset_path,
-                    DatasetFormat dataset_format,
-                    Vec* edges);
+Result load_dataset(char* dataset_path, Vec* edges);
 
 #endif

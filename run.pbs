@@ -1,0 +1,33 @@
+#!/bin/sh
+
+#PBS -N triangle-count
+#PBS -o ./triangle-count.o
+#PBS -j oe
+#PBS -q shortCPUQ
+#PBS -l walltime=01:00:00
+#PBS -l select=1:ncpus=8:mem=2gb
+
+set -eu
+
+# PBS starts jobs in $HOME, so move to the directory qsub was called from.
+cd "${PBS_O_WORKDIR:-$PWD}"
+
+echo "Running in: $(pwd) on node $(hostname)"
+lscpu | grep -E "Model name|Socket|Core|NUMA node\(s\)"
+
+# Dataset to analyse, relative to the repository root.
+DATASET=""
+
+module load GCC/13.2.0
+gcc --version
+
+echo "Host:      $(hostname)"
+echo "Directory: $(pwd)"
+echo "Dataset:   ${DATASET}"
+echo "Threads:   ${OMP_NUM_THREADS}"
+echo
+
+make build-release
+echo
+
+./build/out "${DATASET}"

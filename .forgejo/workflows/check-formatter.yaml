@@ -5,7 +5,7 @@ concurrency:
 jobs:
   check:
     container:
-      image: git.zarantonello.dev/university/ppse-board-ci:v2026.12.03.1@sha256:8bb6151571abf573133e656f7cfffc094dc847c2ce74e974eed2766d2323097c
+      image: git.zarantonello.dev/university/parallel-deliverable-ci:v2026.12.04.1@sha256:f086153dafe5382688794387f126f6ab4beceaf9f9ee0d40620fbe5566653de8
     name: Check with formatters
     runs-on: srv-generic
     steps:
@@ -14,9 +14,7 @@ jobs:
           git clone --filter=blob:none --no-checkout https://${{ forge.token }}:x-oauth-basic@git.zarantonello.dev/${{ forge.repository }} ${{ forge.workspace }};
           git checkout --quiet ${{ forge.sha }};
       - name: Run formatter
-        run: |
-          cd firmware/
-          cargo fmt --check
+        run: make clang-format/check
 
 name: check-formatter.yaml
 

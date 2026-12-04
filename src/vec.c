@@ -27,10 +27,13 @@ Result vec_reserve(Vec* vec, size_t capacity) {
 }
 
 Result vec_init(Vec* vec, size_t value_size, size_t capacity) {
+  assert(capacity != 0);
+
   vec->value_size = value_size;
   vec->capacity = 0;
   vec->length = 0;
   vec->values = nullptr;
+
   return vec_reserve(vec, capacity);
 }
 
@@ -52,7 +55,7 @@ Result vec_push(Vec* vec, void* new_value) {
   return RESULT_OK;
 }
 
-void* vec_at(Vec* vec, size_t position) {
+inline void* vec_at(Vec* vec, size_t position) {
   assert(position < vec->length);
   return vec->values + (vec->value_size * position);
 }
@@ -62,7 +65,7 @@ void vec_slice_init(Vec* vec, Vec* slice, size_t start, size_t end) {
   slice->capacity = 0;
   slice->length = end - start;
   slice->value_size = vec->value_size;
-  slice->values = vec_at(vec, start);
+  slice->values = slice->length != 0 ? vec_at(vec, start) : nullptr;
 }
 
 void vec_deduplicate(Vec* vec, CompareFn compare) {

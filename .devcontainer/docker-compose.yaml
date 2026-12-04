@@ -1,8 +1,8 @@
 services:
   workspace:
+    entrypoint: sleep infinity
     environment:
       CC: clang
-    entrypoint: sleep infinity
     image: git.zarantonello.dev/university/parallel-deliverable-ci:v2026.12.2.2
     volumes:
       - ..:/workspace:z,cached
