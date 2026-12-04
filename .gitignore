@@ -1,4 +1,5 @@
 # Clangd cache folder.
 .cache/
+*.o
 build/
 datasets/

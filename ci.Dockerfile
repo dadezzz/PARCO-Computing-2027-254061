@@ -11,4 +11,4 @@ RUN apk add --no-cache \
         llvm \
         llvm-libunwind-dev \
         make \
-        openmp
+        openmp-dev
