@@ -5,8 +5,8 @@
 #include "edge.h"
 
 int compare_ids(const void* a, const void* b) {
-  auto av = *(const uint32_t*)a;
-  auto bv = *(const uint32_t*)b;
+  uint32_t av = *(const uint32_t*)a;
+  uint32_t bv = *(const uint32_t*)b;
 
   if (av < bv) {
     return -1;
@@ -20,22 +20,22 @@ int compare_ids(const void* a, const void* b) {
 }
 
 int compare_edges(const void* a, const void* b) {
-  auto av = (const Edge*)a;
-  auto bv = (const Edge*)b;
+  Edge av = *(const Edge*)a;
+  Edge bv = *(const Edge*)b;
 
-  if (av->a < bv->a) {
+  if (av.a < bv.a) {
     return -1;
   }
 
-  if (av->a > bv->a) {
+  if (av.a > bv.a) {
     return 1;
   }
 
-  if (av->b < bv->b) {
+  if (av.b < bv.b) {
     return -1;
   }
 
-  if (av->b > bv->b) {
+  if (av.b > bv.b) {
     return 1;
   }
 

@@ -31,3 +31,6 @@ make build-release
 echo
 
 ./build/out "${DATASET}"
+echo
+
+echo "./build/out finished with exit code $?"

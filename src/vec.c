@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "compare.h"
 #include "result.h"
 
 Result vec_reserve(Vec* vec, size_t capacity) {
@@ -15,7 +16,7 @@ Result vec_reserve(Vec* vec, size_t capacity) {
 
     void* new_memory = realloc(vec->values, vec->value_size * new_capacity);
 
-    if (new_memory == nullptr) {
+    if (new_memory == NULL) {
       return RESULT_VEC_OUT_OF_MEMORY;
     }
 
@@ -32,7 +33,7 @@ Result vec_init(Vec* vec, size_t value_size, size_t capacity) {
   vec->value_size = value_size;
   vec->capacity = 0;
   vec->length = 0;
-  vec->values = nullptr;
+  vec->values = NULL;
 
   return vec_reserve(vec, capacity);
 }
@@ -65,7 +66,7 @@ void vec_slice_init(Vec* vec, Vec* slice, size_t start, size_t end) {
   slice->capacity = 0;
   slice->length = end - start;
   slice->value_size = vec->value_size;
-  slice->values = slice->length != 0 ? vec_at(vec, start) : nullptr;
+  slice->values = slice->length != 0 ? vec_at(vec, start) : NULL;
 }
 
 void vec_deduplicate(Vec* vec, CompareFn compare) {
@@ -87,32 +88,32 @@ void vec_deduplicate(Vec* vec, CompareFn compare) {
   vec->length = last_i + 1;
 }
 
-bool vec_find(Vec* vec, size_t* idx, CompareFn compare, void* compare_args) {
+int vec_find(Vec* vec, size_t* idx, CompareFn compare, void* compare_arg0) {
   size_t start = 0;
   size_t end = vec->length;
 
-  while (true) {
+  while (1) {
     size_t length = end - start;
     *idx = start + (length / 2);
 
     if (length == 0) {
-      return false;
+      return 0;
     }
 
-    switch (compare(compare_args, vec_at(vec, *idx))) {
+    switch (compare(compare_arg0, vec_at(vec, *idx))) {
       case -1: {
         end = *idx;
         break;
       }
       case 0: {
-        return true;
+        return 1;
       }
       case 1: {
         start = *idx + 1;
         break;
       }
       default: {
-        assert(false);
+        assert(0);
       }
     }
   }

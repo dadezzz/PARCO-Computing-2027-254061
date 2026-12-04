@@ -26,9 +26,9 @@ void vec_slice_init(Vec* vec, Vec* slice, size_t start, size_t end);
 // Compare must return 0 to signal that values are duplicate.
 void vec_deduplicate(Vec* vec, CompareFn compare);
 
-// Return value false indicates not found.
+// Return value of 0 indicates not found.
 // The compare_arg0 value is passed as first argument of compare, the second
 // argument is the value to compare.
-bool vec_find(Vec* vec, size_t* idx, CompareFn compare, void* compare_arg0);
+int vec_find(Vec* vec, size_t* idx, CompareFn compare, void* compare_arg0);
 
 #endif

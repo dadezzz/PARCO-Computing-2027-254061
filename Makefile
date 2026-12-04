@@ -8,7 +8,7 @@ all: build-debug
 # Generate .d files to recompile when header files change.
 CPPFLAGS += -MMD -MP
 # Set C standard to 23, parse openmp directives and enable some stricter diagnostics.
-CFLAGS   += -std=gnu23 -fopenmp -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow
+CFLAGS   += -std=c17 -fopenmp -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow
 # Link to openmp library.
 LDFLAGS  += -fopenmp
 

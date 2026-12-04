@@ -4,7 +4,6 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "compare.h"
 #include "edge.h"
 #include "result.h"
 #include "vec.h"
@@ -59,16 +58,7 @@ void csr_drop(CSRMatrix* csr) {
 }
 
 void csr_row_slice(CSRMatrix* csr, Vec* slice, size_t row) {
-  auto row_start = *(uint32_t*)vec_at(&csr->rows, row);
-  auto row_end = *(uint32_t*)vec_at(&csr->rows, row + 1);
+  uint32_t row_start = *(uint32_t*)vec_at(&csr->rows, row);
+  uint32_t row_end = *(uint32_t*)vec_at(&csr->rows, row + 1);
   vec_slice_init(&csr->cols, slice, row_start, row_end);
-}
-
-bool csr_at(CSRMatrix* csr, size_t row, size_t col) {
-  Vec row_slice;
-  csr_row_slice(csr, &row_slice, row);
-
-  size_t i;
-  uint32_t target = (uint32_t)col;
-  return vec_find(&row_slice, &i, compare_ids, &target);
 }

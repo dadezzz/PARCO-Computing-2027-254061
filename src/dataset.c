@@ -43,7 +43,7 @@ static Result parse_line(Vec* line, Edge* edge) {
     goto exit;
   }
 
-  bool found_separator = false;
+  int found_separator = 0;
 
   for (size_t i = 0; i < line->length; i++) {
     char c = *(char*)vec_at(line, i);
@@ -64,7 +64,7 @@ static Result parse_line(Vec* line, Edge* edge) {
         res = RESULT_DATASET_INVALID;
         goto exit;
       } else {
-        found_separator = true;
+        found_separator = 1;
       }
     }
   }
@@ -113,7 +113,7 @@ static Result parse_lines(Vec* lines, Vec* edges) {
     if (line_res == RESULT_OK) {
       // Invert edges order.
       if (edge.a > edge.b) {
-        auto tmp = edge.a;
+        uint32_t tmp = edge.a;
         edge.a = edge.b;
         edge.b = tmp;
       }
@@ -167,7 +167,7 @@ static Result read_lines(FILE* file, Vec* lines) {
     goto exit;
   }
 
-  while (true) {
+  while (1) {
     int c = getc(file);
 
     // If the last line in the file is empty it's ok.
@@ -203,7 +203,7 @@ exit:
 
 Result load_dataset(char* dataset_path, Vec* edges) {
   FILE* file = fopen(dataset_path, "r");
-  if (file == nullptr) {
+  if (file == NULL) {
     return RESULT_DATASET_NOT_OPENED;
   }
 

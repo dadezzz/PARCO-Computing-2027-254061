@@ -43,7 +43,7 @@ static Result remap_ids(Vec* edges, size_t* vertex_count) {
 
     size_t new_idx;
     uint32_t search;
-    bool found;
+    int found;
 
     search = edge->a;
     found = vec_find(&map, &new_idx, compare_ids, &search);
@@ -101,7 +101,7 @@ int main(int argc, char* argv[]) {
     goto exit;
   }
 
-  auto triangles = 0;
+  int triangles = 0;
 
 #pragma omp parallel for reduction(+ : triangles)
   for (size_t va = 0; va < csr.rows.length - 1; va++) {
