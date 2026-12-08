@@ -3,10 +3,12 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "bench.h"
 #include "compare.h"
 #include "count.h"
+#include "csr.h"
 #include "dataset.h"
 #include "edge.h"
 #include "result.h"
@@ -16,7 +18,7 @@
 #define DEFAULT_WARMUP_RUNS 1
 #define DEFAULT_MEASURED_RUNS 5
 
-static Result remap_ids(Vec* edges, size_t* vertex_count) {
+static Result remap_ids_without_spaces(Vec* edges, size_t* vertex_count) {
   *vertex_count = 0;
 
   Vec map;
@@ -45,16 +47,13 @@ static Result remap_ids(Vec* edges, size_t* vertex_count) {
     Edge* edge = vec_at(edges, i);
 
     size_t new_idx;
-    uint32_t search;
     int found;
 
-    search = edge->a;
-    found = vec_find(&map, &new_idx, compare_ids, &search);
+    found = vec_find(&map, &new_idx, compare_ids, &edge->a);
     assert(found);
     edge->a = (uint32_t)new_idx;
 
-    search = edge->b;
-    found = vec_find(&map, &new_idx, compare_ids, &search);
+    found = vec_find(&map, &new_idx, compare_ids, &edge->b);
     assert(found);
     edge->b = (uint32_t)new_idx;
   }
@@ -63,6 +62,80 @@ static Result remap_ids(Vec* edges, size_t* vertex_count) {
 
 exit:
   vec_drop(&map);
+  return res;
+}
+
+static Result remap_ids_by_rank(Vec* edges, size_t vertex_count) {
+  Vec v_ranks;
+  Result res = vec_init(&v_ranks, sizeof(Edge), vertex_count);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
+
+  v_ranks.length = vertex_count;
+
+#pragma omp parallel for
+  for (size_t i = 0; i < v_ranks.length; i++) {
+    Edge* v_rank = vec_at(&v_ranks, i);
+    // The a number stores the vertex id to allow mapping after reordering.
+    v_rank->a = (uint32_t)i;
+    // The b number stores the vertex degree to compare in merge sort.
+    v_rank->b = 0;
+  }
+
+  // For each vertex id, augment its degree each time it is found connected to
+  // another vertex.
+  for (size_t i = 0; i < edges->length; i++) {
+    Edge* edge = vec_at(edges, i);
+
+    Edge* vertex_a_degree = vec_at(&v_ranks, edge->a);
+    vertex_a_degree->b++;
+
+    Edge* vertex_b_degree = vec_at(&v_ranks, edge->b);
+    vertex_b_degree->b++;
+  }
+
+  // Order by rank ascending.
+  res = merge_sort(&v_ranks, compare_vertex_rank);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
+
+  Vec map;
+  res = vec_init(&map, sizeof(uint32_t), vertex_count);
+  if (res != RESULT_OK) {
+    goto exit_map;
+  }
+
+  map.length = vertex_count;
+
+  // Assign an unique id in order of ascending rank.
+  // Vertices with low rank get low id.
+#pragma omp parallel for
+  for (size_t i = 0; i < map.length; i++) {
+    Edge* v_rank = vec_at(&v_ranks, i);
+    uint32_t* v_id = vec_at(&map, v_rank->a);
+    *v_id = (uint32_t)i;
+  }
+
+#pragma omp parallel for
+  for (size_t i = 0; i < edges->length; i++) {
+    Edge* edge = vec_at(edges, i);
+    edge->a = *(uint32_t*)vec_at(&map, edge->a);
+    edge->b = *(uint32_t*)vec_at(&map, edge->b);
+
+    // Orient edges from lower ranked to higher ranked.
+    if (edge->a > edge->b) {
+      uint32_t tmp = edge->a;
+      edge->a = edge->b;
+      edge->b = tmp;
+    }
+  }
+
+exit_map:
+  vec_drop(&map);
+exit:
+  vec_drop(&v_ranks);
   return res;
 }
 
@@ -112,32 +185,49 @@ int main(int argc, char* argv[]) {
     goto exit;
   }
 
-  // Data preparation: everything below up to the benchmark is not measured.
   res = load_dataset(argv[1], &edges);
   if (res != RESULT_OK) {
     goto exit;
   }
 
+  // Sort edges to make vec_deduplicate work.
   res = merge_sort(&edges, compare_edges);
   if (res != RESULT_OK) {
     goto exit;
   }
 
+  // Remove duplicate edges, especially in directed graphs, load_dataset() would
+  // make a->b == b->a orienting by vertex id, here we must keep only one.
   vec_deduplicate(&edges, compare_edges);
   printf("Deduplicated edges, new length is %lu.\n", edges.length);
 
-  size_t vertex_count = 0;
-  res = remap_ids(&edges, &vertex_count);
+  size_t vertex_count;
+  // Remove spaces in vertex ids, i.e. if vertex ids are 1,2,5 they become
+  // 1,2,3.
+  res = remap_ids_without_spaces(&edges, &vertex_count);
   if (res != RESULT_OK) {
     goto exit;
   }
 
-  // Benchmark: the counting strategy owns everything from here on, including
-  // any auxiliary structure it builds (e.g. the CSR matrix).
-  CountArgs count_args = {
-      .edges = &edges,
-      .vertex_count = vertex_count,
-  };
+  // Assign to each vertex an id based on its ascending rank.
+  res = remap_ids_by_rank(&edges, vertex_count);
+  if (res != RESULT_OK) {
+    goto exit;
+  }
+
+  // Sort the vec again to correctly build the CSR.
+  res = merge_sort(&edges, compare_edges);
+  if (res != RESULT_OK) {
+    goto exit_csr;
+  }
+
+  CSRMatrix csr;
+  res = csr_adjacency_init(&csr, &edges, vertex_count);
+  if (res != RESULT_OK) {
+    goto exit_csr;
+  }
+
+  CountArgs count_args = {.csr = &csr};
 
   Benchmark benchmark = {
       .name = "csr-by-id",
@@ -153,6 +243,8 @@ int main(int argc, char* argv[]) {
 
   bench_stats_print(&stats, benchmark.name);
 
+exit_csr:
+  csr_drop(&csr);
 exit:
   vec_drop(&edges);
   return (int)res;

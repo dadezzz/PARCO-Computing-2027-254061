@@ -50,15 +50,7 @@ static uint32_t count_csr_kernel(CSRMatrix* csr) {
 Result count_triangles_csr(void* _args, uint32_t* triangles) {
   CountArgs* args = _args;
 
-  CSRMatrix csr;
-  Result res = csr_adjacency_init(&csr, args->edges, args->vertex_count);
-  if (res != RESULT_OK) {
-    goto exit;
-  }
+  *triangles = count_csr_kernel(args->csr);
 
-  *triangles = count_csr_kernel(&csr);
-
-exit:
-  csr_drop(&csr);
-  return res;
+  return RESULT_OK;
 }

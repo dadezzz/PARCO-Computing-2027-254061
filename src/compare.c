@@ -56,3 +56,18 @@ int compare_doubles(const void* a, const void* b) {
 
   return 0;
 }
+
+int compare_vertex_rank(const void* a, const void* b) {
+  Edge av = *(const Edge*)a;
+  Edge bv = *(const Edge*)b;
+
+  if (av.b < bv.b) {
+    return -1;
+  }
+
+  if (av.b > bv.b) {
+    return 1;
+  }
+
+  return 0;
+}
