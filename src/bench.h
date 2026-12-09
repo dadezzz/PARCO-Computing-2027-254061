@@ -2,38 +2,36 @@
 #define BENCH_H
 
 #include <stddef.h>
-#include <stdint.h>
 
+#include "compare.h"
 #include "result.h"
+#include "vec/vec.h"
 
-// Counts the triangles in the prepared graph described by `args` and stores the
-// result in `triangles`.
-//
-// Everything the implementation does after receiving the prepared graph is part
-// of the benchmarked region: building auxiliary structures (e.g. a CSR matrix),
-// reordering vertices, and the counting kernel itself. The implementation must
-// not mutate `args->edges`.
-typedef Result (*BenchFn)(void* args, uint32_t* triangles);
+typedef Result (*BenchFn)(void* args, void* result);
 
 // A named counting strategy that can be benchmarked.
 typedef struct {
+  // Name of the benchmark.
   const char* name;
-  BenchFn fn;
+  // The function that is timed.
+  BenchFn bench_fn;
+  // Used to verify that results returned by bench_fn are consistent between
+  // runs.
+  CompareFn compare_fn;
   // Opaque arguments forwarded to `fn` on every run.
-  void* args;
-} Benchmark;
-
-typedef struct {
+  Vec* args;
+  // Vec configured to store results of bench_fn.
+  Vec* results;
   // Runs executed before measuring, to warm up caches and the OpenMP thread
   // pool. Their timings are discarded.
   size_t warmup_runs;
   // Runs whose timings are recorded and summarised.
   size_t measured_runs;
-} BenchConfig;
+} Benchmark;
 
 typedef struct {
+  const char* name;
   size_t runs;
-  uint32_t triangles;
   double min_ms;
   double max_ms;
   double mean_ms;
@@ -44,11 +42,12 @@ typedef struct {
 
 // Runs `benchmark` `config.warmup_runs` times without recording timings, then
 // `config.measured_runs` times while recording them, and fills `stats`.
-Result bench_run(const Benchmark* benchmark,
-                 BenchConfig config,
-                 BenchStats* stats);
+Result bench_run(const Benchmark* benchmark, BenchStats* stats);
 
 // Prints the summary of a completed benchmark.
-void bench_stats_print(const BenchStats* stats, const char* name);
+void bench_stats_print(const BenchStats* stats);
+
+// Get a result of the benchmark form results_buf.
+void* bench_get_result(const Benchmark* benchmark);
 
 #endif

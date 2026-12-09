@@ -9,6 +9,7 @@ __attribute__((warn_unused_result)) typedef enum {
   RESULT_DATASET_EDGE_LOOP,
   RESULT_VEC_OUT_OF_MEMORY,
   RESULT_BENCH_INVALID_CONFIG,
+  RESULT_BENCH_INVALID_RESULT,
 } Result;
 
 #endif

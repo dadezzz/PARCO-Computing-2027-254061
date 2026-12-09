@@ -1,11 +1,11 @@
-#ifndef VEC_H
-#define VEC_H
+#ifndef VEC_VEC_H
+#define VEC_VEC_H
 
 #include <stddef.h>
 #include <stdio.h>
 
-#include "compare.h"
-#include "result.h"
+#include "../compare.h"
+#include "../result.h"
 
 typedef struct {
   void* values;

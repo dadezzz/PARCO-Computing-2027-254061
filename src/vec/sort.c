@@ -2,8 +2,8 @@
 
 #include <string.h>
 
-#include "compare.h"
-#include "result.h"
+#include "../compare.h"
+#include "../result.h"
 #include "vec.h"
 
 #define MERGE_SORT_CUTOFF 10
@@ -94,7 +94,7 @@ static void merge_sort_parallel(Vec* values, Vec* tmp, CompareFn compare) {
   merge_sorted(values, tmp, compare);
 }
 
-Result merge_sort(Vec* values, CompareFn compare) {
+Result vec_sort(Vec* values, CompareFn compare) {
   Vec tmp;
   Result res = vec_init(&tmp, values->value_size, values->length);
   if (res != RESULT_OK) {

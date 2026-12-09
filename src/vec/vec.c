@@ -6,10 +6,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "compare.h"
-#include "result.h"
+#include "../compare.h"
+#include "../result.h"
 
 Result vec_reserve(Vec* vec, size_t capacity) {
+  assert(capacity != 0);
+
   if (vec->capacity < capacity) {
     size_t new_capacity =
         capacity > vec->capacity * 2 ? capacity : vec->capacity * 2;
@@ -28,14 +30,12 @@ Result vec_reserve(Vec* vec, size_t capacity) {
 }
 
 Result vec_init(Vec* vec, size_t value_size, size_t capacity) {
-  assert(capacity != 0);
-
   vec->value_size = value_size;
   vec->capacity = 0;
   vec->length = 0;
   vec->values = NULL;
 
-  return vec_reserve(vec, capacity);
+  return vec_reserve(vec, capacity > 0 ? capacity : 1);
 }
 
 void vec_drop(Vec* vec) {

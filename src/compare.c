@@ -69,5 +69,19 @@ int compare_vertex_rank(const void* a, const void* b) {
     return 1;
   }
 
+  if (av.a < bv.a) {
+    return -1;
+  }
+
+  if (av.a > bv.a) {
+    return 1;
+  }
+
   return 0;
+}
+
+int compare_triangles_count(const void* a, const void* b) {
+  uint64_t aa = *(const uint64_t*)a;
+  uint64_t bb = *(const uint64_t*)b;
+  return aa == bb ? 0 : 1;
 }

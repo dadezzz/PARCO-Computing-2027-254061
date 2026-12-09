@@ -31,7 +31,7 @@ endif
 # Disable assert macros.
 build-release: CPPFLAGS += -DNDEBUG
 # Enable compiler optimizations.
-build-release: CFLAGS += -O3
+build-release: CFLAGS += -O3 -march=native
 # Strip the debug symbols.
 build-release: LDFLAGS += -s
 build-release: build/out

@@ -5,37 +5,36 @@
 #PBS -j oe
 #PBS -q shortCPUQ
 #PBS -l walltime=01:00:00
-#PBS -l select=1:ncpus=8:mem=2gb
+#PBS -l select=1:ncpus=16:mem=2gb
 
 set -eu
-
-# PBS starts jobs in $HOME, so move to the directory qsub was called from.
 cd "${PBS_O_WORKDIR:-$PWD}"
 
 echo "Running in: $(pwd) on node $(hostname)"
-lscpu | grep -E "Model name|Socket|Core|NUMA node\(s\)"
+echo
+# lscpu
 echo
 
-module load GCC/13.2.0
-gcc --version
+# module load GCC/13.2.0
+# gcc --version
 
-# Dataset to analyse, relative to the repository root.
-DATASET=""
-# Number of discarded warm-up runs and number of measured runs.
-WARMUP_RUNS="${WARMUP_RUNS:-1}"
-MEASURED_RUNS="${MEASURED_RUNS:-5}"
+WARMUP_RUNS=1
+MEASURED_RUNS=5
 
-echo "Host:      $(hostname)"
-echo "Directory: $(pwd)"
-echo "Dataset:   ${DATASET}"
-echo "Threads:   ${OMP_NUM_THREADS}"
-echo "Runs:      ${WARMUP_RUNS} warm-up + ${MEASURED_RUNS} measured"
-echo
+for s in static dynamic ; do
+    export CPPFLAGS="-D WARMUP_RUNS=$WARMUP_RUNS -D MEASURED_RUNS=$MEASURED_RUNS -D COUNT_TRIANGLES_SCHED_TYPE=$s"
+    make -j $(nproc) build-release
+    echo
+    echo "Running with COUNT_TRIANGLES_SCHED_TYPE=$s"
 
-make build-release
-echo
+    for t in 1 2 4 8 16 ; do
+        export OMP_NUM_THREADS="$t"
+        echo "Running with OMP_NUM_THREADS=$t"
 
-./build/out "${DATASET}" "${WARMUP_RUNS}" "${MEASURED_RUNS}"
-echo
-
-echo "./build/out finished with exit code $?"
+        for d in $(ls datasets/) ; do
+            echo "Running with DATASET=$d"
+            ./build/out "./datasets/$d"
+            echo
+        done
+    done
+done

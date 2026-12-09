@@ -6,9 +6,9 @@
 
 #include "edge.h"
 #include "result.h"
-#include "vec.h"
+#include "vec/vec.h"
 
-Result csr_adjacency_init(CSRMatrix* csr, Vec* edges, size_t vertex_count) {
+Result csr_init(CSR* csr, Vec* edges, size_t vertex_count) {
   Result res = RESULT_OK;
 
   res = vec_init(&csr->rows, sizeof(uint32_t), vertex_count + 1);
@@ -43,12 +43,12 @@ exit:
   return res;
 }
 
-void csr_drop(CSRMatrix* csr) {
+void csr_drop(CSR* csr) {
   vec_drop(&csr->rows);
   vec_drop(&csr->cols);
 }
 
-void csr_row_slice(CSRMatrix* csr, Vec* slice, size_t row) {
+void csr_row_slice(CSR* csr, Vec* slice, size_t row) {
   uint32_t row_start = *(uint32_t*)vec_at(&csr->rows, row);
   uint32_t row_end = *(uint32_t*)vec_at(&csr->rows, row + 1);
   vec_slice_init(&csr->cols, slice, row_start, row_end);

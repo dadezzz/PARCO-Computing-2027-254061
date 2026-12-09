@@ -8,7 +8,11 @@
 
 #include "edge.h"
 #include "result.h"
-#include "vec.h"
+#include "vec/vec.h"
+
+#ifndef PARSE_LINES_SCHED_TYPE
+#define PARSE_LINES_SCHED_TYPE static
+#endif
 
 static Result parse_uint32_t(Vec* buf, uint32_t* value) {
   assert(buf->length > 0);
@@ -31,16 +35,16 @@ static Result parse_uint32_t(Vec* buf, uint32_t* value) {
 static Result parse_line(Vec* line, Edge* edge) {
   Result res = RESULT_OK;
 
-  Vec vertex_a_digits;
-  res = vec_init(&vertex_a_digits, sizeof(char), 1);
+  Vec digits_a;
+  res = vec_init(&digits_a, sizeof(char), 2);
   if (res != RESULT_OK) {
-    goto exit;
+    goto digits_a_error;
   }
 
-  Vec vertex_b_digits;
-  res = vec_init(&vertex_b_digits, sizeof(char), 1);
+  Vec digits_b;
+  res = vec_init(&digits_b, sizeof(char), 2);
   if (res != RESULT_OK) {
-    goto exit;
+    goto digits_b_error;
   }
 
   int found_separator = 0;
@@ -50,41 +54,42 @@ static Result parse_line(Vec* line, Edge* edge) {
 
     if (c >= '0' && c <= '9') {
       if (found_separator) {
-        res = vec_push(&vertex_b_digits, &c);
+        res = vec_push(&digits_b, &c);
       } else {
-        res = vec_push(&vertex_a_digits, &c);
+        res = vec_push(&digits_a, &c);
       }
 
       if (res != RESULT_OK) {
-        goto exit;
+        goto parse_error;
       }
     } else {
       // Allow also for separators of multiple characters.
-      if (found_separator && vertex_b_digits.length > 0) {
+      if (found_separator && digits_b.length > 0) {
         res = RESULT_DATASET_INVALID;
-        goto exit;
+        goto parse_error;
       } else {
         found_separator = 1;
       }
     }
   }
 
-  if (vertex_a_digits.length == 0 || !found_separator ||
-      vertex_b_digits.length == 0) {
+  if (digits_a.length == 0 || !found_separator || digits_b.length == 0) {
     res = RESULT_DATASET_INVALID;
-    goto exit;
+    goto parse_error;
   }
 
-  res = parse_uint32_t(&vertex_a_digits, &edge->a);
+  res = parse_uint32_t(&digits_a, &edge->a);
   if (res != RESULT_OK) {
-    goto exit;
+    goto parse_error;
   }
 
-  res = parse_uint32_t(&vertex_b_digits, &edge->b);
+  res = parse_uint32_t(&digits_b, &edge->b);
 
-exit:
-  vec_drop(&vertex_b_digits);
-  vec_drop(&vertex_a_digits);
+parse_error:
+digits_b_error:
+  vec_drop(&digits_b);
+digits_a_error:
+  vec_drop(&digits_a);
   return res;
 }
 
@@ -104,7 +109,7 @@ static Result parse_lines(Vec* lines, Vec* edges) {
   edges->length = lines->length;
   statuses.length = lines->length;
 
-#pragma omp parallel for
+#pragma omp parallel for schedule(PARSE_LINES_SCHED_TYPE)
   for (size_t i = 0; i < lines->length; i++) {
     Vec* line = vec_at(lines, i);
     Edge edge;
@@ -164,7 +169,7 @@ static Result read_lines(FILE* file, Vec* lines) {
   // Usually at least 3/4 chars per line.
   Result res = vec_init(&line_tmp, sizeof(char), 4);
   if (res != RESULT_OK) {
-    goto exit;
+    goto error;
   }
 
   while (1) {
@@ -174,7 +179,7 @@ static Result read_lines(FILE* file, Vec* lines) {
     if ((c == EOF && line_tmp.length != 0) || c == '\n') {
       res = vec_push(lines, &line_tmp);
       if (res != RESULT_OK) {
-        goto exit;
+        goto error;
       }
 
       res = vec_init(&line_tmp, sizeof(char), 4);
@@ -189,49 +194,49 @@ static Result read_lines(FILE* file, Vec* lines) {
     if (c != '\r') {
       res = vec_push(&line_tmp, &c);
       if (res != RESULT_OK) {
-        goto exit;
+        goto error;
       }
     }
   }
 
   printf("Read %lu lines of dataset into memory.\n", lines->length);
 
-exit:
+error:
   vec_drop(&line_tmp);
   return res;
 }
 
 Result load_dataset(char* dataset_path, Vec* edges) {
+  Result res = RESULT_OK;
+
   FILE* file = fopen(dataset_path, "r");
   if (file == NULL) {
-    return RESULT_DATASET_NOT_OPENED;
+    res = RESULT_DATASET_NOT_OPENED;
+    goto file_error;
   }
-
-  Result res = RESULT_OK;
 
   Vec lines;
   res = vec_init(&lines, sizeof(Vec), 1);
   if (res != RESULT_OK) {
-    goto exit;
+    goto lines_error;
   }
 
   res = read_lines(file, &lines);
   if (res != RESULT_OK) {
-    goto exit;
+    goto lines_error;
   }
 
   res = parse_lines(&lines, edges);
 
   printf("Loaded %lu edges from dataset.\n", edges->length);
 
-exit:
-#pragma omp parallel for
+lines_error:
   for (size_t i = 0; i < lines.length; i++) {
     Vec* line = vec_at(&lines, i);
     vec_drop(line);
   }
-
   vec_drop(&lines);
   fclose(file);
+file_error:
   return res;
 }
