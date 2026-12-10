@@ -39,9 +39,9 @@ uint64_t count_triangles(CSR* csr) {
         uint32_t* ngb_of_v1 = vec_at(&v1_ngbs, v1_merge_i);
         uint32_t* ngb_of_v2 = vec_at(&v2_ngbs, v2_merge_i);
 
-        if (ngb_of_v1 < ngb_of_v2) {
+        if (*ngb_of_v1 < *ngb_of_v2) {
           v1_merge_i++;
-        } else if (ngb_of_v1 > ngb_of_v2) {
+        } else if (*ngb_of_v1 > *ngb_of_v2) {
           v2_merge_i++;
         } else {
           triangles++;
