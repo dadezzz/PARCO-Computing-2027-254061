@@ -1,0 +1,231 @@
+date:        2026-12-10T12:00:36Z
+host:        hpc3-c11-n28.unitn.it
+directory:   /home/davide.zarantonello/parallel-deliverable
+git commit:  df778998047233cd771fc7858294c81f45fe3910
+git dirty:   0 modified files
+compiler:    gcc (GCC) 13.3.0
+OpenMP env:  OMP_PROC_BIND=close OMP_PLACES=cores (all variants)
+
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  96
+On-line CPU(s) list:                     0-95
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Gold 6252N CPU @ 2.30GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      1
+Core(s) per socket:                      24
+Socket(s):                               4
+Stepping:                                7
+BogoMIPS:                                4600.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts pku ospke avx512_vnni md_clear flush_l1d arch_capabilities
+L1d cache:                               3 MiB (96 instances)
+L1i cache:                               3 MiB (96 instances)
+L2 cache:                                96 MiB (96 instances)
+L3 cache:                                143 MiB (4 instances)
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-23
+NUMA node1 CPU(s):                       24-47
+NUMA node2 CPU(s):                       48-71
+NUMA node3 CPU(s):                       72-95
+Vulnerability Gather data sampling:      Mitigation; Microcode
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT disabled
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Mitigation; TSX disabled
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+pid 2977436's current affinity list: 0-15
+
+policy: default
+preferred node: current
+physcpubind: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+cpubind: 0
+nodebind: 0
+membind: 0 1 2 3
+preferred:
+
+#### invocation 2026-12-10T12:00:36Z on hpc3-c11-n28.unitn.it
+datasets:    ca-AstroPh.txt ca-CondMat.txt ca-HepTh.txt com-dblp.ungraph.txt facebook_combined.txt
+threads:     1 2 4 8 16
+schedules:   static dynamic:64 guided:64
+variants:    omp-degree seq-degree omp-id seq-id omp-degree-desc seq-degree-desc
+runs:        1 warm-up + 15 measured
+
+== build: omp-degree ==
+make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s
+
+== affinity probe: ca-AstroPh.txt, 16 threads, close/cores ==
+level 1 thread 0x14a6e4496500 affinity 0
+level 1 thread 0x14a6e3d76640 affinity 1
+level 1 thread 0x14a6e3b75640 affinity 2
+level 1 thread 0x14a6e3974640 affinity 3
+level 1 thread 0x14a6e3773640 affinity 4
+level 1 thread 0x14a6e3572640 affinity 5
+level 1 thread 0x14a6e2279640 affinity 6
+level 1 thread 0x14a6e2078640 affinity 7
+level 1 thread 0x14a6e1e77640 affinity 8
+level 1 thread 0x14a6e1c76640 affinity 9
+level 1 thread 0x14a6e1a75640 affinity 10
+level 1 thread 0x14a6e1874640 affinity 11
+level 1 thread 0x14a6e1673640 affinity 12
+level 1 thread 0x14a6e1472640 affinity 13
+level 1 thread 0x14a6e1271640 affinity 14
+level 1 thread 0x14a6e1070640 affinity 15
+STAT,dataset lines,396164
+STAT,timed read_lines,116.086
+STAT,dataset malformed lines,4
+STAT,timed parse_lines,19.988
+STAT,loop edges,60
+STAT,timed normalize_dataset,1.652
+STAT,timed vec_sort by id,34.667
+STAT,timed vec_deduplicate,1.942
+STAT,|E|,198050
+STAT,timed remap_ids_without_spaces,36.632
+STAT,|V|,18771
+STAT,timed calculate_vertex_degrees,1.003
+STAT,timed vec_sort v_and_dvs,6.402
+STAT,timed remap_ids_by_degree,0.191
+STAT,timed vec_sort by degree,17.811
+STAT,timed csr_init,1.040
+STAT,timed preprocess,245.786
+STAT,timed count_triangles,9.939
+STAT,T(G),1351441
+STAT,d(v) max,504
+STAT,d(v) mean,21.10
+STAT,d(v) rms,37.14
+STAT,d+(v) max,66
+STAT,d+(v) mean,10.55
+STAT,sqrt(2 |E|),629
+STAT,sum d+(v) d(v),7894472
+STAT,threads,16
+STAT,procs,16
+STAT,openmp,1
+STAT,omp schedule kind,-2147483647
+STAT,omp schedule chunk,0
+STAT,orient_by_degree,1
+STAT,orient_by_degree_order,ascending
+
+== build: seq-degree ==
+make build-release ENABLE_OPENMP=false ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
+  LDFLAGS = -lm -lgomp -s
+
+== build: omp-id ==
+make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=false ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s
+
+== build: seq-id ==
+make build-release ENABLE_OPENMP=false ORIENT_BY_DEGREE=false ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
+  LDFLAGS = -lm -lgomp -s
+
+== build: omp-degree-desc ==
+make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=true COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D ORIENT_BY_DEGREE_DESCENDING -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s
+
+== build: seq-degree-desc ==
+make build-release ENABLE_OPENMP=false ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=true COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D ORIENT_BY_DEGREE_DESCENDING -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
+  LDFLAGS = -lm -lgomp -s
+
+#### invocation 2026-12-10T12:25:49Z on hpc3-c11-n28.unitn.it
+datasets:    wiki-Talk.txt
+threads:     1 2 4 8 16
+schedules:   static dynamic:64 guided:64
+variants:    omp-degree seq-degree
+runs:        1 warm-up + 10 measured
+
+== build: omp-degree ==
+make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s
+
+== build: seq-degree ==
+make build-release ENABLE_OPENMP=false ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
+  LDFLAGS = -lm -lgomp -s
+
+#### invocation 2026-12-10T12:45:20Z on hpc3-c11-n28.unitn.it
+datasets:    ca-AstroPh.txt ca-CondMat.txt ca-HepTh.txt com-dblp.ungraph.txt facebook_combined.txt wiki-Talk.txt
+threads:     16
+schedules:   static:1 static:64 static:4096 dynamic:1 dynamic:8 dynamic:512 dynamic:4096
+variants:    omp-degree
+runs:        1 warm-up + 10 measured
+
+== build: omp-degree ==
+make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s
+
+#### invocation 2026-12-10T12:52:08Z on hpc3-c11-n28.unitn.it
+datasets:    wiki-Talk.txt
+threads:     1 4 16
+schedules:   dynamic:64
+variants:    omp-id seq-id omp-degree-desc seq-degree-desc
+runs:        1 warm-up + 10 measured
+
+== build: omp-id ==
+make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=false ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s
+
+== build: seq-id ==
+make build-release ENABLE_OPENMP=false ORIENT_BY_DEGREE=false ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
+  LDFLAGS = -lm -lgomp -s
+
+== build: omp-degree-desc ==
+make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=true COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D ORIENT_BY_DEGREE_DESCENDING -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s
+
+== build: seq-degree-desc ==
+make build-release ENABLE_OPENMP=false ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=true COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D ORIENT_BY_DEGREE_DESCENDING -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
+  LDFLAGS = -lm -lgomp -s

@@ -1,0 +1,59 @@
+GEN build/compile_flags.txt
+CC build/objects/compare.o
+CC build/objects/csr.o
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/csr.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+CC build/objects/dataset.o
+In file included from src/vec/vec.h:8,
+                 from src/dataset.h:4,
+                 from src/dataset.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+CC build/objects/main.o
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/count.h:6,
+                 from src/main.c:10:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+src/main.c: In function ‘remap_ids_without_spaces’:
+src/main.c:44:9: warning: variable ‘found’ set but not used [-Wunused-but-set-variable]
+   44 |     int found;
+      |         ^~~~~
+CC build/objects/count.o
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/count.h:6,
+                 from src/count.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+CC build/objects/vec/sort.o
+In file included from src/vec/vec.h:8,
+                 from src/vec/sort.h:5,
+                 from src/vec/sort.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+CC build/objects/vec/vec.o
+In file included from src/vec/vec.h:8,
+                 from src/vec/vec.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+src/vec/vec.c: In function ‘vec_at’:
+src/vec/vec.c:59:22: warning: pointer of type ‘void *’ used in arithmetic [-Wpointer-arith]
+   59 |   return vec->values + (vec->value_size * position);
+      |                      ^
+GEN build/link_flags.txt
+LD build/out
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D ORIENT_BY_DEGREE -D ORIENT_BY_DEGREE_DESCENDING -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
+  LDFLAGS = -lm -fopenmp -lgomp -s

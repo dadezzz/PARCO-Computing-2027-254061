@@ -1,0 +1,92 @@
+GEN build/compile_flags.txt
+GEN build/link_flags.txt
+CC build/objects/compare.o
+CC build/objects/csr.o
+CC build/objects/dataset.o
+CC build/objects/main.o
+CC build/objects/vec/sort.o
+CC build/objects/vec/vec.o
+CC build/objects/count.o
+In file included from src/vec/vec.h:8,
+                 from src/vec/vec.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+In file included from src/vec/vec.h:8,
+                 from src/dataset.h:4,
+                 from src/dataset.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+In file included from src/vec/vec.h:8,
+                 from src/vec/sort.h:5,
+                 from src/vec/sort.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/csr.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/count.h:6,
+                 from src/count.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+src/count.c: In function ‘count_triangles’:
+src/count.c:23: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+   23 | #pragma omp parallel for schedule(COUNT_TRIANGLES_SCHED_TYPE) \
+      | 
+src/vec/sort.c: In function ‘merge_sort_parallel’:
+src/vec/sort.c:92: warning: ignoring ‘#pragma omp task’ [-Wunknown-pragmas]
+   92 | #pragma omp task
+      | 
+src/vec/sort.c:95: warning: ignoring ‘#pragma omp taskwait’ [-Wunknown-pragmas]
+   95 | #pragma omp taskwait
+      | 
+src/vec/sort.c: In function ‘vec_sort’:
+src/vec/sort.c:108: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  108 | #pragma omp parallel
+      | 
+src/vec/sort.c:109: warning: ignoring ‘#pragma omp single’ [-Wunknown-pragmas]
+  109 | #pragma omp single
+      | 
+src/vec/vec.c: In function ‘vec_at’:
+src/vec/vec.c:59:22: warning: pointer of type ‘void *’ used in arithmetic [-Wpointer-arith]
+   59 |   return vec->values + (vec->value_size * position);
+      |                      ^
+src/dataset.c: In function ‘parse_lines’:
+src/dataset.c:96: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+   96 | #pragma omp parallel for schedule(static)
+      | 
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/count.h:6,
+                 from src/main.c:10:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+src/main.c: In function ‘remap_ids_without_spaces’:
+src/main.c:39: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+   39 | #pragma omp parallel for schedule(static)
+      | 
+src/main.c:44:9: warning: variable ‘found’ set but not used [-Wunused-but-set-variable]
+   44 |     int found;
+      |         ^~~~~
+src/main.c: In function ‘remap_ids_by_degree’:
+src/main.c:103: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  103 | #pragma omp parallel for schedule(static)
+      | 
+src/main.c: At top level:
+src/main.c:86:15: warning: ‘remap_ids_by_degree’ defined but not used [-Wunused-function]
+   86 | static Result remap_ids_by_degree(Vec* edges,
+      |               ^~~~~~~~~~~~~~~~~~~
+LD build/out
+Compiled with:
+  CPPFLAGS = -MMD -MP -D COUNT_TRIANGLES_SCHED_TYPE=runtime -D NDEBUG
+  CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
+  LDFLAGS = -lm -lgomp -s
