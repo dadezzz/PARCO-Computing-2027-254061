@@ -1,4 +1,4 @@
-# Parallel Triangle Counting
+# Parallel Deliverable 1
 
 Exact triangle counter for undirected graphs, written in C with OpenMP.
 
@@ -11,12 +11,12 @@ rows is the parallel region, and it carries a `reduction(+ : triangles)`.
 ## Build
 
 ```sh
-make build-release        # -O3, asserts disabled
+make build-release        # -O3, -march=native asserts disabled
 make build-debug          # -g, AddressSanitizer + UndefinedBehaviorSanitizer
 ```
 
-`build-release` writes `build/out`. The flags are `-std=c17 -fopenmp -O3` plus
-the warnings configured in the `Makefile`.
+The executable is written into `build/out`. The full compilation flags are in
+the `Makefile`.
 
 ## Run
 
@@ -25,24 +25,24 @@ the warnings configured in the `Makefile`.
 ```
 
 The program preprocesses the graph once, counts triangles once, and prints
-machine-readable lines. There is no in-process benchmark harness: a _sample_ is
-one run of the process, and median, 90th percentile, speedup $T_1/T_p$ and
-efficiency $S_p/p$ are derived later from many runs. Repetition is therefore the
-job of the shell, see [Batch runs](#batch-runs).
+machine-readable lines. A _sample_ is one run of the process, and median, 90th
+percentile, speedup $T_1/T_p$ and efficiency $S_p/p$ are derived later from
+repeated runs (see [Batch runs](#batch-runs)).
 
 Two parts are timed and reported separately:
 
 - `STAT,timed count_triangles,<ms>` is the counting kernel alone.
 - `STAT,timed preprocess,<ms>` is the whole pipeline before it (parsing,
   deduplication, id remapping, the degree orientation and the CSR construction).
-  If `ORIENT_BY_DEGREE=false` then it also includes the time used to calculate
-  vertex degree, the value returned by `STAT,timed calculate_vertex_degrees`
-  must be subtracted from the preprocessing time.
+
+  If `ORIENT_BY_DEGREE=false` then the value of
+  `STAT,timed calculate_vertex_degrees` must be subtracted from the
+  preprocessing time.
 
 Threads and scheduling come from the environment:
 
 ```sh
-OMP_NUM_THREADS=8 OMP_PROC_BIND=close OMP_PLACES=cores ./build/out datasets/wiki-Talk.txt
+OMP_SCHEDULE=static OMP_NUM_THREADS=8 OMP_PROC_BIND=close OMP_PLACES=cores ./build/out datasets/wiki-Talk.txt
 ```
 
 The scheduling strategy is a compile-time constant of the kernel
@@ -69,18 +69,13 @@ dropped, and `(a, b)` is normalized to `(min, max)`. Duplicate edges are removed
 after sorting, so files that list both directions of an undirected edge are
 fine.
 
-## Graph statistics
+## Output
 
 Alongside the timings the binary prints one `STAT,<label>,<value>` line per
-structural quantity. These are the source of every structural number in
-`report/report.typ`:
+structural quantity, the source of every structural number in the report.
 
-```sh
-OMP_NUM_THREADS=1 ./build/out datasets/wiki-Talk.txt
-```
-
-```
-TIMED,count_triangles,1576.262
+```text
+STAT,timed count_triangles,1390.527
 STAT,T(G),9203519
 STAT,d(v) max,100029
 STAT,d(v) mean,3.89
@@ -92,102 +87,78 @@ STAT,sum d+(v) d(v),333310060
 ```
 
 - `d(v)` is the undirected degree of the cleaned graph.
-- `d+(v)` is the length of each CSR row after the degree orientation, i.e. the
-  oriented out-degree, with `max` and `mean` over all vertices.
-- `sqrt(2 |E|)` is the bound the orientation guarantees for every `d+(v)`.
+- `d+(v)` is the oriented out-degree, i.e. the CSR row length, with `max` and
+  `mean` over all vertices; the orientation guarantees `d+(v) <= sqrt(2 |E|)`.
 - `sum d+(v) d(v)` is the cost model used in the report: the merge intersection
   of row `u` scans one element of `N+(u)` or of a neighbour's out-list per step,
   so the row cost is proportional to `d+(u) + sum_{v in N+(u)} d+(v)`.
 
 `STAT,threads` and `STAT,procs` record the OpenMP thread count actually used and
 the processors visible to the runtime, so a sample can be validated against the
-configuration it claims to belong to. All the statistics are printed for the
-same run that produced the triangle count.
+configuration it claims to belong to.
 
 ## Correctness
 
-- The kernel counts exactly: a 64-bit integer `+` under `reduction`, no atomics,
-  no floating point. The accumulator is 64-bit, so a graph with more than
-  $2^{32}-1$ triangles cannot wrap.
-- A 3-edge triangle, `K_4`, `K_5`, a path and a bowtie have known counts and are
-  used to check the pipeline end to end.
-- The count must be identical for every thread count and every schedule.
-  `run.pbs` aborts as soon as a run of a configuration disagrees with the first
-  run of that configuration.
+The kernel counts exactly: a 64-bit integer `+` under `reduction`, no atomics,
+no floating point. It must be identical for every thread count and schedule;
+`run.sh` aborts as soon as a run disagrees with the first run of its
+configuration. The [tiny graphs](#datasets) have hand-checked counts and
+exercise the pipeline end to end.
 
 ## Datasets
 
-From the [SNAP Large Network Dataset Collection](http://snap.stanford.edu/data).
-Download into `datasets/` (git-ignored):
+`datasets/tiny/` holds hand-written inputs with known counts:
 
-| File | Source | `|V|` | `|E|` | max `d` | triangles | | --- | --- | ---: |
----: | ---: | ---: | | `musae_git_edges.csv` |
-[Musae git](https://snap.stanford.edu/data/github-social.html) | 37 700 | 289
-003 | 9 458 | 523 810 | | `large_twitch_edges.csv` |
-[Twitch](https://snap.stanford.edu/data/twitch-social-networks.html) | 168 114 |
-6 797 557 | 35 279 | 54 148 895 | | `twitter_combined.txt` |
-[Twitter](https://snap.stanford.edu/data/ego-Twitter.html) | 81 306 | 1 342 296
-| 3 383 | 13 082 506 | | `wiki-Talk.txt` |
+| File | `|V|` | `|E|` | triangles | | ---------- | ----- | ----- | --------- |
+| `path.txt` | 4 | 3 | 0 | | `triangle.txt` | 3 | 3 | 1 | | `bowtie.txt` | 5 | 6
+| 2 | | `k4.txt` | 4 | 6 | 4 | | `k5.txt` | 5 | 10 | 10 |
+
+The large graphs in `datasets/` come from the
+[SNAP Large Network Dataset Collection](http://snap.stanford.edu/data);
+
+| File | Source | `|V|` | `|E|` | max `d(v)` | triangles | |
+----------------------- |
+------------------------------------------------------------ | --------- |
+--------- | ------- | --------- | | `ca-AstroPh.txt` |
+[AstroPh](https://snap.stanford.edu/data/ca-AstroPh.html) | 18 771 | 198 050 |
+504 | 1 351 441 | | `ca-CondMat.txt` |
+[CondMat](https://snap.stanford.edu/data/ca-CondMat.html) | 23 133 | 93 439 |
+279 | 173 361 | | `ca-HepTh.txt` |
+[HepTh](https://snap.stanford.edu/data/ca-HepTh.html) | 9 875 | 25 973 | 65 | 28
+339 | | `com-dblp.ungraph.txt` |
+[DBLP](https://snap.stanford.edu/data/com-DBLP.html) | 317 080 | 1 049 866 | 343
+| 2 224 385 | | `facebook_combined.txt` |
+[Facebook](https://snap.stanford.edu/data/ego-Facebook.html) | 4 039 | 88 234 |
+1 045 | 1 612 010 | | `wiki-Talk.txt` |
 [WikiTalk](https://snap.stanford.edu/data/wiki-Talk.html) | 2 394 385 | 4 659
 565 | 100 029 | 9 203 519 |
 
-The `|V|` and `|E|` columns are _after_ preprocessing. Regenerate the whole
-table with:
-
-```sh
-for f in musae_git_edges.csv large_twitch_edges.csv twitter_combined.txt wiki-Talk.txt; do
-  echo "=== $f ==="
-  ./build/out "datasets/$f" 0 1 | sed -n '/Graph statistics/,$p'
-done
-```
-
 ## Layout
 
-| File                | Contents                                                          |
-| ------------------- | ----------------------------------------------------------------- |
-| `src/dataset.c`     | parallel edge-list parsing, self-loop removal                     |
-| `src/vec/vec.c`     | dynamic array, binary search, deduplication                       |
-| `src/vec/sort.c`    | parallel merge sort (`omp task`)                                  |
-| `src/main.c`        | pipeline: clean, dense ids, degree orientation, CSR, count, stats |
-| `src/csr.c`         | CSR construction (count, prefix sum, scatter)                     |
-| `src/count.c`       | merge-intersection triangle kernel                                |
-| `src/macros.h`      | `TIMED` and `STAT` output macros                                  |
-| `report/report.typ` | the report (Typst)                                                |
+| File             | Contents                                                          |
+| ---------------- | ----------------------------------------------------------------- |
+| `src/dataset.c`  | parallel edge-list parsing, self-loop removal                     |
+| `src/vec/vec.c`  | dynamic array, binary search, deduplication                       |
+| `src/vec/sort.c` | parallel merge sort (using `omp task`)                            |
+| `src/main.c`     | pipeline: clean, dense ids, degree orientation, CSR, count, stats |
+| `src/csr.c`      | CSR construction (count, prefix sum, scatter)                     |
+| `src/count.c`    | merge-intersection triangle kernel                                |
+| `src/macros.h`   | `TIMED` and `STAT` output macros                                  |
 
 ## Batch runs
 
-`run.pbs` is the whole measurement campaign. It sweeps datasets × schedules ×
-thread counts, runs each configuration `WARMUP_RUNS` times without recording and
-`MEASURED_RUNS` times with recording, and writes **raw samples only** — it does
-not aggregate:
+`run.sh` is the whole measurement campaign, submitted on the cluster through
+`job.pbs`. It sweeps datasets × variants × schedules × thread counts, runs each
+configuration `WARMUP_RUNS` times without recording and `MEASURED_RUNS` times
+with recording, and writes raw samples only:
 
-| File                  | Contents                                                                                  |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| `results/samples.csv` | one row per measured run: `dataset,schedule,threads,run,count_ms,preprocess_ms,triangles` |
-| `results/meta.csv`    | the `TIMED`/`STAT` lines, one set per configuration                                       |
-| `results/raw/*.log`   | the full output of every run, for auditing                                                |
+| File                      | Contents                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `results/samples.csv`     | one row per measured run: `dataset,variant,schedule,chunk,threads,run,count_ms,preprocess_ms,triangles` |
+| `results/phases.csv`      | one row per run and preprocessing phase: `...,phase,ms`                                                 |
+| `results/meta.csv`        | the structural `STAT` lines, once per configuration                                                     |
+| `results/environment.txt` | machine, compiler, git commit and build flags                                                           |
+| `results/raw/*.log`       | the full output of every run, for auditing                                                              |
 
 Median, 90th percentile, speedup $T_1/T_p$ and efficiency $S_p/p$ are computed
 later from `results/samples.csv`. Every knob is an environment variable:
-
-```sh
-DATASETS="musae_git_edges.csv twitter_combined.txt" \
-THREAD_COUNTS="1 2 4 8 16" \
-SCHEDULES="static dynamic,64 guided,64" \
-MEASURED_RUNS=20 \
-sh run.pbs
-```
-
-`SCHED_TYPE` selects how the schedule is applied: `runtime` (default) builds
-once and sets `OMP_SCHEDULE` per run; any other value builds once per schedule
-entry, which is the fallback for a `libomp` too old for `schedule(runtime)`.
-
-```sh
-SCHED_TYPE=static sh run.pbs    # rebuild per schedule, works with libomp 18
-```
-
-## Report
-
-```sh
-typst compile report/report.typ
-```

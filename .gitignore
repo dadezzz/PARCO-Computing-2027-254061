@@ -1,5 +1,4 @@
 # Clangd cache folder.
 .cache/
-*.o
+triangle-count.o
 build/
-datasets/

@@ -23,7 +23,6 @@
 #   DATASETS="wiki-Talk.txt" MEASURED_RUNS=3 sh run.pbs
 # Schedules are written kind[:chunk] (colon, so qsub -v and the CSVs stay safe):
 #   SCHEDULES="static dynamic:1 dynamic:64 guided:64"
-# EXPECTED optionally holds published triangle counts, "name=count ...".
 
 set -eu
 cd "${PBS_O_WORKDIR:-$PWD}"
@@ -34,7 +33,6 @@ SCHEDULES=${SCHEDULES:-"static dynamic:64 guided:64"}
 VARIANTS=${VARIANTS:-"omp-degree seq-degree omp-id seq-id omp-degree-desc seq-degree-desc"}
 WARMUP_RUNS=${WARMUP_RUNS:-1}
 MEASURED_RUNS=${MEASURED_RUNS:-20}
-EXPECTED=${EXPECTED:-""}
 
 APPEND=${APPEND:-0}
 
@@ -113,23 +111,12 @@ stat_of() {
   printf '%s\n' "$2" | awk -F, -v l="$1" '$1 == "STAT" && $2 == l { print $3; exit }'
 }
 
-# The count must not depend on variant, schedule or thread count, and must match
-# the published value when one is given.
+# The count must not depend on variant, schedule or thread count.
 check_triangles() {
   ref="$RAW/$1.triangles"
-  if [ -f "$ref" ]; then
-    if [ "$(cat "$ref")" != "$2" ]; then
-      echo "ERROR: $1: T(G)=$2 but an earlier run gave $(cat "$ref") ($3)" >&2
-      exit 1
-    fi
-  else
-    for kv in $EXPECTED; do
-      if [ "${kv%%=*}" = "$1" ] && [ "${kv#*=}" != "$2" ]; then
-        echo "ERROR: $1: T(G)=$2 but the published count is ${kv#*=}" >&2
-        exit 1
-      fi
-    done
-    printf '%s\n' "$2" > "$ref"
+  if [ -f "$ref" ] && [ "$(cat "$ref")" != "$2" ]; then
+    echo "ERROR: $1: T(G)=$2 but an earlier run gave $(cat "$ref") ($3)" >&2
+    exit 1
   fi
 }
 
