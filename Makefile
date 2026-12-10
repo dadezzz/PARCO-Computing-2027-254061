@@ -7,10 +7,11 @@ all: build-debug
 
 # Generate .d files to recompile when header files change.
 CPPFLAGS += -MMD -MP
-# Set C standard to 23, parse openmp directives and enable some stricter diagnostics.
-CFLAGS   += -std=c17 -fopenmp -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow
+# Set C standard to 23, parse openmp directives and enable some stricter
+# diagnostics.
+CFLAGS   += -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow
 # Link to openmp library and libm (used by the benchmark statistics).
-LDFLAGS  += -fopenmp -lm
+LDFLAGS  += -lm -lomp
 
 # Include the header files generated with -MMD in $CPPFLAGS.
 -include $(DEPS)
@@ -19,6 +20,26 @@ LDFLAGS  += -fopenmp -lm
 build-debug: CFLAGS += -g -fsanitize=address -fsanitize=undefined
 build-debug: LDFLAGS += -fsanitize=address -fsanitize=undefined
 build-debug: build/out
+
+# Used in the PBS script to allow runtime selection of the OpenMP scheduling.
+# Disabled by default since the OpenMP version in Alpine doesn't support
+# dynamic schedules.
+ifeq ($(COUNT_TRIANGLES_SCHED_TYPE_RUNTIME),true)
+CPPFLAGS += -D COUNT_TRIANGLES_SCHED_TYPE=runtime
+endif
+
+# Allow to disable OpenMP to obtain a sequential baseline program by setting
+# ENABLE_OPENMP=false before running make.
+ifneq ($(ENABLE_OPENMP),false)
+CFLAGS += -fopenmp
+LDFLAGS += -fopenmp
+endif
+
+# Allow to run without re-orienting the edges by degree by setting
+# ORIENT_BY_DEGREE=false before running make.
+ifneq ($(ORIENT_BY_DEGREE),false)
+CPPFLAGS += -D ORIENT_BY_DEGREE
+endif
 
 ifeq ($(CC),clang)
 LDFLAGS += -fuse-ld=lld -rtlib=compiler-rt -unwindlib=libunwind
@@ -29,12 +50,16 @@ build-debug: build/compile_commands.json
 endif
 
 # Disable assert macros.
-build-release: CPPFLAGS += -DNDEBUG
+build-release: CPPFLAGS += -D NDEBUG
 # Enable compiler optimizations.
 build-release: CFLAGS += -O3 -march=native
 # Strip the debug symbols.
 build-release: LDFLAGS += -s
 build-release: build/out
+	@echo "Compiled with:"
+	@echo "  CPPFLAGS = $(CPPFLAGS)"
+	@echo "  CFLAGS = $(CFLAGS)"
+	@echo "  LDFLAGS = $(LDFLAGS)"
 
 # Link the executable.
 build/out: $(OBJECTS) build/link_flags.txt

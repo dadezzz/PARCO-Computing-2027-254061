@@ -4,9 +4,11 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "edge.h"
+#include "macros.h"
 #include "result.h"
 #include "vec/vec.h"
 
@@ -14,163 +16,123 @@
 #define PARSE_LINES_SCHED_TYPE static
 #endif
 
-static Result parse_uint32_t(Vec* buf, uint32_t* value) {
-  assert(buf->length > 0);
-
+static void parse_uint32_t(Vec* buf, uint32_t* value) {
   *value = 0;
 
   for (size_t i = 0; i < buf->length; i++) {
-    char c = *(char*)vec_at(buf, i);
-
-    // Shouldn't happen because load_dataset already filters digits.
-    assert(c >= '0' && c <= '9');
-
+    char* digit = vec_at(buf, i);
     *value *= 10;
-    *value += (uint32_t)(c - '0');
+    *value += (uint32_t)(*digit - '0');
   }
-
-  return RESULT_OK;
 }
 
 static Result parse_line(Vec* line, Edge* edge) {
   Result res = RESULT_OK;
 
   Vec digits_a;
-  res = vec_init(&digits_a, sizeof(char), 2);
-  if (res != RESULT_OK) {
-    goto digits_a_error;
-  }
-
+  res = vec_init(&digits_a, sizeof(char), 16);
+  ON_ERROR(res, goto pre_digits_a_error)
   Vec digits_b;
-  res = vec_init(&digits_b, sizeof(char), 2);
-  if (res != RESULT_OK) {
-    goto digits_b_error;
-  }
+  res = vec_init(&digits_b, sizeof(char), 16);
+  ON_ERROR(res, goto pre_digits_b_error)
 
   int found_separator = 0;
 
   for (size_t i = 0; i < line->length; i++) {
-    char c = *(char*)vec_at(line, i);
+    char* c = vec_at(line, i);
 
-    if (c >= '0' && c <= '9') {
+    if (*c >= '0' && *c <= '9') {
       if (found_separator) {
-        res = vec_push(&digits_b, &c);
+        res = vec_push(&digits_b, c);
       } else {
-        res = vec_push(&digits_a, &c);
+        res = vec_push(&digits_a, c);
       }
 
-      if (res != RESULT_OK) {
-        goto parse_error;
-      }
+      ON_ERROR(res, goto error);
     } else {
-      // Allow also for separators of multiple characters.
-      if (found_separator && digits_b.length > 0) {
+      // Allow for separators of multiple characters. But not for trailing
+      // characters after digit_b.
+      if (digits_b.length > 0) {
         res = RESULT_DATASET_INVALID;
-        goto parse_error;
-      } else {
-        found_separator = 1;
+        goto error;
       }
+
+      found_separator = 1;
     }
   }
 
-  if (digits_a.length == 0 || !found_separator || digits_b.length == 0) {
+  // Check that line isn't missing parts.
+  if (digits_a.length == 0 || digits_b.length == 0) {
     res = RESULT_DATASET_INVALID;
-    goto parse_error;
+    goto error;
   }
 
-  res = parse_uint32_t(&digits_a, &edge->a);
-  if (res != RESULT_OK) {
-    goto parse_error;
-  }
+  parse_uint32_t(&digits_a, &edge->a);
+  parse_uint32_t(&digits_b, &edge->b);
 
-  res = parse_uint32_t(&digits_b, &edge->b);
-
-parse_error:
-digits_b_error:
+error:
   vec_drop(&digits_b);
-digits_a_error:
+pre_digits_b_error:
   vec_drop(&digits_a);
+pre_digits_a_error:
   return res;
 }
 
 static Result parse_lines(Vec* lines, Vec* edges) {
   // Pre-allocate memory enough for all lines.
   Result res = vec_reserve(edges, lines->length);
-  if (res != RESULT_OK) {
-    return res;
-  }
+  ON_ERROR(res, goto pre_statuses_error);
 
+  // Stores the result from parsing each line to discard malformed lines.
   Vec statuses;
   res = vec_init(&statuses, sizeof(Result), lines->length);
-  if (res != RESULT_OK) {
-    return res;
-  }
+  ON_ERROR(res, goto pre_statuses_error);
 
   edges->length = lines->length;
   statuses.length = lines->length;
 
-#pragma omp parallel for schedule(PARSE_LINES_SCHED_TYPE)
+  // Parse each line in parallel. Uses schedule static since work for each line
+  // should be roughly equal.
+#pragma omp parallel for schedule(static)
   for (size_t i = 0; i < lines->length; i++) {
     Vec* line = vec_at(lines, i);
-    Edge edge;
-
-    Result line_res = parse_line(line, &edge);
-    if (line_res == RESULT_OK) {
-      // Invert edges order.
-      if (edge.a > edge.b) {
-        uint32_t tmp = edge.a;
-        edge.a = edge.b;
-        edge.b = tmp;
-      }
-
-      if (edge.a == edge.b) {
-        line_res = RESULT_DATASET_EDGE_LOOP;
-      } else {
-        memcpy(vec_at(edges, i), &edge, sizeof(Edge));
-      }
-    }
-
-    memcpy(vec_at(&statuses, i), &line_res, sizeof(Result));
+    Edge* edge = vec_at(edges, i);
+    Result* line_res = vec_at(&statuses, i);
+    *line_res = parse_line(line, edge);
   }
 
-  size_t lines_malformed = 0;
-  size_t lines_loop = 0;
+  size_t malformed_count = 0;
 
   // Compact the vec removing the malformed/loops lines.
   for (size_t i = 0; i < lines->length; i++) {
-    Result line_res = *(Result*)vec_at(&statuses, i);
-
-    if (line_res == RESULT_OK) {
-      memcpy(vec_at(edges, i - lines_malformed - lines_loop), vec_at(edges, i),
-             sizeof(Edge));
-    } else if (line_res == RESULT_DATASET_INVALID) {
-      lines_malformed++;
-    } else if (line_res == RESULT_DATASET_EDGE_LOOP) {
-      lines_loop++;
-    } else {
-      res = line_res;
-      goto exit;
+    Result* line_res = vec_at(&statuses, i);
+    switch (*line_res) {
+      case RESULT_OK:
+        memcpy(vec_at(edges, i - malformed_count), vec_at(edges, i),
+               sizeof(Edge));
+        break;
+      case RESULT_DATASET_INVALID:
+        malformed_count++;
+        break;
+      default:
+        res = *line_res;
+        goto error;
     }
   }
 
-  edges->length -= lines_malformed + lines_loop;
-  printf("Skipped loading %lu edges because they were malformed.\n",
-         lines_malformed);
-  printf("Skipped loading %lu edges because they were loops.\n", lines_loop);
-  res = RESULT_OK;
+  edges->length -= malformed_count;
+  STAT("dataset malformed lines", "%zu", malformed_count);
 
-exit:
+error:
   vec_drop(&statuses);
+pre_statuses_error:
   return res;
 }
 
 static Result read_lines(FILE* file, Vec* lines) {
   Vec line_tmp;
-  // Usually at least 3/4 chars per line.
-  Result res = vec_init(&line_tmp, sizeof(char), 4);
-  if (res != RESULT_OK) {
-    goto error;
-  }
+  Result res = vec_init(&line_tmp, sizeof(char), 0);
+  ON_ERROR(res, goto pre_line_tmp_error);
 
   while (1) {
     int c = getc(file);
@@ -178,11 +140,11 @@ static Result read_lines(FILE* file, Vec* lines) {
     // If the last line in the file is empty it's ok.
     if ((c == EOF && line_tmp.length != 0) || c == '\n') {
       res = vec_push(lines, &line_tmp);
-      if (res != RESULT_OK) {
-        goto error;
-      }
+      ON_ERROR(res, goto error);
 
-      res = vec_init(&line_tmp, sizeof(char), 4);
+      res = vec_init(&line_tmp, sizeof(char), 0);
+      ON_ERROR(res, goto pre_line_tmp_error);
+
       continue;
     }
 
@@ -193,16 +155,15 @@ static Result read_lines(FILE* file, Vec* lines) {
     // Ignore the '\r' in CLRF line endings.
     if (c != '\r') {
       res = vec_push(&line_tmp, &c);
-      if (res != RESULT_OK) {
-        goto error;
-      }
+      ON_ERROR(res, goto error);
     }
   }
 
-  printf("Read %lu lines of dataset into memory.\n", lines->length);
+  STAT("dataset lines", "%zu", lines->length);
 
 error:
   vec_drop(&line_tmp);
+pre_line_tmp_error:
   return res;
 }
 
@@ -212,31 +173,52 @@ Result load_dataset(char* dataset_path, Vec* edges) {
   FILE* file = fopen(dataset_path, "r");
   if (file == NULL) {
     res = RESULT_DATASET_NOT_OPENED;
-    goto file_error;
+    goto pre_file_error;
   }
 
   Vec lines;
-  res = vec_init(&lines, sizeof(Vec), 1);
-  if (res != RESULT_OK) {
-    goto lines_error;
-  }
+  res = vec_init(&lines, sizeof(Vec), 0);
+  ON_ERROR(res, goto pre_lines_error);
 
-  res = read_lines(file, &lines);
-  if (res != RESULT_OK) {
-    goto lines_error;
-  }
+  TIMED("read_lines", res = read_lines(file, &lines));
+  ON_ERROR(res, goto error);
 
-  res = parse_lines(&lines, edges);
+  TIMED("parse_lines", res = parse_lines(&lines, edges));
 
-  printf("Loaded %lu edges from dataset.\n", edges->length);
-
-lines_error:
+error:
   for (size_t i = 0; i < lines.length; i++) {
     Vec* line = vec_at(&lines, i);
     vec_drop(line);
   }
   vec_drop(&lines);
+pre_lines_error:
   fclose(file);
-file_error:
+pre_file_error:
   return res;
+}
+
+void normalize_dataset(Vec* edges) {
+  size_t loops_count = 0;
+
+  for (size_t i = 0; i < edges->length; i++) {
+    Edge* edge = vec_at(edges, i);
+
+    if (edge->a == edge->b) {
+      loops_count++;
+      continue;
+    }
+
+    if (edge->a > edge->b) {
+      uint32_t tmp = edge->a;
+      edge->a = edge->b;
+      edge->b = tmp;
+    }
+
+    if (loops_count > 0) {
+      memcpy(vec_at(edges, i - loops_count), edge, sizeof(Edge));
+    }
+  }
+
+  STAT("loop edges", "%zu", loops_count);
+  edges->length -= loops_count;
 }

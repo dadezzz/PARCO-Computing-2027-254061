@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "edge.h"
+#include "macros.h"
 #include "result.h"
 #include "vec/vec.h"
 
@@ -12,14 +13,9 @@ Result csr_init(CSR* csr, Vec* edges, size_t vertex_count) {
   Result res = RESULT_OK;
 
   res = vec_init(&csr->rows, sizeof(uint32_t), vertex_count + 1);
-  if (res != RESULT_OK) {
-    goto exit;
-  }
-
+  ON_ERROR(res, goto error)
   res = vec_init(&csr->cols, sizeof(uint32_t), edges->length);
-  if (res != RESULT_OK) {
-    goto exit;
-  }
+  ON_ERROR(res, vec_drop(&csr->rows); goto error)
 
   csr->rows.length = vertex_count + 1;
   memset(csr->rows.values, 0, csr->rows.length * csr->rows.value_size);
@@ -39,7 +35,7 @@ Result csr_init(CSR* csr, Vec* edges, size_t vertex_count) {
     *row_end += *row_start;
   }
 
-exit:
+error:
   return res;
 }
 

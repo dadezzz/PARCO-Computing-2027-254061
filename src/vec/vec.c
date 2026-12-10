@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "../compare.h"
+#include "../macros.h"
 #include "../result.h"
 
 Result vec_reserve(Vec* vec, size_t capacity) {
@@ -17,7 +18,6 @@ Result vec_reserve(Vec* vec, size_t capacity) {
         capacity > vec->capacity * 2 ? capacity : vec->capacity * 2;
 
     void* new_memory = realloc(vec->values, vec->value_size * new_capacity);
-
     if (new_memory == NULL) {
       return RESULT_VEC_OUT_OF_MEMORY;
     }
@@ -46,9 +46,7 @@ Result vec_push(Vec* vec, void* new_value) {
   assert(vec->capacity != 0);
 
   Result res = vec_reserve(vec, vec->length + 1);
-  if (res != RESULT_OK) {
-    return res;
-  }
+  ON_ERROR(res, return res);
 
   vec->length++;
   memcpy(vec_at(vec, vec->length - 1), new_value, vec->value_size);

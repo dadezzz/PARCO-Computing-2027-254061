@@ -3,10 +3,13 @@
 #include <string.h>
 
 #include "../compare.h"
+#include "../macros.h"
 #include "../result.h"
 #include "vec.h"
 
-#define MERGE_SORT_CUTOFF 10
+#ifndef PARALLEL_SORT_CUTOFF
+#define PARALLEL_SORT_CUTOFF 64
+#endif
 
 static void merge_sorted(Vec* values, Vec* tmp, CompareFn compare) {
   size_t half = values->length / 2;
@@ -70,7 +73,7 @@ static void merge_sort_sequential(Vec* values, Vec* tmp, CompareFn compare) {
 }
 
 static void merge_sort_parallel(Vec* values, Vec* tmp, CompareFn compare) {
-  if (values->length < MERGE_SORT_CUTOFF) {
+  if (values->length < PARALLEL_SORT_CUTOFF) {
     merge_sort_sequential(values, tmp, compare);
     return;
   }
@@ -97,9 +100,7 @@ static void merge_sort_parallel(Vec* values, Vec* tmp, CompareFn compare) {
 Result vec_sort(Vec* values, CompareFn compare) {
   Vec tmp;
   Result res = vec_init(&tmp, values->value_size, values->length);
-  if (res != RESULT_OK) {
-    goto exit;
-  }
+  ON_ERROR(res, goto pre_tmp_error);
 
   // Satisfy vec_at assertion.
   tmp.length = values->length;
@@ -108,7 +109,7 @@ Result vec_sort(Vec* values, CompareFn compare) {
 #pragma omp single
   merge_sort_parallel(values, &tmp, compare);
 
-exit:
   vec_drop(&tmp);
-  return RESULT_OK;
+pre_tmp_error:
+  return res;
 }

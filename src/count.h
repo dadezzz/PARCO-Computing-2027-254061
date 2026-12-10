@@ -1,8 +1,10 @@
 #ifndef COUNT_H
 #define COUNT_H
 
-#include "result.h"
+#include <stdint.h>
 
-Result count_triangles(void* args, void* result);
+#include "csr.h"
+
+uint64_t count_triangles(CSR* csr);
 
 #endif
