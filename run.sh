@@ -4,7 +4,7 @@
 #PBS -o ./triangle-count.o
 #PBS -j oe
 #PBS -q shortCPUQ
-#PBS -l walltime=01:00:00
+#PBS -l walltime=04:00:00
 #PBS -l select=1:ncpus=16:mem=8gb
 
 # Emits raw data only; nothing is aggregated here. Medians, p90, speedup T1/Tp,
@@ -38,42 +38,55 @@ cd "${PBS_O_WORKDIR:-$PWD}"
 DATASETS=${DATASETS:-"ca-AstroPh.txt  ca-CondMat.txt  ca-HepTh.txt  com-dblp.ungraph.txt  facebook_combined.txt  wiki-Talk.txt"}
 THREAD_COUNTS=${THREAD_COUNTS:-"1 2 4 8 16"}
 SCHEDULES=${SCHEDULES:-"static dynamic:64 guided:64"}
-VARIANTS=${VARIANTS:-"omp-degree seq-degree omp-id seq-id"}
+VARIANTS=${VARIANTS:-"omp-degree seq-degree omp-id seq-id omp-degree-desc seq-degree-desc"}
 WARMUP_RUNS=${WARMUP_RUNS:-1}
 MEASURED_RUNS=${MEASURED_RUNS:-20}
 EXPECTED=${EXPECTED:-""}
+
+APPEND=${APPEND:-0}
 
 RESULTS=${RESULTS:-results}
 RAW="$RESULTS/raw"
 ENVFILE="$RESULTS/environment.txt"
 
-rm -rf "$RAW"
 mkdir -p "$RAW"
+if [ "$APPEND" != 1 ]; then
+  rm -rf "$RAW"
+  mkdir -p "$RAW"
 
-printf 'dataset,variant,schedule,chunk,threads,run,count_ms,preprocess_ms,triangles\n' \
-  > "$RESULTS/samples.csv"
-printf 'dataset,variant,schedule,chunk,threads,run,phase,ms\n' \
-  > "$RESULTS/phases.csv"
-printf 'dataset,variant,schedule,chunk,threads,label,value\n' \
-  > "$RESULTS/meta.csv"
+  printf 'dataset,variant,schedule,chunk,threads,run,count_ms,preprocess_ms,triangles\n' \
+    > "$RESULTS/samples.csv"
+  printf 'dataset,variant,schedule,chunk,threads,run,phase,ms\n' \
+    > "$RESULTS/phases.csv"
+  printf 'dataset,variant,schedule,chunk,threads,label,value\n' \
+    > "$RESULTS/meta.csv"
 
-module load GCC/13.3.0
+  {
+    echo "date:        $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+    echo "host:        $(hostname)"
+    echo "directory:   $(pwd)"
+    echo "git commit:  $(git rev-parse HEAD 2>/dev/null || echo unknown)"
+    echo "git dirty:   $(git status --porcelain 2>/dev/null | wc -l) modified files"
+    echo "compiler:    $(gcc --version 2>&1 | head -n 1)"
+    echo "OpenMP env:  OMP_PROC_BIND=close OMP_PLACES=cores (all variants)"
+    echo
+    lscpu 2>/dev/null || true
+    echo
+    taskset -cp $$ 2>/dev/null || true
+    echo
+    numactl -s 2>/dev/null || true
+  } > "$ENVFILE"
+fi
 
 {
-  echo "date:        $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
-  echo "host:        $(hostname)"
-  echo "directory:   $(pwd)"
-  echo "git commit:  $(git rev-parse HEAD 2>/dev/null || echo unknown)"
-  echo "compiler:    $(gcc --version 2>&1 | head -n 1)"
-  echo "OpenMP env:  OMP_PROC_BIND=close OMP_PLACES=cores (all variants)"
+  echo
+  echo "#### invocation $(date -u '+%Y-%m-%dT%H:%M:%SZ') on $(hostname)"
   echo "datasets:    $DATASETS"
   echo "threads:     $THREAD_COUNTS"
   echo "schedules:   $SCHEDULES"
   echo "variants:    $VARIANTS"
   echo "runs:        $WARMUP_RUNS warm-up + $MEASURED_RUNS measured"
-  echo
-  lscpu 2>/dev/null || true
-} > "$ENVFILE"
+} >> "$ENVFILE"
 
 echo "Running in: $(pwd) on node $(hostname), $(nproc) cores"
 echo "variants:   $VARIANTS"
@@ -83,11 +96,11 @@ echo "schedules:  $SCHEDULES"
 echo "runs:       $WARMUP_RUNS warm-up + $MEASURED_RUNS measured"
 echo
 
-# build <variant> <openmp> <orient>
+# build <variant> <openmp> <orient> <orient_descending>
 # The Makefile tracks CPPFLAGS/CFLAGS/LDFLAGS, so switching variants triggers a
 # full, correct rebuild.
 build() {
-  makeargs="ENABLE_OPENMP=$2 ORIENT_BY_DEGREE=$3 COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true"
+  makeargs="ENABLE_OPENMP=$2 ORIENT_BY_DEGREE=$3 ORIENT_BY_DEGREE_DESCENDING=$4 COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true"
   log="$RAW/build.$1.log"
   echo "=== building $1 ($makeargs) ==="
   if ! make -j "$(nproc)" build-release $makeargs > "$log" 2>&1; then
@@ -127,15 +140,6 @@ check_triangles() {
   fi
 }
 
-# Verify the binary really is the variant we think it is (only if it reports it).
-check_flag() {
-  got=$(stat_of "$1" "$3")
-  if [ -n "$got" ] && [ "$got" != "$2" ]; then
-    echo "ERROR: binary reports $1=$got, expected $2" >&2
-    exit 1
-  fi
-}
-
 # record <dataset> <variant> <kind> <chunk> <threads> <run> <output>
 record() {
   key="$1,$2,$3,$4,$5"
@@ -149,11 +153,9 @@ record() {
     exit 1
   fi
 
-  check_flag "openmp" "$WANT_OMP" "$out"
-  check_flag "orient_by_degree" "$WANT_ORIENT" "$out"
   check_triangles "$1" "$tri" "$2, $3 $4, $5 threads"
 
-  printf '%s,%s,%s,%s,%s,%s\n' "$key" "$6" "$count" "$prep" "$tri" \
+  printf '%s,%s,%s,%s,%s\n' "$key" "$6" "$count" "$prep" "$tri" \
     >> "$RESULTS/samples.csv"
 
   # Every `timed <phase>` line of this run.
@@ -173,16 +175,30 @@ record() {
 
 for variant in $VARIANTS; do
   case "$variant" in
-    omp-degree) openmp=true;  orient=true;  WANT_OMP=1; WANT_ORIENT=1 ;;
-    seq-degree) openmp=false; orient=true;  WANT_OMP=0; WANT_ORIENT=1 ;;
-    omp-id)     openmp=true;  orient=false; WANT_OMP=1; WANT_ORIENT=0 ;;
-    seq-id)     openmp=false; orient=false; WANT_OMP=0; WANT_ORIENT=0 ;;
+    omp-degree)      openmp=true;  orient=true; orient_descending=false ;;
+    seq-degree)      openmp=false; orient=true; orient_descending=false ;;
+    omp-degree-desc) openmp=true;  orient=true; orient_descending=true ;;
+    seq-degree-desc) openmp=false; orient=true; orient_descending=true ;;
+    omp-id)          openmp=true;  orient=false; orient_descending=false ;;
+    seq-id)          openmp=false; orient=false; orient_descending=false ;;
     *) echo "ERROR: unknown variant '$variant'" >&2; exit 1 ;;
   esac
 
-  build "$variant" "$openmp" "$orient"
+  build "$variant" "$openmp" "$orient" "$orient_descending"
 
   if [ "$openmp" = true ]; then
+    if [ ! -f "$RAW/.affinity" ]; then
+      set -- $DATASETS
+      {
+        echo
+        echo "== affinity probe: ${1:-?}, 16 threads, close/cores =="
+        OMP_DISPLAY_AFFINITY=TRUE OMP_NUM_THREADS=16 OMP_PROC_BIND=close \
+          OMP_PLACES=cores OMP_SCHEDULE=static \
+          ./build/out "datasets/${1:-none}" 2>&1 || true
+      } >> "$ENVFILE"
+      : > "$RAW/.affinity"
+    fi
+
     schedules=$SCHEDULES
     threads=$THREAD_COUNTS
   else

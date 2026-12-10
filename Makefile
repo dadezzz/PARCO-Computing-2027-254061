@@ -40,6 +40,9 @@ endif
 ifneq ($(ORIENT_BY_DEGREE),false)
 CPPFLAGS += -D ORIENT_BY_DEGREE
 endif
+ifeq ($(ORIENT_BY_DEGREE_DESCENDING),true)
+CPPFLAGS += -D ORIENT_BY_DEGREE_DESCENDING
+endif
 
 ifeq ($(CC),clang)
 LDFLAGS += -lomp -fuse-ld=lld -rtlib=compiler-rt -unwindlib=libunwind

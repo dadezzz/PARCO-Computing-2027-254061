@@ -106,8 +106,12 @@ static Result remap_ids_by_degree(Vec* edges,
     edge->a = *(uint32_t*)vec_at(&map, edge->a);
     edge->b = *(uint32_t*)vec_at(&map, edge->b);
 
+#ifdef ORIENT_BY_DEGREE_DESCENDING
+    if (edge->a < edge->b) {
+#else
     // Orient edges from lower ranked to higher ranked.
     if (edge->a > edge->b) {
+#endif
       uint32_t tmp = edge->a;
       edge->a = edge->b;
       edge->b = tmp;
@@ -137,6 +141,11 @@ static void print_binary_config(void) {
 
 #ifdef ORIENT_BY_DEGREE
   STAT("orient_by_degree", "%d", 1);
+#ifdef ORIENT_BY_DEGREE_DESCENDING
+  STAT("orient_by_degree_order", "%s", "descending");
+#else
+  STAT("orient_by_degree_order", "%s", "ascending");
+#endif
 #else
   STAT("orient_by_degree", "%d", 0);
 #endif

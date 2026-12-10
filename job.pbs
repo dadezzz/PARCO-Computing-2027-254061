@@ -1,0 +1,74 @@
+#!/bin/sh
+
+#PBS -N triangle-count
+#PBS -o ./triangle-count.o
+#PBS -j oe
+#PBS -q shortCPUQ
+#PBS -l walltime=06:00:00
+#PBS -l select=1:ncpus=16:mem=8gb
+# To fix the node (if the site allows it), append :host=<node> to the select line.
+# Optional, reduces noise from other jobs on the same node, if permitted:
+##PBS -l place=excl
+
+# Loaded before `set -u`: some Lmod versions fail on unset variables.
+module load GCC/13.3.0
+
+set -eu
+cd "${PBS_O_WORKDIR:-$PWD}"
+
+# Everything runs in ONE job so all comparisons share one node.
+# Stages, most important first; select a subset with STAGES="A B".
+#   A  small graphs, all six variants, full settings
+#   B  wiki-Talk, main method + sequential baseline, 10 runs
+#   C  chunk sweep, 16 threads, omp-degree, all graphs
+#   D  wiki-Talk, id order + descending order, reduced on purpose (3 runs)
+# Medians/min/max only for D: three runs are too few for a p90.
+STAGES=${STAGES:-"A B C D"}
+export RESULTS=${RESULTS:-results}
+
+SMALL="ca-AstroPh.txt ca-CondMat.txt ca-HepTh.txt com-dblp.ungraph.txt facebook_combined.txt"
+WIKI="wiki-Talk.txt"
+
+append=0
+for stage in $STAGES; do
+  echo "################ stage $stage ################"
+  (
+    case "$stage" in
+      A)
+        export VARIANTS="omp-degree seq-degree omp-id seq-id omp-degree-desc seq-degree-desc"
+        export DATASETS="$SMALL"
+        export THREAD_COUNTS="1 2 4 8 16"
+        export SCHEDULES="static dynamic:64 guided:64"
+        export WARMUP_RUNS=1 MEASURED_RUNS=15
+        ;;
+      B)
+        export VARIANTS="omp-degree seq-degree"
+        export DATASETS="$WIKI"
+        export THREAD_COUNTS="1 2 4 8 16"
+        export SCHEDULES="static dynamic:64 guided:64"
+        export WARMUP_RUNS=1 MEASURED_RUNS=10
+        ;;
+      C)
+        # dynamic:64 and static (block) come from stages A/B, so the keys never repeat.
+        export VARIANTS="omp-degree"
+        export DATASETS="$SMALL $WIKI"
+        export THREAD_COUNTS="16"
+        export SCHEDULES="static:1 static:64 static:4096 dynamic:1 dynamic:8 dynamic:512 dynamic:4096"
+        export WARMUP_RUNS=1 MEASURED_RUNS=10
+        ;;
+      D)
+        export VARIANTS="omp-id seq-id omp-degree-desc seq-degree-desc"
+        export DATASETS="$WIKI"
+        export THREAD_COUNTS="1 4 16"
+        export SCHEDULES="dynamic:64"
+        export WARMUP_RUNS=1 MEASURED_RUNS=10
+        ;;
+      *) echo "ERROR: unknown stage '$stage'" >&2; exit 1 ;;
+    esac
+    export APPEND=$append
+    sh ./run.sh
+  )
+  append=1
+done
+
+echo "all stages done: $RESULTS/"
