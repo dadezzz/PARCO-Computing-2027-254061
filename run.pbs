@@ -57,12 +57,14 @@ printf 'dataset,variant,schedule,chunk,threads,run,phase,ms\n' \
 printf 'dataset,variant,schedule,chunk,threads,label,value\n' \
   > "$RESULTS/meta.csv"
 
+module load GCC/13.3.0
+
 {
   echo "date:        $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
   echo "host:        $(hostname)"
   echo "directory:   $(pwd)"
   echo "git commit:  $(git rev-parse HEAD 2>/dev/null || echo unknown)"
-  echo "compiler:    $(${CC:-cc} --version 2>&1 | head -n 1)"
+  echo "compiler:    $(gcc --version 2>&1 | head -n 1)"
   echo "OpenMP env:  OMP_PROC_BIND=close OMP_PLACES=cores (all variants)"
   echo "datasets:    $DATASETS"
   echo "threads:     $THREAD_COUNTS"
@@ -85,7 +87,7 @@ echo
 # The Makefile tracks CPPFLAGS/CFLAGS/LDFLAGS, so switching variants triggers a
 # full, correct rebuild.
 build() {
-  makeargs="ENABLE_OPENMP=$2 ORIENT_BY_DEGREE=$3 COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=false"
+  makeargs="ENABLE_OPENMP=$2 ORIENT_BY_DEGREE=$3 COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true"
   log="$RAW/build.$1.log"
   echo "=== building $1 ($makeargs) ==="
   if ! make -j "$(nproc)" build-release $makeargs > "$log" 2>&1; then

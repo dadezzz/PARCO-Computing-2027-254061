@@ -11,7 +11,7 @@ CPPFLAGS += -MMD -MP
 # diagnostics.
 CFLAGS   += -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow
 # Link to openmp library and libm (used by the benchmark statistics).
-LDFLAGS  += -lm -lomp
+LDFLAGS  += -lm
 
 # Include the header files generated with -MMD in $CPPFLAGS.
 -include $(DEPS)
@@ -42,11 +42,13 @@ CPPFLAGS += -D ORIENT_BY_DEGREE
 endif
 
 ifeq ($(CC),clang)
-LDFLAGS += -fuse-ld=lld -rtlib=compiler-rt -unwindlib=libunwind
+LDFLAGS += -lomp -fuse-ld=lld -rtlib=compiler-rt -unwindlib=libunwind
 # Generate compile commands (for IDE autocomplete) only if Clang is used. GCC
 # doesn't support it.
 build-debug: CPPFLAGS += -MJ $(@:%.o=%.json)
 build-debug: build/compile_commands.json
+else
+LDFLAGS += -lgomp
 endif
 
 # Disable assert macros.
