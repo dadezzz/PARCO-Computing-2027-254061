@@ -109,25 +109,25 @@ exercise the pipeline end to end.
 
 `datasets/tiny/` holds hand-written inputs with known counts:
 
-| File | `|V|` | `|E|` | triangles |
-| ---------- | ----- | ----- | --------- |
-| `path.txt` | 4 | 3 | 0 |
-| `triangle.txt` | 3 | 3 | 1 |
-| `bowtie.txt` | 5 | 6 | 2 |
-| `k4.txt` | 4 | 6 | 4 |
-| `k5.txt` | 5 | 10 | 10 |
+| File           | Vertices | Edges | Triangles |
+| -------------- | -------- | ----- | --------- |
+| `path.txt`     | 4        | 3     | 0         |
+| `triangle.txt` | 3        | 3     | 1         |
+| `bowtie.txt`   | 5        | 6     | 2         |
+| `k4.txt`       | 4        | 6     | 4         |
+| `k5.txt`       | 5        | 10    | 10        |
 
 The large graphs in `datasets/` come from the
 [SNAP Large Network Dataset Collection](http://snap.stanford.edu/data);
 
-| File | Source | `|V|` | `|E|` | max `d(v)` | triangles |
-| ----------------------- | ------------------------------------------------------------ | --------- | --------- | ------- | --------- |
-| `ca-AstroPh.txt` | [AstroPh](https://snap.stanford.edu/data/ca-AstroPh.html) | 18 771 | 198 050 | 504 | 1 351 441 |
-| `ca-CondMat.txt` | [CondMat](https://snap.stanford.edu/data/ca-CondMat.html) | 23 133 | 93 439 | 279 | 173 361 |
-| `ca-HepTh.txt` | [HepTh](https://snap.stanford.edu/data/ca-HepTh.html) | 9 875 | 25 973 | 65 | 28 339 |
-| `com-dblp.ungraph.txt` | [DBLP](https://snap.stanford.edu/data/com-DBLP.html) | 317 080 | 1 049 866 | 343 | 2 224 385 |
-| `facebook_combined.txt` | [Facebook](https://snap.stanford.edu/data/ego-Facebook.html) | 4 039 | 88 234 | 1 045 | 1 612 010 |
-| `wiki-Talk.txt` | [WikiTalk](https://snap.stanford.edu/data/wiki-Talk.html) | 2 394 385 | 4 659 565 | 100 029 | 9 203 519 |
+| File                    | Source                                                       | Vertices  | Edges     | Max degree | Triangles |
+| ----------------------- | ------------------------------------------------------------ | --------- | --------- | ---------- | --------- |
+| `ca-AstroPh.txt`        | [AstroPh](https://snap.stanford.edu/data/ca-AstroPh.html)    | 18 771    | 198 050   | 504        | 1 351 441 |
+| `ca-CondMat.txt`        | [CondMat](https://snap.stanford.edu/data/ca-CondMat.html)    | 23 133    | 93 439    | 279        | 173 361   |
+| `ca-HepTh.txt`          | [HepTh](https://snap.stanford.edu/data/ca-HepTh.html)        | 9 875     | 25 973    | 65         | 28 339    |
+| `com-dblp.ungraph.txt`  | [DBLP](https://snap.stanford.edu/data/com-DBLP.html)         | 317 080   | 1 049 866 | 343        | 2 224 385 |
+| `facebook_combined.txt` | [Facebook](https://snap.stanford.edu/data/ego-Facebook.html) | 4 039     | 88 234    | 1 045      | 1 612 010 |
+| `wiki-Talk.txt`         | [WikiTalk](https://snap.stanford.edu/data/wiki-Talk.html)    | 2 394 385 | 4 659 565 | 100 029    | 9 203 519 |
 
 ## Layout
 
