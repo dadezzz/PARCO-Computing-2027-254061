@@ -1,12 +1,5 @@
 #!/bin/sh
 
-#PBS -N triangle-count
-#PBS -o ./triangle-count.o
-#PBS -j oe
-#PBS -q shortCPUQ
-#PBS -l walltime=04:00:00
-#PBS -l select=1:ncpus=16:mem=8gb
-
 # Emits raw data only; nothing is aggregated here. Medians, p90, speedup T1/Tp,
 # efficiency and the break-even analysis are derived later from the CSVs.
 #

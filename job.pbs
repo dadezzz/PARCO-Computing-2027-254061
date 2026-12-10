@@ -6,9 +6,6 @@
 #PBS -q shortCPUQ
 #PBS -l walltime=06:00:00
 #PBS -l select=1:ncpus=16:mem=8gb
-# To fix the node (if the site allows it), append :host=<node> to the select line.
-# Optional, reduces noise from other jobs on the same node, if permitted:
-##PBS -l place=excl
 
 # Loaded before `set -u`: some Lmod versions fail on unset variables.
 module load GCC/13.3.0
