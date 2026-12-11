@@ -2,19 +2,26 @@ GEN build/compile_flags.txt
 GEN build/link_flags.txt
 CC build/objects/compare.o
 CC build/objects/csr.o
-CC build/objects/count.o
 CC build/objects/dataset.o
 CC build/objects/main.o
+CC build/objects/count.o
 CC build/objects/vec/sort.o
 CC build/objects/vec/vec.o
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/count.h:6,
+                 from src/count.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
 In file included from src/vec/vec.h:8,
                  from src/vec/vec.c:1:
 src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
    13 | } Result;
       | ^
 In file included from src/vec/vec.h:8,
-                 from src/vec/sort.h:5,
-                 from src/vec/sort.c:1:
+                 from src/csr.h:6,
+                 from src/csr.c:1:
 src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
    13 | } Result;
       | ^
@@ -25,19 +32,12 @@ src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only appli
    13 | } Result;
       | ^
 In file included from src/vec/vec.h:8,
-                 from src/csr.h:6,
-                 from src/count.h:6,
-                 from src/count.c:1:
+                 from src/vec/sort.h:5,
+                 from src/vec/sort.c:1:
 src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
    13 | } Result;
       | ^
 src/vec/vec.c: In function ‘vec_at’:
-In file included from src/vec/vec.h:8,
-                 from src/csr.h:6,
-                 from src/csr.c:1:
-src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
-   13 | } Result;
-      | ^
 src/vec/vec.c:59:22: warning: pointer of type ‘void *’ used in arithmetic [-Wpointer-arith]
    59 |   return vec->values + (vec->value_size * position);
       |                      ^

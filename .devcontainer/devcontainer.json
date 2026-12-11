@@ -1,7 +1,12 @@
 {
   "customizations": {
     "vscode": {
-      "extensions": ["llvm-vs-code-extensions.vscode-clangd"]
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "myriad-dreamin.tinymist",
+        "ms-python.python",
+        "ms-vscode.makefile-tools"
+      ]
     }
   },
   "dockerComposeFile": "docker-compose.yaml",

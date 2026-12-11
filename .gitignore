@@ -2,3 +2,5 @@
 .cache/
 triangle-count.o
 build/
+analysis/.venv/
+analysis/src/analysis/__pycache__/

@@ -13,21 +13,13 @@ module load GCC/13.3.0
 set -eu
 cd "${PBS_O_WORKDIR:-$PWD}"
 
-# Everything runs in ONE job so all comparisons share one node.
-# Stages, most important first; select a subset with STAGES="A B".
-#   A  small graphs, all six variants, full settings
-#   B  wiki-Talk, main method + sequential baseline, 10 runs
-#   C  chunk sweep, 16 threads, omp-degree, all graphs
-#   D  wiki-Talk, id order + descending order, reduced on purpose (3 runs)
-# Medians/min/max only for D: three runs are too few for a p90.
-STAGES=${STAGES:-"A B C D"}
 export RESULTS=${RESULTS:-results}
 
 SMALL="ca-AstroPh.txt ca-CondMat.txt ca-HepTh.txt com-dblp.ungraph.txt facebook_combined.txt"
 WIKI="wiki-Talk.txt"
 
 append=0
-for stage in $STAGES; do
+for stage in A B C D; do
   echo "################ stage $stage ################"
   (
     case "$stage" in
@@ -60,7 +52,6 @@ for stage in $STAGES; do
         export SCHEDULES="dynamic:64"
         export WARMUP_RUNS=1 MEASURED_RUNS=10
         ;;
-      *) echo "ERROR: unknown stage '$stage'" >&2; exit 1 ;;
     esac
     export APPEND=$append
     sh ./run.sh

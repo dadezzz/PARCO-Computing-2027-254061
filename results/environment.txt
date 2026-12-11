@@ -1,8 +1,7 @@
-date:        2026-12-10T12:00:36Z
-host:        hpc3-c11-n28.unitn.it
+date:        2026-12-11T11:08:48Z
+host:        hpc3-c12-n37.unitn.it
 directory:   /home/davide.zarantonello/parallel-deliverable
-git commit:  df778998047233cd771fc7858294c81f45fe3910
-git dirty:   0 modified files
+git commit:  9bf1996cff54b7b3d09c74bd7f4bf6220474622a
 compiler:    gcc (GCC) 13.3.0
 OpenMP env:  OMP_PROC_BIND=close OMP_PLACES=cores (all variants)
 
@@ -27,10 +26,10 @@ L1i cache:                               3 MiB (96 instances)
 L2 cache:                                96 MiB (96 instances)
 L3 cache:                                143 MiB (4 instances)
 NUMA node(s):                            4
-NUMA node0 CPU(s):                       0-23
-NUMA node1 CPU(s):                       24-47
-NUMA node2 CPU(s):                       48-71
-NUMA node3 CPU(s):                       72-95
+NUMA node0 CPU(s):                       0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92
+NUMA node1 CPU(s):                       1,5,9,13,17,21,25,29,33,37,41,45,49,53,57,61,65,69,73,77,81,85,89,93
+NUMA node2 CPU(s):                       2,6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90,94
+NUMA node3 CPU(s):                       3,7,11,15,19,23,27,31,35,39,43,47,51,55,59,63,67,71,75,79,83,87,91,95
 Vulnerability Gather data sampling:      Mitigation; Microcode
 Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
 Vulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported
@@ -50,17 +49,17 @@ Vulnerability Tsa:                       Not affected
 Vulnerability Tsx async abort:           Mitigation; TSX disabled
 Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
 
-pid 2977436's current affinity list: 0-15
+pid 214676's current affinity list: 0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60
 
 policy: default
 preferred node: current
-physcpubind: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
-cpubind: 0
-nodebind: 0
-membind: 0 1 2 3
-preferred:
+physcpubind: 0 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60 
+cpubind: 0 
+nodebind: 0 
+membind: 0 1 2 3 
+preferred: 
 
-#### invocation 2026-12-10T12:00:36Z on hpc3-c11-n28.unitn.it
+#### invocation 2026-12-11T11:08:49Z on hpc3-c12-n37.unitn.it
 datasets:    ca-AstroPh.txt ca-CondMat.txt ca-HepTh.txt com-dblp.ungraph.txt facebook_combined.txt
 threads:     1 2 4 8 16
 schedules:   static dynamic:64 guided:64
@@ -75,40 +74,40 @@ Compiled with:
   LDFLAGS = -lm -fopenmp -lgomp -s
 
 == affinity probe: ca-AstroPh.txt, 16 threads, close/cores ==
-level 1 thread 0x14a6e4496500 affinity 0
-level 1 thread 0x14a6e3d76640 affinity 1
-level 1 thread 0x14a6e3b75640 affinity 2
-level 1 thread 0x14a6e3974640 affinity 3
-level 1 thread 0x14a6e3773640 affinity 4
-level 1 thread 0x14a6e3572640 affinity 5
-level 1 thread 0x14a6e2279640 affinity 6
-level 1 thread 0x14a6e2078640 affinity 7
-level 1 thread 0x14a6e1e77640 affinity 8
-level 1 thread 0x14a6e1c76640 affinity 9
-level 1 thread 0x14a6e1a75640 affinity 10
-level 1 thread 0x14a6e1874640 affinity 11
-level 1 thread 0x14a6e1673640 affinity 12
-level 1 thread 0x14a6e1472640 affinity 13
-level 1 thread 0x14a6e1271640 affinity 14
-level 1 thread 0x14a6e1070640 affinity 15
+level 1 thread 0x14ae49bb6500 affinity 0
+level 1 thread 0x14ae494f9640 affinity 4
+level 1 thread 0x14ae492f8640 affinity 8
+level 1 thread 0x14ae490f7640 affinity 12
+level 1 thread 0x14ae48ef6640 affinity 16
+level 1 thread 0x14ae48cf5640 affinity 20
+level 1 thread 0x14ae478fa640 affinity 24
+level 1 thread 0x14ae476f9640 affinity 28
+level 1 thread 0x14ae474f8640 affinity 32
+level 1 thread 0x14ae472f7640 affinity 36
+level 1 thread 0x14ae470f6640 affinity 40
+level 1 thread 0x14ae46ef5640 affinity 44
+level 1 thread 0x14ae46cf4640 affinity 48
+level 1 thread 0x14ae46af3640 affinity 52
+level 1 thread 0x14ae468f2640 affinity 56
+level 1 thread 0x14ae466f1640 affinity 60
 STAT,dataset lines,396164
-STAT,timed read_lines,116.086
+STAT,timed read_lines,102.246
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,19.988
+STAT,timed parse_lines,14.904
 STAT,loop edges,60
-STAT,timed normalize_dataset,1.652
-STAT,timed vec_sort by id,34.667
-STAT,timed vec_deduplicate,1.942
+STAT,timed normalize_dataset,1.702
+STAT,timed vec_sort by id,34.648
+STAT,timed vec_deduplicate,1.902
 STAT,|E|,198050
-STAT,timed remap_ids_without_spaces,36.632
+STAT,timed remap_ids_without_spaces,30.430
 STAT,|V|,18771
-STAT,timed calculate_vertex_degrees,1.003
-STAT,timed vec_sort v_and_dvs,6.402
-STAT,timed remap_ids_by_degree,0.191
-STAT,timed vec_sort by degree,17.811
-STAT,timed csr_init,1.040
-STAT,timed preprocess,245.786
-STAT,timed count_triangles,9.939
+STAT,timed calculate_vertex_degrees,0.907
+STAT,timed vec_sort v_and_dvs,1.764
+STAT,timed remap_ids_by_degree,0.274
+STAT,timed vec_sort by degree,13.850
+STAT,timed csr_init,0.927
+STAT,timed preprocess,211.446
+STAT,timed count_triangles,9.306
 STAT,T(G),1351441
 STAT,d(v) max,504
 STAT,d(v) mean,21.10
@@ -160,7 +159,7 @@ Compiled with:
   CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
   LDFLAGS = -lm -lgomp -s
 
-#### invocation 2026-12-10T12:25:49Z on hpc3-c11-n28.unitn.it
+#### invocation 2026-12-11T11:32:37Z on hpc3-c12-n37.unitn.it
 datasets:    wiki-Talk.txt
 threads:     1 2 4 8 16
 schedules:   static dynamic:64 guided:64
@@ -181,12 +180,12 @@ Compiled with:
   CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -O3 -march=native
   LDFLAGS = -lm -lgomp -s
 
-#### invocation 2026-12-10T12:45:20Z on hpc3-c11-n28.unitn.it
+#### invocation 2026-12-11T11:49:55Z on hpc3-c12-n37.unitn.it
 datasets:    ca-AstroPh.txt ca-CondMat.txt ca-HepTh.txt com-dblp.ungraph.txt facebook_combined.txt wiki-Talk.txt
 threads:     16
 schedules:   static:1 static:64 static:4096 dynamic:1 dynamic:8 dynamic:512 dynamic:4096
 variants:    omp-degree
-runs:        1 warm-up + 10 measured
+runs:        1 warm-up + 15 measured
 
 == build: omp-degree ==
 make build-release ENABLE_OPENMP=true ORIENT_BY_DEGREE=true ORIENT_BY_DEGREE_DESCENDING=false COUNT_TRIANGLES_SCHED_TYPE_RUNTIME=true
@@ -195,7 +194,7 @@ Compiled with:
   CFLAGS = -std=c17 -pedantic -Wall -Wcast-qual -Wconversion -Wextra -Wmissing-prototypes -Wnull-dereference -Wshadow -fopenmp -O3 -march=native
   LDFLAGS = -lm -fopenmp -lgomp -s
 
-#### invocation 2026-12-10T12:52:08Z on hpc3-c11-n28.unitn.it
+#### invocation 2026-12-11T11:58:42Z on hpc3-c12-n37.unitn.it
 datasets:    wiki-Talk.txt
 threads:     1 4 16
 schedules:   dynamic:64

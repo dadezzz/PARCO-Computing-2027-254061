@@ -10,13 +10,12 @@
 #   results/raw/             full output of every measured run
 #
 # Variants (one build each, schedule(runtime) everywhere):
-#   omp-degree  OpenMP, edges oriented by ascending degree   (main method)
-#   seq-degree  no OpenMP, oriented by degree                (speedup baseline)
-#   omp-id      OpenMP, edges oriented by vertex id          (ordering baseline)
-#   seq-id      no OpenMP, oriented by vertex id
-# Sequential variants run once with threads=1 and schedule=none. The process is
-# repeated in the shell (one process per sample), so p90 is a real order
-# statistic.
+#   omp-degree      OpenMP, edges oriented by ascending degree
+#   seq-degree      no OpenMP, oriented by degree
+#   omp-id          OpenMP, edges oriented by vertex id
+#   seq-id          no OpenMP, oriented by vertex id
+#   omp-degree-desc OpenMP, edges oriented by descending degree
+#   seq-degree-desc no OpenMP, oriented by descending degree
 #
 # Every knob can be overridden from the environment, e.g.
 #   qsub -v MEASURED_RUNS=10,VARIANTS=omp-id,RESULTS=results-id run.pbs
@@ -25,7 +24,6 @@
 #   SCHEDULES="static dynamic:1 dynamic:64 guided:64"
 
 set -eu
-cd "${PBS_O_WORKDIR:-$PWD}"
 
 DATASETS=${DATASETS:-"ca-AstroPh.txt  ca-CondMat.txt  ca-HepTh.txt  com-dblp.ungraph.txt  facebook_combined.txt  wiki-Talk.txt"}
 THREAD_COUNTS=${THREAD_COUNTS:-"1 2 4 8 16"}
@@ -40,7 +38,6 @@ RESULTS=${RESULTS:-results}
 RAW="$RESULTS/raw"
 ENVFILE="$RESULTS/environment.txt"
 
-mkdir -p "$RAW"
 if [ "$APPEND" != 1 ]; then
   rm -rf "$RAW"
   mkdir -p "$RAW"
@@ -57,7 +54,6 @@ if [ "$APPEND" != 1 ]; then
     echo "host:        $(hostname)"
     echo "directory:   $(pwd)"
     echo "git commit:  $(git rev-parse HEAD 2>/dev/null || echo unknown)"
-    echo "git dirty:   $(git status --porcelain 2>/dev/null | wc -l) modified files"
     echo "compiler:    $(gcc --version 2>&1 | head -n 1)"
     echo "OpenMP env:  OMP_PROC_BIND=close OMP_PLACES=cores (all variants)"
     echo
@@ -114,7 +110,11 @@ stat_of() {
 # The count must not depend on variant, schedule or thread count.
 check_triangles() {
   ref="$RAW/$1.triangles"
-  if [ -f "$ref" ] && [ "$(cat "$ref")" != "$2" ]; then
+  if [ ! -f "$ref" ]; then
+    printf '%s\n' "$2" > "$ref"
+    return
+  fi
+  if [ "$(cat "$ref")" != "$2" ]; then
     echo "ERROR: $1: T(G)=$2 but an earlier run gave $(cat "$ref") ($3)" >&2
     exit 1
   fi
@@ -130,6 +130,12 @@ record() {
   tri=$(stat_of "T(G)" "$out")
   if [ -z "$count" ] || [ -z "$prep" ] || [ -z "$tri" ]; then
     echo "ERROR: incomplete output for $key" >&2
+    exit 1
+  fi
+
+  reported_threads=$(stat_of "threads" "$out")
+  if [ -z "$reported_threads" ] || [ "$reported_threads" != "$5" ]; then
+    echo "ERROR: $key: STAT,threads=$reported_threads, expected $5" >&2
     exit 1
   fi
 
@@ -172,11 +178,10 @@ for variant in $VARIANTS; do
       {
         echo
         echo "== affinity probe: ${1:-?}, 16 threads, close/cores =="
-        OMP_DISPLAY_AFFINITY=TRUE OMP_NUM_THREADS=16 OMP_PROC_BIND=close \
-          OMP_PLACES=cores OMP_SCHEDULE=static \
+        OMP_DISPLAY_AFFINITY=TRUE OMP_NUM_THREADS=16 OMP_PROC_BIND=close OMP_PLACES=cores OMP_SCHEDULE=static \
           ./build/out "datasets/${1:-none}" 2>&1 || true
       } >> "$ENVFILE"
-      : > "$RAW/.affinity"
+      touch "$RAW/.affinity"
     fi
 
     schedules=$SCHEDULES

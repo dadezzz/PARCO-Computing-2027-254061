@@ -1,0 +1,1043 @@
+dataset,variant,orientation,threads,phase,ms,group
+ca-AstroPh.txt,omp-degree,ascending,1,calculate_vertex_degrees,0.83,degree orient
+ca-AstroPh.txt,omp-degree,ascending,1,csr_init,0.849,CSR
+ca-AstroPh.txt,omp-degree,ascending,1,normalize_dataset,1.696,parse
+ca-AstroPh.txt,omp-degree,ascending,1,parse_lines,47.829,parse
+ca-AstroPh.txt,omp-degree,ascending,1,read_lines,80.002,parse
+ca-AstroPh.txt,omp-degree,ascending,1,remap_ids_by_degree,1.495,degree orient
+ca-AstroPh.txt,omp-degree,ascending,1,remap_ids_without_spaces,109.221,dense remap
+ca-AstroPh.txt,omp-degree,ascending,1,vec_deduplicate,1.741,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,1,vec_sort by degree,45.313,degree orient
+ca-AstroPh.txt,omp-degree,ascending,1,vec_sort by id,86.71,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,1,vec_sort v_and_dvs,3.452,degree orient
+ca-AstroPh.txt,omp-degree,ascending,2,calculate_vertex_degrees,0.832,degree orient
+ca-AstroPh.txt,omp-degree,ascending,2,csr_init,0.852,CSR
+ca-AstroPh.txt,omp-degree,ascending,2,normalize_dataset,1.697,parse
+ca-AstroPh.txt,omp-degree,ascending,2,parse_lines,34.468,parse
+ca-AstroPh.txt,omp-degree,ascending,2,read_lines,80.307,parse
+ca-AstroPh.txt,omp-degree,ascending,2,remap_ids_by_degree,0.834,degree orient
+ca-AstroPh.txt,omp-degree,ascending,2,remap_ids_without_spaces,62.823,dense remap
+ca-AstroPh.txt,omp-degree,ascending,2,vec_deduplicate,1.743,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,2,vec_sort by degree,26.854,degree orient
+ca-AstroPh.txt,omp-degree,ascending,2,vec_sort by id,52.536,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,2,vec_sort v_and_dvs,2.094,degree orient
+ca-AstroPh.txt,omp-degree,ascending,4,calculate_vertex_degrees,0.883,degree orient
+ca-AstroPh.txt,omp-degree,ascending,4,csr_init,0.905,CSR
+ca-AstroPh.txt,omp-degree,ascending,4,normalize_dataset,1.697,parse
+ca-AstroPh.txt,omp-degree,ascending,4,parse_lines,25.389,parse
+ca-AstroPh.txt,omp-degree,ascending,4,read_lines,79.994,parse
+ca-AstroPh.txt,omp-degree,ascending,4,remap_ids_by_degree,0.489,degree orient
+ca-AstroPh.txt,omp-degree,ascending,4,remap_ids_without_spaces,45.053,dense remap
+ca-AstroPh.txt,omp-degree,ascending,4,vec_deduplicate,1.848,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,4,vec_sort by degree,18.812,degree orient
+ca-AstroPh.txt,omp-degree,ascending,4,vec_sort by id,51.193,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,4,vec_sort v_and_dvs,1.487,degree orient
+ca-AstroPh.txt,omp-degree,ascending,8,calculate_vertex_degrees,0.908,degree orient
+ca-AstroPh.txt,omp-degree,ascending,8,csr_init,0.927,CSR
+ca-AstroPh.txt,omp-degree,ascending,8,normalize_dataset,1.693,parse
+ca-AstroPh.txt,omp-degree,ascending,8,parse_lines,18.338,parse
+ca-AstroPh.txt,omp-degree,ascending,8,read_lines,79.971,parse
+ca-AstroPh.txt,omp-degree,ascending,8,remap_ids_by_degree,0.322,degree orient
+ca-AstroPh.txt,omp-degree,ascending,8,remap_ids_without_spaces,33.238,dense remap
+ca-AstroPh.txt,omp-degree,ascending,8,vec_deduplicate,1.902,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,8,vec_sort by degree,15.583,degree orient
+ca-AstroPh.txt,omp-degree,ascending,8,vec_sort by id,40.355,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,8,vec_sort v_and_dvs,1.355,degree orient
+ca-AstroPh.txt,omp-degree,ascending,16,calculate_vertex_degrees,1.0125,degree orient
+ca-AstroPh.txt,omp-degree,ascending,16,csr_init,0.9875,CSR
+ca-AstroPh.txt,omp-degree,ascending,16,normalize_dataset,1.8245,parse
+ca-AstroPh.txt,omp-degree,ascending,16,parse_lines,14.041,parse
+ca-AstroPh.txt,omp-degree,ascending,16,read_lines,79.9725,parse
+ca-AstroPh.txt,omp-degree,ascending,16,remap_ids_by_degree,0.266,degree orient
+ca-AstroPh.txt,omp-degree,ascending,16,remap_ids_without_spaces,31.798499999999997,dense remap
+ca-AstroPh.txt,omp-degree,ascending,16,vec_deduplicate,2.0945,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,16,vec_sort by degree,15.2605,degree orient
+ca-AstroPh.txt,omp-degree,ascending,16,vec_sort by id,35.7595,sort/dedup
+ca-AstroPh.txt,omp-degree,ascending,16,vec_sort v_and_dvs,1.601,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,1,calculate_vertex_degrees,0.912,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,1,csr_init,0.928,CSR
+ca-AstroPh.txt,omp-degree-desc,descending,1,normalize_dataset,1.851,parse
+ca-AstroPh.txt,omp-degree-desc,descending,1,parse_lines,51.832,parse
+ca-AstroPh.txt,omp-degree-desc,descending,1,read_lines,85.033,parse
+ca-AstroPh.txt,omp-degree-desc,descending,1,remap_ids_by_degree,1.626,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,1,remap_ids_without_spaces,117.554,dense remap
+ca-AstroPh.txt,omp-degree-desc,descending,1,vec_deduplicate,1.904,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,1,vec_sort by degree,49.687,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,1,vec_sort by id,93.717,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,1,vec_sort v_and_dvs,3.778,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,2,calculate_vertex_degrees,0.911,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,2,csr_init,0.932,CSR
+ca-AstroPh.txt,omp-degree-desc,descending,2,normalize_dataset,1.862,parse
+ca-AstroPh.txt,omp-degree-desc,descending,2,parse_lines,38.435,parse
+ca-AstroPh.txt,omp-degree-desc,descending,2,read_lines,86.328,parse
+ca-AstroPh.txt,omp-degree-desc,descending,2,remap_ids_by_degree,0.905,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,2,remap_ids_without_spaces,67.931,dense remap
+ca-AstroPh.txt,omp-degree-desc,descending,2,vec_deduplicate,1.905,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,2,vec_sort by degree,29.618,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,2,vec_sort by id,57.45,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,2,vec_sort v_and_dvs,2.288,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,4,calculate_vertex_degrees,0.914,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,4,csr_init,0.943,CSR
+ca-AstroPh.txt,omp-degree-desc,descending,4,normalize_dataset,1.86,parse
+ca-AstroPh.txt,omp-degree-desc,descending,4,parse_lines,26.014,parse
+ca-AstroPh.txt,omp-degree-desc,descending,4,read_lines,86.442,parse
+ca-AstroPh.txt,omp-degree-desc,descending,4,remap_ids_by_degree,0.501,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,4,remap_ids_without_spaces,45.827,dense remap
+ca-AstroPh.txt,omp-degree-desc,descending,4,vec_deduplicate,1.905,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,4,vec_sort by degree,19.703,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,4,vec_sort by id,53.166,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,4,vec_sort v_and_dvs,1.582,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,8,calculate_vertex_degrees,0.947,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,8,csr_init,0.933,CSR
+ca-AstroPh.txt,omp-degree-desc,descending,8,normalize_dataset,1.857,parse
+ca-AstroPh.txt,omp-degree-desc,descending,8,parse_lines,19.401,parse
+ca-AstroPh.txt,omp-degree-desc,descending,8,read_lines,86.499,parse
+ca-AstroPh.txt,omp-degree-desc,descending,8,remap_ids_by_degree,0.334,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,8,remap_ids_without_spaces,35.783,dense remap
+ca-AstroPh.txt,omp-degree-desc,descending,8,vec_deduplicate,1.952,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,8,vec_sort by degree,15.67,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,8,vec_sort by id,41.738,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,8,vec_sort v_and_dvs,1.408,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,16,calculate_vertex_degrees,1.037,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,16,csr_init,1.028,CSR
+ca-AstroPh.txt,omp-degree-desc,descending,16,normalize_dataset,1.858,parse
+ca-AstroPh.txt,omp-degree-desc,descending,16,parse_lines,13.782,parse
+ca-AstroPh.txt,omp-degree-desc,descending,16,read_lines,85.157,parse
+ca-AstroPh.txt,omp-degree-desc,descending,16,remap_ids_by_degree,0.27,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,16,remap_ids_without_spaces,32.177,dense remap
+ca-AstroPh.txt,omp-degree-desc,descending,16,vec_deduplicate,2.102,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,16,vec_sort by degree,15.509,degree orient
+ca-AstroPh.txt,omp-degree-desc,descending,16,vec_sort by id,36.495,sort/dedup
+ca-AstroPh.txt,omp-degree-desc,descending,16,vec_sort v_and_dvs,1.627,degree orient
+ca-AstroPh.txt,omp-id,id,1,calculate_vertex_degrees,0.987,degree orient
+ca-AstroPh.txt,omp-id,id,1,csr_init,0.915,CSR
+ca-AstroPh.txt,omp-id,id,1,normalize_dataset,1.722,parse
+ca-AstroPh.txt,omp-id,id,1,parse_lines,51.606,parse
+ca-AstroPh.txt,omp-id,id,1,read_lines,85.49,parse
+ca-AstroPh.txt,omp-id,id,1,remap_ids_without_spaces,117.931,dense remap
+ca-AstroPh.txt,omp-id,id,1,vec_deduplicate,1.894,sort/dedup
+ca-AstroPh.txt,omp-id,id,1,vec_sort by id,90.484,sort/dedup
+ca-AstroPh.txt,omp-id,id,2,calculate_vertex_degrees,0.988,degree orient
+ca-AstroPh.txt,omp-id,id,2,csr_init,0.912,CSR
+ca-AstroPh.txt,omp-id,id,2,normalize_dataset,1.724,parse
+ca-AstroPh.txt,omp-id,id,2,parse_lines,38.099,parse
+ca-AstroPh.txt,omp-id,id,2,read_lines,85.903,parse
+ca-AstroPh.txt,omp-id,id,2,remap_ids_without_spaces,67.648,dense remap
+ca-AstroPh.txt,omp-id,id,2,vec_deduplicate,1.893,sort/dedup
+ca-AstroPh.txt,omp-id,id,2,vec_sort by id,54.866,sort/dedup
+ca-AstroPh.txt,omp-id,id,4,calculate_vertex_degrees,0.988,degree orient
+ca-AstroPh.txt,omp-id,id,4,csr_init,0.915,CSR
+ca-AstroPh.txt,omp-id,id,4,normalize_dataset,1.724,parse
+ca-AstroPh.txt,omp-id,id,4,parse_lines,25.931,parse
+ca-AstroPh.txt,omp-id,id,4,read_lines,85.254,parse
+ca-AstroPh.txt,omp-id,id,4,remap_ids_without_spaces,44.986,dense remap
+ca-AstroPh.txt,omp-id,id,4,vec_deduplicate,1.898,sort/dedup
+ca-AstroPh.txt,omp-id,id,4,vec_sort by id,51.258,sort/dedup
+ca-AstroPh.txt,omp-id,id,8,calculate_vertex_degrees,1.012,degree orient
+ca-AstroPh.txt,omp-id,id,8,csr_init,0.943,CSR
+ca-AstroPh.txt,omp-id,id,8,normalize_dataset,1.721,parse
+ca-AstroPh.txt,omp-id,id,8,parse_lines,19.007,parse
+ca-AstroPh.txt,omp-id,id,8,read_lines,85.899,parse
+ca-AstroPh.txt,omp-id,id,8,remap_ids_without_spaces,35.564,dense remap
+ca-AstroPh.txt,omp-id,id,8,vec_deduplicate,1.907,sort/dedup
+ca-AstroPh.txt,omp-id,id,8,vec_sort by id,39.349,sort/dedup
+ca-AstroPh.txt,omp-id,id,16,calculate_vertex_degrees,1.12,degree orient
+ca-AstroPh.txt,omp-id,id,16,csr_init,1.04,CSR
+ca-AstroPh.txt,omp-id,id,16,normalize_dataset,1.725,parse
+ca-AstroPh.txt,omp-id,id,16,parse_lines,13.324,parse
+ca-AstroPh.txt,omp-id,id,16,read_lines,81.164,parse
+ca-AstroPh.txt,omp-id,id,16,remap_ids_without_spaces,32.473,dense remap
+ca-AstroPh.txt,omp-id,id,16,vec_deduplicate,2.098,sort/dedup
+ca-AstroPh.txt,omp-id,id,16,vec_sort by id,35.751,sort/dedup
+ca-AstroPh.txt,seq-degree,ascending,1,calculate_vertex_degrees,0.98,degree orient
+ca-AstroPh.txt,seq-degree,ascending,1,csr_init,0.936,CSR
+ca-AstroPh.txt,seq-degree,ascending,1,normalize_dataset,1.525,parse
+ca-AstroPh.txt,seq-degree,ascending,1,parse_lines,55.059,parse
+ca-AstroPh.txt,seq-degree,ascending,1,read_lines,84.287,parse
+ca-AstroPh.txt,seq-degree,ascending,1,remap_ids_by_degree,1.598,degree orient
+ca-AstroPh.txt,seq-degree,ascending,1,remap_ids_without_spaces,113.573,dense remap
+ca-AstroPh.txt,seq-degree,ascending,1,vec_deduplicate,1.882,sort/dedup
+ca-AstroPh.txt,seq-degree,ascending,1,vec_sort by degree,48.502,degree orient
+ca-AstroPh.txt,seq-degree,ascending,1,vec_sort by id,92.494,sort/dedup
+ca-AstroPh.txt,seq-degree,ascending,1,vec_sort v_and_dvs,3.713,degree orient
+ca-AstroPh.txt,seq-degree-desc,descending,1,calculate_vertex_degrees,0.983,degree orient
+ca-AstroPh.txt,seq-degree-desc,descending,1,csr_init,0.936,CSR
+ca-AstroPh.txt,seq-degree-desc,descending,1,normalize_dataset,1.528,parse
+ca-AstroPh.txt,seq-degree-desc,descending,1,parse_lines,55.255,parse
+ca-AstroPh.txt,seq-degree-desc,descending,1,read_lines,84.462,parse
+ca-AstroPh.txt,seq-degree-desc,descending,1,remap_ids_by_degree,1.593,degree orient
+ca-AstroPh.txt,seq-degree-desc,descending,1,remap_ids_without_spaces,114.1,dense remap
+ca-AstroPh.txt,seq-degree-desc,descending,1,vec_deduplicate,1.883,sort/dedup
+ca-AstroPh.txt,seq-degree-desc,descending,1,vec_sort by degree,49.435,degree orient
+ca-AstroPh.txt,seq-degree-desc,descending,1,vec_sort by id,92.83,sort/dedup
+ca-AstroPh.txt,seq-degree-desc,descending,1,vec_sort v_and_dvs,3.725,degree orient
+ca-AstroPh.txt,seq-id,id,1,calculate_vertex_degrees,0.977,degree orient
+ca-AstroPh.txt,seq-id,id,1,csr_init,0.989,CSR
+ca-AstroPh.txt,seq-id,id,1,normalize_dataset,1.659,parse
+ca-AstroPh.txt,seq-id,id,1,parse_lines,55.148,parse
+ca-AstroPh.txt,seq-id,id,1,read_lines,88.87,parse
+ca-AstroPh.txt,seq-id,id,1,remap_ids_without_spaces,116.441,dense remap
+ca-AstroPh.txt,seq-id,id,1,vec_deduplicate,2.026,sort/dedup
+ca-AstroPh.txt,seq-id,id,1,vec_sort by id,90.127,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,1,calculate_vertex_degrees,0.415,degree orient
+ca-CondMat.txt,omp-degree,ascending,1,csr_init,0.437,CSR
+ca-CondMat.txt,omp-degree,ascending,1,normalize_dataset,0.963,parse
+ca-CondMat.txt,omp-degree,ascending,1,parse_lines,22.049,parse
+ca-CondMat.txt,omp-degree,ascending,1,read_lines,43.113,parse
+ca-CondMat.txt,omp-degree,ascending,1,remap_ids_by_degree,0.754,degree orient
+ca-CondMat.txt,omp-degree,ascending,1,remap_ids_without_spaces,52.915,dense remap
+ca-CondMat.txt,omp-degree,ascending,1,vec_deduplicate,0.931,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,1,vec_sort by degree,20.154,degree orient
+ca-CondMat.txt,omp-degree,ascending,1,vec_sort by id,41.119,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,1,vec_sort v_and_dvs,4.155,degree orient
+ca-CondMat.txt,omp-degree,ascending,2,calculate_vertex_degrees,0.415,degree orient
+ca-CondMat.txt,omp-degree,ascending,2,csr_init,0.442,CSR
+ca-CondMat.txt,omp-degree,ascending,2,normalize_dataset,0.966,parse
+ca-CondMat.txt,omp-degree,ascending,2,parse_lines,22.136,parse
+ca-CondMat.txt,omp-degree,ascending,2,read_lines,43.375,parse
+ca-CondMat.txt,omp-degree,ascending,2,remap_ids_by_degree,0.441,degree orient
+ca-CondMat.txt,omp-degree,ascending,2,remap_ids_without_spaces,30.681,dense remap
+ca-CondMat.txt,omp-degree,ascending,2,vec_deduplicate,0.932,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,2,vec_sort by degree,12.079,degree orient
+ca-CondMat.txt,omp-degree,ascending,2,vec_sort by id,24.921,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,2,vec_sort v_and_dvs,2.498,degree orient
+ca-CondMat.txt,omp-degree,ascending,4,calculate_vertex_degrees,0.44,degree orient
+ca-CondMat.txt,omp-degree,ascending,4,csr_init,0.468,CSR
+ca-CondMat.txt,omp-degree,ascending,4,normalize_dataset,1.023,parse
+ca-CondMat.txt,omp-degree,ascending,4,parse_lines,15.967,parse
+ca-CondMat.txt,omp-degree,ascending,4,read_lines,43.273,parse
+ca-CondMat.txt,omp-degree,ascending,4,remap_ids_by_degree,0.266,degree orient
+ca-CondMat.txt,omp-degree,ascending,4,remap_ids_without_spaces,21.238,dense remap
+ca-CondMat.txt,omp-degree,ascending,4,vec_deduplicate,0.988,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,4,vec_sort by degree,8.58,degree orient
+ca-CondMat.txt,omp-degree,ascending,4,vec_sort by id,22.48,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,4,vec_sort v_and_dvs,1.751,degree orient
+ca-CondMat.txt,omp-degree,ascending,8,calculate_vertex_degrees,0.453,degree orient
+ca-CondMat.txt,omp-degree,ascending,8,csr_init,0.481,CSR
+ca-CondMat.txt,omp-degree,ascending,8,normalize_dataset,1.051,parse
+ca-CondMat.txt,omp-degree,ascending,8,parse_lines,10.904,parse
+ca-CondMat.txt,omp-degree,ascending,8,read_lines,43.143,parse
+ca-CondMat.txt,omp-degree,ascending,8,remap_ids_by_degree,0.183,degree orient
+ca-CondMat.txt,omp-degree,ascending,8,remap_ids_without_spaces,16.324,dense remap
+ca-CondMat.txt,omp-degree,ascending,8,vec_deduplicate,1.019,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,8,vec_sort by degree,7.296,degree orient
+ca-CondMat.txt,omp-degree,ascending,8,vec_sort by id,16.755,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,8,vec_sort v_and_dvs,1.425,degree orient
+ca-CondMat.txt,omp-degree,ascending,16,calculate_vertex_degrees,0.496,degree orient
+ca-CondMat.txt,omp-degree,ascending,16,csr_init,0.5235000000000001,CSR
+ca-CondMat.txt,omp-degree,ascending,16,normalize_dataset,1.1105,parse
+ca-CondMat.txt,omp-degree,ascending,16,parse_lines,7.1395,parse
+ca-CondMat.txt,omp-degree,ascending,16,read_lines,38.2635,parse
+ca-CondMat.txt,omp-degree,ascending,16,remap_ids_by_degree,0.145,degree orient
+ca-CondMat.txt,omp-degree,ascending,16,remap_ids_without_spaces,15.879999999999999,dense remap
+ca-CondMat.txt,omp-degree,ascending,16,vec_deduplicate,1.1059999999999999,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,16,vec_sort by degree,7.3055,degree orient
+ca-CondMat.txt,omp-degree,ascending,16,vec_sort by id,17.2835,sort/dedup
+ca-CondMat.txt,omp-degree,ascending,16,vec_sort v_and_dvs,1.568,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,1,calculate_vertex_degrees,0.454,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,1,csr_init,0.478,CSR
+ca-CondMat.txt,omp-degree-desc,descending,1,normalize_dataset,1.057,parse
+ca-CondMat.txt,omp-degree-desc,descending,1,parse_lines,24.097,parse
+ca-CondMat.txt,omp-degree-desc,descending,1,read_lines,44.647,parse
+ca-CondMat.txt,omp-degree-desc,descending,1,remap_ids_by_degree,0.822,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,1,remap_ids_without_spaces,56.915,dense remap
+ca-CondMat.txt,omp-degree-desc,descending,1,vec_deduplicate,1.018,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,1,vec_sort by degree,22.406,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,1,vec_sort by id,44.355,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,1,vec_sort v_and_dvs,4.541,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,2,calculate_vertex_degrees,0.453,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,2,csr_init,0.483,CSR
+ca-CondMat.txt,omp-degree-desc,descending,2,normalize_dataset,1.064,parse
+ca-CondMat.txt,omp-degree-desc,descending,2,parse_lines,23.879,parse
+ca-CondMat.txt,omp-degree-desc,descending,2,read_lines,45.959,parse
+ca-CondMat.txt,omp-degree-desc,descending,2,remap_ids_by_degree,0.474,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,2,remap_ids_without_spaces,33.307,dense remap
+ca-CondMat.txt,omp-degree-desc,descending,2,vec_deduplicate,1.019,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,2,vec_sort by degree,13.501,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,2,vec_sort by id,27.203,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,2,vec_sort v_and_dvs,2.729,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,4,calculate_vertex_degrees,0.456,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,4,csr_init,0.484,CSR
+ca-CondMat.txt,omp-degree-desc,descending,4,normalize_dataset,1.061,parse
+ca-CondMat.txt,omp-degree-desc,descending,4,parse_lines,17.482,parse
+ca-CondMat.txt,omp-degree-desc,descending,4,read_lines,46.995,parse
+ca-CondMat.txt,omp-degree-desc,descending,4,remap_ids_by_degree,0.272,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,4,remap_ids_without_spaces,21.412,dense remap
+ca-CondMat.txt,omp-degree-desc,descending,4,vec_deduplicate,1.021,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,4,vec_sort by degree,9.848,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,4,vec_sort by id,23.238,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,4,vec_sort v_and_dvs,1.809,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,8,calculate_vertex_degrees,0.455,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,8,csr_init,0.487,CSR
+ca-CondMat.txt,omp-degree-desc,descending,8,normalize_dataset,1.066,parse
+ca-CondMat.txt,omp-degree-desc,descending,8,parse_lines,11.308,parse
+ca-CondMat.txt,omp-degree-desc,descending,8,read_lines,45.38,parse
+ca-CondMat.txt,omp-degree-desc,descending,8,remap_ids_by_degree,0.184,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,8,remap_ids_without_spaces,17.038,dense remap
+ca-CondMat.txt,omp-degree-desc,descending,8,vec_deduplicate,1.031,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,8,vec_sort by degree,7.758,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,8,vec_sort by id,16.749,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,8,vec_sort v_and_dvs,1.47,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,16,calculate_vertex_degrees,0.498,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,16,csr_init,0.53,CSR
+ca-CondMat.txt,omp-degree-desc,descending,16,normalize_dataset,1.16,parse
+ca-CondMat.txt,omp-degree-desc,descending,16,parse_lines,7.335,parse
+ca-CondMat.txt,omp-degree-desc,descending,16,read_lines,41.745,parse
+ca-CondMat.txt,omp-degree-desc,descending,16,remap_ids_by_degree,0.149,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,16,remap_ids_without_spaces,16.223,dense remap
+ca-CondMat.txt,omp-degree-desc,descending,16,vec_deduplicate,1.124,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,16,vec_sort by degree,7.701,degree orient
+ca-CondMat.txt,omp-degree-desc,descending,16,vec_sort by id,17.334,sort/dedup
+ca-CondMat.txt,omp-degree-desc,descending,16,vec_sort v_and_dvs,1.615,degree orient
+ca-CondMat.txt,omp-id,id,1,calculate_vertex_degrees,0.486,degree orient
+ca-CondMat.txt,omp-id,id,1,csr_init,0.468,CSR
+ca-CondMat.txt,omp-id,id,1,normalize_dataset,1.005,parse
+ca-CondMat.txt,omp-id,id,1,parse_lines,23.707,parse
+ca-CondMat.txt,omp-id,id,1,read_lines,44.491,parse
+ca-CondMat.txt,omp-id,id,1,remap_ids_without_spaces,57.296,dense remap
+ca-CondMat.txt,omp-id,id,1,vec_deduplicate,1.055,sort/dedup
+ca-CondMat.txt,omp-id,id,1,vec_sort by id,43.223,sort/dedup
+ca-CondMat.txt,omp-id,id,2,calculate_vertex_degrees,0.488,degree orient
+ca-CondMat.txt,omp-id,id,2,csr_init,0.468,CSR
+ca-CondMat.txt,omp-id,id,2,normalize_dataset,1.032,parse
+ca-CondMat.txt,omp-id,id,2,parse_lines,24.05,parse
+ca-CondMat.txt,omp-id,id,2,read_lines,44.568,parse
+ca-CondMat.txt,omp-id,id,2,remap_ids_without_spaces,33.114,dense remap
+ca-CondMat.txt,omp-id,id,2,vec_deduplicate,1.053,sort/dedup
+ca-CondMat.txt,omp-id,id,2,vec_sort by id,26.101,sort/dedup
+ca-CondMat.txt,omp-id,id,4,calculate_vertex_degrees,0.488,degree orient
+ca-CondMat.txt,omp-id,id,4,csr_init,0.469,CSR
+ca-CondMat.txt,omp-id,id,4,normalize_dataset,1.011,parse
+ca-CondMat.txt,omp-id,id,4,parse_lines,16.416,parse
+ca-CondMat.txt,omp-id,id,4,read_lines,45.208,parse
+ca-CondMat.txt,omp-id,id,4,remap_ids_without_spaces,21.28,dense remap
+ca-CondMat.txt,omp-id,id,4,vec_deduplicate,1.057,sort/dedup
+ca-CondMat.txt,omp-id,id,4,vec_sort by id,22.317,sort/dedup
+ca-CondMat.txt,omp-id,id,8,calculate_vertex_degrees,0.491,degree orient
+ca-CondMat.txt,omp-id,id,8,csr_init,0.474,CSR
+ca-CondMat.txt,omp-id,id,8,normalize_dataset,1.014,parse
+ca-CondMat.txt,omp-id,id,8,parse_lines,11.052,parse
+ca-CondMat.txt,omp-id,id,8,read_lines,44.042,parse
+ca-CondMat.txt,omp-id,id,8,remap_ids_without_spaces,16.67,dense remap
+ca-CondMat.txt,omp-id,id,8,vec_deduplicate,1.081,sort/dedup
+ca-CondMat.txt,omp-id,id,8,vec_sort by id,16.184,sort/dedup
+ca-CondMat.txt,omp-id,id,16,calculate_vertex_degrees,0.538,degree orient
+ca-CondMat.txt,omp-id,id,16,csr_init,0.516,CSR
+ca-CondMat.txt,omp-id,id,16,normalize_dataset,1.112,parse
+ca-CondMat.txt,omp-id,id,16,parse_lines,7.117,parse
+ca-CondMat.txt,omp-id,id,16,read_lines,40.773,parse
+ca-CondMat.txt,omp-id,id,16,remap_ids_without_spaces,16.525,dense remap
+ca-CondMat.txt,omp-id,id,16,vec_deduplicate,1.164,sort/dedup
+ca-CondMat.txt,omp-id,id,16,vec_sort by id,17.116,sort/dedup
+ca-CondMat.txt,seq-degree,ascending,1,calculate_vertex_degrees,0.485,degree orient
+ca-CondMat.txt,seq-degree,ascending,1,csr_init,0.475,CSR
+ca-CondMat.txt,seq-degree,ascending,1,normalize_dataset,0.932,parse
+ca-CondMat.txt,seq-degree,ascending,1,parse_lines,25.329,parse
+ca-CondMat.txt,seq-degree,ascending,1,read_lines,42.555,parse
+ca-CondMat.txt,seq-degree,ascending,1,remap_ids_by_degree,0.798,degree orient
+ca-CondMat.txt,seq-degree,ascending,1,remap_ids_without_spaces,54.728,dense remap
+ca-CondMat.txt,seq-degree,ascending,1,vec_deduplicate,0.993,sort/dedup
+ca-CondMat.txt,seq-degree,ascending,1,vec_sort by degree,21.523,degree orient
+ca-CondMat.txt,seq-degree,ascending,1,vec_sort by id,43.877,sort/dedup
+ca-CondMat.txt,seq-degree,ascending,1,vec_sort v_and_dvs,4.481,degree orient
+ca-CondMat.txt,seq-degree-desc,descending,1,calculate_vertex_degrees,0.491,degree orient
+ca-CondMat.txt,seq-degree-desc,descending,1,csr_init,0.484,CSR
+ca-CondMat.txt,seq-degree-desc,descending,1,normalize_dataset,0.936,parse
+ca-CondMat.txt,seq-degree-desc,descending,1,parse_lines,25.657,parse
+ca-CondMat.txt,seq-degree-desc,descending,1,read_lines,44.467,parse
+ca-CondMat.txt,seq-degree-desc,descending,1,remap_ids_by_degree,0.802,degree orient
+ca-CondMat.txt,seq-degree-desc,descending,1,remap_ids_without_spaces,55.119,dense remap
+ca-CondMat.txt,seq-degree-desc,descending,1,vec_deduplicate,0.993,sort/dedup
+ca-CondMat.txt,seq-degree-desc,descending,1,vec_sort by degree,22.378,degree orient
+ca-CondMat.txt,seq-degree-desc,descending,1,vec_sort by id,44.083,sort/dedup
+ca-CondMat.txt,seq-degree-desc,descending,1,vec_sort v_and_dvs,4.49,degree orient
+ca-CondMat.txt,seq-id,id,1,calculate_vertex_degrees,0.485,degree orient
+ca-CondMat.txt,seq-id,id,1,csr_init,0.518,CSR
+ca-CondMat.txt,seq-id,id,1,normalize_dataset,0.971,parse
+ca-CondMat.txt,seq-id,id,1,parse_lines,25.404,parse
+ca-CondMat.txt,seq-id,id,1,read_lines,46.901,parse
+ca-CondMat.txt,seq-id,id,1,remap_ids_without_spaces,56.556,dense remap
+ca-CondMat.txt,seq-id,id,1,vec_deduplicate,1.082,sort/dedup
+ca-CondMat.txt,seq-id,id,1,vec_sort by id,43.086,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,1,calculate_vertex_degrees,0.118,degree orient
+ca-HepTh.txt,omp-degree,ascending,1,csr_init,0.129,CSR
+ca-HepTh.txt,omp-degree,ascending,1,normalize_dataset,0.292,parse
+ca-HepTh.txt,omp-degree,ascending,1,parse_lines,6.887,parse
+ca-HepTh.txt,omp-degree,ascending,1,read_lines,19.975,parse
+ca-HepTh.txt,omp-degree,ascending,1,remap_ids_by_degree,0.22,degree orient
+ca-HepTh.txt,omp-degree,ascending,1,remap_ids_without_spaces,13.612,dense remap
+ca-HepTh.txt,omp-degree,ascending,1,vec_deduplicate,0.277,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,1,vec_sort by degree,5.028,degree orient
+ca-HepTh.txt,omp-degree,ascending,1,vec_sort by id,10.701,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,1,vec_sort v_and_dvs,1.633,degree orient
+ca-HepTh.txt,omp-degree,ascending,2,calculate_vertex_degrees,0.119,degree orient
+ca-HepTh.txt,omp-degree,ascending,2,csr_init,0.13,CSR
+ca-HepTh.txt,omp-degree,ascending,2,normalize_dataset,0.309,parse
+ca-HepTh.txt,omp-degree,ascending,2,parse_lines,9.887,parse
+ca-HepTh.txt,omp-degree,ascending,2,read_lines,19.733,parse
+ca-HepTh.txt,omp-degree,ascending,2,remap_ids_by_degree,0.17,degree orient
+ca-HepTh.txt,omp-degree,ascending,2,remap_ids_without_spaces,8.191,dense remap
+ca-HepTh.txt,omp-degree,ascending,2,vec_deduplicate,0.288,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,2,vec_sort by degree,3.076,degree orient
+ca-HepTh.txt,omp-degree,ascending,2,vec_sort by id,9.366,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,2,vec_sort v_and_dvs,1.013,degree orient
+ca-HepTh.txt,omp-degree,ascending,4,calculate_vertex_degrees,0.126,degree orient
+ca-HepTh.txt,omp-degree,ascending,4,csr_init,0.14,CSR
+ca-HepTh.txt,omp-degree,ascending,4,normalize_dataset,0.318,parse
+ca-HepTh.txt,omp-degree,ascending,4,parse_lines,5.802,parse
+ca-HepTh.txt,omp-degree,ascending,4,read_lines,19.684,parse
+ca-HepTh.txt,omp-degree,ascending,4,remap_ids_by_degree,0.132,degree orient
+ca-HepTh.txt,omp-degree,ascending,4,remap_ids_without_spaces,6.622,dense remap
+ca-HepTh.txt,omp-degree,ascending,4,vec_deduplicate,0.303,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,4,vec_sort by degree,2.294,degree orient
+ca-HepTh.txt,omp-degree,ascending,4,vec_sort by id,7.922,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,4,vec_sort v_and_dvs,0.751,degree orient
+ca-HepTh.txt,omp-degree,ascending,8,calculate_vertex_degrees,0.13,degree orient
+ca-HepTh.txt,omp-degree,ascending,8,csr_init,0.145,CSR
+ca-HepTh.txt,omp-degree,ascending,8,normalize_dataset,0.319,parse
+ca-HepTh.txt,omp-degree,ascending,8,parse_lines,3.591,parse
+ca-HepTh.txt,omp-degree,ascending,8,read_lines,19.635,parse
+ca-HepTh.txt,omp-degree,ascending,8,remap_ids_by_degree,0.096,degree orient
+ca-HepTh.txt,omp-degree,ascending,8,remap_ids_without_spaces,5.977,dense remap
+ca-HepTh.txt,omp-degree,ascending,8,vec_deduplicate,0.305,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,8,vec_sort by degree,2.063,degree orient
+ca-HepTh.txt,omp-degree,ascending,8,vec_sort by id,8.438,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,8,vec_sort v_and_dvs,0.708,degree orient
+ca-HepTh.txt,omp-degree,ascending,16,calculate_vertex_degrees,0.1395,degree orient
+ca-HepTh.txt,omp-degree,ascending,16,csr_init,0.152,CSR
+ca-HepTh.txt,omp-degree,ascending,16,normalize_dataset,0.3325,parse
+ca-HepTh.txt,omp-degree,ascending,16,parse_lines,2.1885000000000003,parse
+ca-HepTh.txt,omp-degree,ascending,16,read_lines,13.685500000000001,parse
+ca-HepTh.txt,omp-degree,ascending,16,remap_ids_by_degree,0.0635,degree orient
+ca-HepTh.txt,omp-degree,ascending,16,remap_ids_without_spaces,5.364,dense remap
+ca-HepTh.txt,omp-degree,ascending,16,vec_deduplicate,0.3145,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,16,vec_sort by degree,2.079,degree orient
+ca-HepTh.txt,omp-degree,ascending,16,vec_sort by id,6.9245,sort/dedup
+ca-HepTh.txt,omp-degree,ascending,16,vec_sort v_and_dvs,0.8005,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,1,calculate_vertex_degrees,0.128,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,1,csr_init,0.142,CSR
+ca-HepTh.txt,omp-degree-desc,descending,1,normalize_dataset,0.319,parse
+ca-HepTh.txt,omp-degree-desc,descending,1,parse_lines,6.916,parse
+ca-HepTh.txt,omp-degree-desc,descending,1,read_lines,18.095,parse
+ca-HepTh.txt,omp-degree-desc,descending,1,remap_ids_by_degree,0.237,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,1,remap_ids_without_spaces,14.735,dense remap
+ca-HepTh.txt,omp-degree-desc,descending,1,vec_deduplicate,0.303,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,1,vec_sort by degree,5.701,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,1,vec_sort by id,11.692,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,1,vec_sort v_and_dvs,1.79,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,2,calculate_vertex_degrees,0.129,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,2,csr_init,0.145,CSR
+ca-HepTh.txt,omp-degree-desc,descending,2,normalize_dataset,0.319,parse
+ca-HepTh.txt,omp-degree-desc,descending,2,parse_lines,10.314,parse
+ca-HepTh.txt,omp-degree-desc,descending,2,read_lines,18.498,parse
+ca-HepTh.txt,omp-degree-desc,descending,2,remap_ids_by_degree,0.175,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,2,remap_ids_without_spaces,8.72,dense remap
+ca-HepTh.txt,omp-degree-desc,descending,2,vec_deduplicate,0.303,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,2,vec_sort by degree,3.479,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,2,vec_sort by id,10.001,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,2,vec_sort v_and_dvs,1.104,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,4,calculate_vertex_degrees,0.129,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,4,csr_init,0.145,CSR
+ca-HepTh.txt,omp-degree-desc,descending,4,normalize_dataset,0.319,parse
+ca-HepTh.txt,omp-degree-desc,descending,4,parse_lines,5.936,parse
+ca-HepTh.txt,omp-degree-desc,descending,4,read_lines,18.851,parse
+ca-HepTh.txt,omp-degree-desc,descending,4,remap_ids_by_degree,0.131,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,4,remap_ids_without_spaces,6.642,dense remap
+ca-HepTh.txt,omp-degree-desc,descending,4,vec_deduplicate,0.304,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,4,vec_sort by degree,2.388,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,4,vec_sort by id,10.204,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,4,vec_sort v_and_dvs,0.784,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,8,calculate_vertex_degrees,0.133,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,8,csr_init,0.15,CSR
+ca-HepTh.txt,omp-degree-desc,descending,8,normalize_dataset,0.329,parse
+ca-HepTh.txt,omp-degree-desc,descending,8,parse_lines,3.648,parse
+ca-HepTh.txt,omp-degree-desc,descending,8,read_lines,18.159,parse
+ca-HepTh.txt,omp-degree-desc,descending,8,remap_ids_by_degree,0.091,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,8,remap_ids_without_spaces,6.141,dense remap
+ca-HepTh.txt,omp-degree-desc,descending,8,vec_deduplicate,0.312,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,8,vec_sort by degree,2.18,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,8,vec_sort by id,8.022,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,8,vec_sort v_and_dvs,0.705,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,16,calculate_vertex_degrees,0.142,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,16,csr_init,0.16,CSR
+ca-HepTh.txt,omp-degree-desc,descending,16,normalize_dataset,0.35,parse
+ca-HepTh.txt,omp-degree-desc,descending,16,parse_lines,2.272,parse
+ca-HepTh.txt,omp-degree-desc,descending,16,read_lines,13.471,parse
+ca-HepTh.txt,omp-degree-desc,descending,16,remap_ids_by_degree,0.063,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,16,remap_ids_without_spaces,5.639,dense remap
+ca-HepTh.txt,omp-degree-desc,descending,16,vec_deduplicate,0.335,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,16,vec_sort by degree,2.133,degree orient
+ca-HepTh.txt,omp-degree-desc,descending,16,vec_sort by id,6.977,sort/dedup
+ca-HepTh.txt,omp-degree-desc,descending,16,vec_sort v_and_dvs,0.78,degree orient
+ca-HepTh.txt,omp-id,id,1,calculate_vertex_degrees,0.139,degree orient
+ca-HepTh.txt,omp-id,id,1,csr_init,0.139,CSR
+ca-HepTh.txt,omp-id,id,1,normalize_dataset,0.311,parse
+ca-HepTh.txt,omp-id,id,1,parse_lines,6.813,parse
+ca-HepTh.txt,omp-id,id,1,read_lines,19.866,parse
+ca-HepTh.txt,omp-id,id,1,remap_ids_without_spaces,14.761,dense remap
+ca-HepTh.txt,omp-id,id,1,vec_deduplicate,0.318,sort/dedup
+ca-HepTh.txt,omp-id,id,1,vec_sort by id,11.318,sort/dedup
+ca-HepTh.txt,omp-id,id,2,calculate_vertex_degrees,0.14,degree orient
+ca-HepTh.txt,omp-id,id,2,csr_init,0.141,CSR
+ca-HepTh.txt,omp-id,id,2,normalize_dataset,0.312,parse
+ca-HepTh.txt,omp-id,id,2,parse_lines,10.367,parse
+ca-HepTh.txt,omp-id,id,2,read_lines,19.86,parse
+ca-HepTh.txt,omp-id,id,2,remap_ids_without_spaces,8.751,dense remap
+ca-HepTh.txt,omp-id,id,2,vec_deduplicate,0.318,sort/dedup
+ca-HepTh.txt,omp-id,id,2,vec_sort by id,9.754,sort/dedup
+ca-HepTh.txt,omp-id,id,4,calculate_vertex_degrees,0.139,degree orient
+ca-HepTh.txt,omp-id,id,4,csr_init,0.14,CSR
+ca-HepTh.txt,omp-id,id,4,normalize_dataset,0.314,parse
+ca-HepTh.txt,omp-id,id,4,parse_lines,5.845,parse
+ca-HepTh.txt,omp-id,id,4,read_lines,18.585,parse
+ca-HepTh.txt,omp-id,id,4,remap_ids_without_spaces,6.971,dense remap
+ca-HepTh.txt,omp-id,id,4,vec_deduplicate,0.319,sort/dedup
+ca-HepTh.txt,omp-id,id,4,vec_sort by id,9.813,sort/dedup
+ca-HepTh.txt,omp-id,id,8,calculate_vertex_degrees,0.144,degree orient
+ca-HepTh.txt,omp-id,id,8,csr_init,0.146,CSR
+ca-HepTh.txt,omp-id,id,8,normalize_dataset,0.322,parse
+ca-HepTh.txt,omp-id,id,8,parse_lines,3.605,parse
+ca-HepTh.txt,omp-id,id,8,read_lines,19.941,parse
+ca-HepTh.txt,omp-id,id,8,remap_ids_without_spaces,6.027,dense remap
+ca-HepTh.txt,omp-id,id,8,vec_deduplicate,0.329,sort/dedup
+ca-HepTh.txt,omp-id,id,8,vec_sort by id,8.686,sort/dedup
+ca-HepTh.txt,omp-id,id,16,calculate_vertex_degrees,0.155,degree orient
+ca-HepTh.txt,omp-id,id,16,csr_init,0.155,CSR
+ca-HepTh.txt,omp-id,id,16,normalize_dataset,0.343,parse
+ca-HepTh.txt,omp-id,id,16,parse_lines,2.518,parse
+ca-HepTh.txt,omp-id,id,16,read_lines,15.586,parse
+ca-HepTh.txt,omp-id,id,16,remap_ids_without_spaces,5.742,dense remap
+ca-HepTh.txt,omp-id,id,16,vec_deduplicate,0.354,sort/dedup
+ca-HepTh.txt,omp-id,id,16,vec_sort by id,7.825,sort/dedup
+ca-HepTh.txt,seq-degree,ascending,1,calculate_vertex_degrees,0.138,degree orient
+ca-HepTh.txt,seq-degree,ascending,1,csr_init,0.142,CSR
+ca-HepTh.txt,seq-degree,ascending,1,normalize_dataset,0.292,parse
+ca-HepTh.txt,seq-degree,ascending,1,parse_lines,7.454,parse
+ca-HepTh.txt,seq-degree,ascending,1,read_lines,17.723,parse
+ca-HepTh.txt,seq-degree,ascending,1,remap_ids_by_degree,0.229,degree orient
+ca-HepTh.txt,seq-degree,ascending,1,remap_ids_without_spaces,14.133,dense remap
+ca-HepTh.txt,seq-degree,ascending,1,vec_deduplicate,0.294,sort/dedup
+ca-HepTh.txt,seq-degree,ascending,1,vec_sort by degree,5.442,degree orient
+ca-HepTh.txt,seq-degree,ascending,1,vec_sort by id,11.454,sort/dedup
+ca-HepTh.txt,seq-degree,ascending,1,vec_sort v_and_dvs,1.758,degree orient
+ca-HepTh.txt,seq-degree-desc,descending,1,calculate_vertex_degrees,0.138,degree orient
+ca-HepTh.txt,seq-degree-desc,descending,1,csr_init,0.142,CSR
+ca-HepTh.txt,seq-degree-desc,descending,1,normalize_dataset,0.291,parse
+ca-HepTh.txt,seq-degree-desc,descending,1,parse_lines,7.489,parse
+ca-HepTh.txt,seq-degree-desc,descending,1,read_lines,19.595,parse
+ca-HepTh.txt,seq-degree-desc,descending,1,remap_ids_by_degree,0.23,degree orient
+ca-HepTh.txt,seq-degree-desc,descending,1,remap_ids_without_spaces,14.13,dense remap
+ca-HepTh.txt,seq-degree-desc,descending,1,vec_deduplicate,0.292,sort/dedup
+ca-HepTh.txt,seq-degree-desc,descending,1,vec_sort by degree,5.606,degree orient
+ca-HepTh.txt,seq-degree-desc,descending,1,vec_sort by id,11.509,sort/dedup
+ca-HepTh.txt,seq-degree-desc,descending,1,vec_sort v_and_dvs,1.757,degree orient
+ca-HepTh.txt,seq-id,id,1,calculate_vertex_degrees,0.138,degree orient
+ca-HepTh.txt,seq-id,id,1,csr_init,0.157,CSR
+ca-HepTh.txt,seq-id,id,1,normalize_dataset,0.298,parse
+ca-HepTh.txt,seq-id,id,1,parse_lines,7.022,parse
+ca-HepTh.txt,seq-id,id,1,read_lines,20.204,parse
+ca-HepTh.txt,seq-id,id,1,remap_ids_without_spaces,14.544,dense remap
+ca-HepTh.txt,seq-id,id,1,vec_deduplicate,0.323,sort/dedup
+ca-HepTh.txt,seq-id,id,1,vec_sort by id,11.378,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,1,calculate_vertex_degrees,8.21,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,1,csr_init,5.434,CSR
+com-dblp.ungraph.txt,omp-degree,ascending,1,normalize_dataset,2.014,parse
+com-dblp.ungraph.txt,omp-degree,ascending,1,parse_lines,141.511,parse
+com-dblp.ungraph.txt,omp-degree,ascending,1,read_lines,211.993,parse
+com-dblp.ungraph.txt,omp-degree,ascending,1,remap_ids_by_degree,9.722,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,1,remap_ids_without_spaces,729.011,dense remap
+com-dblp.ungraph.txt,omp-degree,ascending,1,vec_deduplicate,7.676,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,1,vec_sort by degree,296.405,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,1,vec_sort by id,199.685,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,1,vec_sort v_and_dvs,72.277,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,2,calculate_vertex_degrees,8.286,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,2,csr_init,9.046,CSR
+com-dblp.ungraph.txt,omp-degree,ascending,2,normalize_dataset,2.038,parse
+com-dblp.ungraph.txt,omp-degree,ascending,2,parse_lines,88.831,parse
+com-dblp.ungraph.txt,omp-degree,ascending,2,read_lines,212.963,parse
+com-dblp.ungraph.txt,omp-degree,ascending,2,remap_ids_by_degree,5.457,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,2,remap_ids_without_spaces,430.439,dense remap
+com-dblp.ungraph.txt,omp-degree,ascending,2,vec_deduplicate,7.768,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,2,vec_sort by degree,182.706,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,2,vec_sort by id,129.019,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,2,vec_sort v_and_dvs,42.755,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,4,calculate_vertex_degrees,8.317,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,4,csr_init,12.751,CSR
+com-dblp.ungraph.txt,omp-degree,ascending,4,normalize_dataset,2.035,parse
+com-dblp.ungraph.txt,omp-degree,ascending,4,parse_lines,52.031,parse
+com-dblp.ungraph.txt,omp-degree,ascending,4,read_lines,212.655,parse
+com-dblp.ungraph.txt,omp-degree,ascending,4,remap_ids_by_degree,3.441,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,4,remap_ids_without_spaces,329.092,dense remap
+com-dblp.ungraph.txt,omp-degree,ascending,4,vec_deduplicate,7.79,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,4,vec_sort by degree,121.009,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,4,vec_sort by id,117.353,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,4,vec_sort v_and_dvs,35.6,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,8,calculate_vertex_degrees,8.377,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,8,csr_init,13.897,CSR
+com-dblp.ungraph.txt,omp-degree,ascending,8,normalize_dataset,2.055,parse
+com-dblp.ungraph.txt,omp-degree,ascending,8,parse_lines,35.474,parse
+com-dblp.ungraph.txt,omp-degree,ascending,8,read_lines,211.684,parse
+com-dblp.ungraph.txt,omp-degree,ascending,8,remap_ids_by_degree,1.882,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,8,remap_ids_without_spaces,242.207,dense remap
+com-dblp.ungraph.txt,omp-degree,ascending,8,vec_deduplicate,7.879,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,8,vec_sort by degree,105.016,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,8,vec_sort by id,93.685,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,8,vec_sort v_and_dvs,26.13,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,16,calculate_vertex_degrees,8.659500000000001,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,16,csr_init,13.8295,CSR
+com-dblp.ungraph.txt,omp-degree,ascending,16,normalize_dataset,2.059,parse
+com-dblp.ungraph.txt,omp-degree,ascending,16,parse_lines,26.544,parse
+com-dblp.ungraph.txt,omp-degree,ascending,16,read_lines,206.14,parse
+com-dblp.ungraph.txt,omp-degree,ascending,16,remap_ids_by_degree,1.0645,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,16,remap_ids_without_spaces,225.208,dense remap
+com-dblp.ungraph.txt,omp-degree,ascending,16,vec_deduplicate,8.3625,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,16,vec_sort by degree,108.75200000000001,degree orient
+com-dblp.ungraph.txt,omp-degree,ascending,16,vec_sort by id,98.779,sort/dedup
+com-dblp.ungraph.txt,omp-degree,ascending,16,vec_sort v_and_dvs,23.921,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,calculate_vertex_degrees,9.052,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,csr_init,5.531,CSR
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,normalize_dataset,2.102,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,parse_lines,140.965,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,read_lines,212.469,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,remap_ids_by_degree,9.998,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,remap_ids_without_spaces,729.168,dense remap
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,vec_deduplicate,7.736,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,vec_sort by degree,263.87,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,vec_sort by id,199.907,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,1,vec_sort v_and_dvs,72.372,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,calculate_vertex_degrees,8.883,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,csr_init,8.281,CSR
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,normalize_dataset,2.045,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,parse_lines,88.983,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,read_lines,213.472,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,remap_ids_by_degree,5.626,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,remap_ids_without_spaces,430.907,dense remap
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,vec_deduplicate,7.733,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,vec_sort by degree,156.547,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,vec_sort by id,127.618,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,2,vec_sort v_and_dvs,42.967,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,calculate_vertex_degrees,8.874,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,csr_init,11.592,CSR
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,normalize_dataset,2.042,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,parse_lines,52.491,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,read_lines,211.803,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,remap_ids_by_degree,3.518,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,remap_ids_without_spaces,330.592,dense remap
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,vec_deduplicate,7.808,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,vec_sort by degree,103.861,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,vec_sort by id,118.367,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,4,vec_sort v_and_dvs,35.743,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,calculate_vertex_degrees,8.696,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,csr_init,11.645,CSR
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,normalize_dataset,2.046,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,parse_lines,35.38,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,read_lines,212.258,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,remap_ids_by_degree,1.899,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,remap_ids_without_spaces,243.928,dense remap
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,vec_deduplicate,7.834,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,vec_sort by degree,88.908,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,vec_sort by id,94.145,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,8,vec_sort v_and_dvs,25.774,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,calculate_vertex_degrees,8.681,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,csr_init,14.376,CSR
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,normalize_dataset,2.077,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,parse_lines,26.594,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,read_lines,208.321,parse
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,remap_ids_by_degree,1.07,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,remap_ids_without_spaces,226.7,dense remap
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,vec_deduplicate,8.471,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,vec_sort by degree,95.822,degree orient
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,vec_sort by id,99.436,sort/dedup
+com-dblp.ungraph.txt,omp-degree-desc,descending,16,vec_sort v_and_dvs,24.143,degree orient
+com-dblp.ungraph.txt,omp-id,id,1,calculate_vertex_degrees,8.492,degree orient
+com-dblp.ungraph.txt,omp-id,id,1,csr_init,5.461,CSR
+com-dblp.ungraph.txt,omp-id,id,1,normalize_dataset,1.649,parse
+com-dblp.ungraph.txt,omp-id,id,1,parse_lines,140.384,parse
+com-dblp.ungraph.txt,omp-id,id,1,read_lines,212.837,parse
+com-dblp.ungraph.txt,omp-id,id,1,remap_ids_without_spaces,725.279,dense remap
+com-dblp.ungraph.txt,omp-id,id,1,vec_deduplicate,7.877,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,1,vec_sort by id,197.621,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,2,calculate_vertex_degrees,8.596,degree orient
+com-dblp.ungraph.txt,omp-id,id,2,csr_init,5.466,CSR
+com-dblp.ungraph.txt,omp-id,id,2,normalize_dataset,1.685,parse
+com-dblp.ungraph.txt,omp-id,id,2,parse_lines,87.453,parse
+com-dblp.ungraph.txt,omp-id,id,2,read_lines,212.807,parse
+com-dblp.ungraph.txt,omp-id,id,2,remap_ids_without_spaces,428.868,dense remap
+com-dblp.ungraph.txt,omp-id,id,2,vec_deduplicate,7.945,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,2,vec_sort by id,127.187,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,4,calculate_vertex_degrees,8.597,degree orient
+com-dblp.ungraph.txt,omp-id,id,4,csr_init,5.464,CSR
+com-dblp.ungraph.txt,omp-id,id,4,normalize_dataset,1.72,parse
+com-dblp.ungraph.txt,omp-id,id,4,parse_lines,51.16,parse
+com-dblp.ungraph.txt,omp-id,id,4,read_lines,212.238,parse
+com-dblp.ungraph.txt,omp-id,id,4,remap_ids_without_spaces,332.596,dense remap
+com-dblp.ungraph.txt,omp-id,id,4,vec_deduplicate,7.981,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,4,vec_sort by id,114.682,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,8,calculate_vertex_degrees,8.713,degree orient
+com-dblp.ungraph.txt,omp-id,id,8,csr_init,5.469,CSR
+com-dblp.ungraph.txt,omp-id,id,8,normalize_dataset,1.766,parse
+com-dblp.ungraph.txt,omp-id,id,8,parse_lines,34.271,parse
+com-dblp.ungraph.txt,omp-id,id,8,read_lines,212.16,parse
+com-dblp.ungraph.txt,omp-id,id,8,remap_ids_without_spaces,243.102,dense remap
+com-dblp.ungraph.txt,omp-id,id,8,vec_deduplicate,8.056,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,8,vec_sort by id,93.897,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,16,calculate_vertex_degrees,8.878,degree orient
+com-dblp.ungraph.txt,omp-id,id,16,csr_init,5.461,CSR
+com-dblp.ungraph.txt,omp-id,id,16,normalize_dataset,1.775,parse
+com-dblp.ungraph.txt,omp-id,id,16,parse_lines,25.929,parse
+com-dblp.ungraph.txt,omp-id,id,16,read_lines,209.841,parse
+com-dblp.ungraph.txt,omp-id,id,16,remap_ids_without_spaces,227.367,dense remap
+com-dblp.ungraph.txt,omp-id,id,16,vec_deduplicate,8.651,sort/dedup
+com-dblp.ungraph.txt,omp-id,id,16,vec_sort by id,99.115,sort/dedup
+com-dblp.ungraph.txt,seq-degree,ascending,1,calculate_vertex_degrees,8.585,degree orient
+com-dblp.ungraph.txt,seq-degree,ascending,1,csr_init,5.536,CSR
+com-dblp.ungraph.txt,seq-degree,ascending,1,normalize_dataset,1.956,parse
+com-dblp.ungraph.txt,seq-degree,ascending,1,parse_lines,150.61,parse
+com-dblp.ungraph.txt,seq-degree,ascending,1,read_lines,207.41,parse
+com-dblp.ungraph.txt,seq-degree,ascending,1,remap_ids_by_degree,9.696,degree orient
+com-dblp.ungraph.txt,seq-degree,ascending,1,remap_ids_without_spaces,699.866,dense remap
+com-dblp.ungraph.txt,seq-degree,ascending,1,vec_deduplicate,7.525,sort/dedup
+com-dblp.ungraph.txt,seq-degree,ascending,1,vec_sort by degree,291.98,degree orient
+com-dblp.ungraph.txt,seq-degree,ascending,1,vec_sort by id,195.058,sort/dedup
+com-dblp.ungraph.txt,seq-degree,ascending,1,vec_sort v_and_dvs,71.055,degree orient
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,calculate_vertex_degrees,9.353,degree orient
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,csr_init,5.494,CSR
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,normalize_dataset,1.966,parse
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,parse_lines,150.739,parse
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,read_lines,207.958,parse
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,remap_ids_by_degree,9.678,degree orient
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,remap_ids_without_spaces,701.635,dense remap
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,vec_deduplicate,7.419,sort/dedup
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,vec_sort by degree,259.184,degree orient
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,vec_sort by id,195.411,sort/dedup
+com-dblp.ungraph.txt,seq-degree-desc,descending,1,vec_sort v_and_dvs,71.053,degree orient
+com-dblp.ungraph.txt,seq-id,id,1,calculate_vertex_degrees,9.32,degree orient
+com-dblp.ungraph.txt,seq-id,id,1,csr_init,6.137,CSR
+com-dblp.ungraph.txt,seq-id,id,1,normalize_dataset,2.04,parse
+com-dblp.ungraph.txt,seq-id,id,1,parse_lines,148.544,parse
+com-dblp.ungraph.txt,seq-id,id,1,read_lines,223.46,parse
+com-dblp.ungraph.txt,seq-id,id,1,remap_ids_without_spaces,714.292,dense remap
+com-dblp.ungraph.txt,seq-id,id,1,vec_deduplicate,7.726,sort/dedup
+com-dblp.ungraph.txt,seq-id,id,1,vec_sort by id,183.34,sort/dedup
+facebook_combined.txt,omp-degree,ascending,1,calculate_vertex_degrees,0.363,degree orient
+facebook_combined.txt,omp-degree,ascending,1,csr_init,0.4,CSR
+facebook_combined.txt,omp-degree,ascending,1,normalize_dataset,0.162,parse
+facebook_combined.txt,omp-degree,ascending,1,parse_lines,9.42,parse
+facebook_combined.txt,omp-degree,ascending,1,read_lines,23.688,parse
+facebook_combined.txt,omp-degree,ascending,1,remap_ids_by_degree,0.684,degree orient
+facebook_combined.txt,omp-degree,ascending,1,remap_ids_without_spaces,44.196,dense remap
+facebook_combined.txt,omp-degree,ascending,1,vec_deduplicate,0.504,sort/dedup
+facebook_combined.txt,omp-degree,ascending,1,vec_sort by degree,20.202,degree orient
+facebook_combined.txt,omp-degree,ascending,1,vec_sort by id,13.7,sort/dedup
+facebook_combined.txt,omp-degree,ascending,1,vec_sort v_and_dvs,0.735,degree orient
+facebook_combined.txt,omp-degree,ascending,2,calculate_vertex_degrees,0.363,degree orient
+facebook_combined.txt,omp-degree,ascending,2,csr_init,0.402,CSR
+facebook_combined.txt,omp-degree,ascending,2,normalize_dataset,0.163,parse
+facebook_combined.txt,omp-degree,ascending,2,parse_lines,13.11,parse
+facebook_combined.txt,omp-degree,ascending,2,read_lines,24.385,parse
+facebook_combined.txt,omp-degree,ascending,2,remap_ids_by_degree,0.364,degree orient
+facebook_combined.txt,omp-degree,ascending,2,remap_ids_without_spaces,25.76,dense remap
+facebook_combined.txt,omp-degree,ascending,2,vec_deduplicate,0.503,sort/dedup
+facebook_combined.txt,omp-degree,ascending,2,vec_sort by degree,11.811,degree orient
+facebook_combined.txt,omp-degree,ascending,2,vec_sort by id,9.845,sort/dedup
+facebook_combined.txt,omp-degree,ascending,2,vec_sort v_and_dvs,0.453,degree orient
+facebook_combined.txt,omp-degree,ascending,4,calculate_vertex_degrees,0.369,degree orient
+facebook_combined.txt,omp-degree,ascending,4,csr_init,0.402,CSR
+facebook_combined.txt,omp-degree,ascending,4,normalize_dataset,0.163,parse
+facebook_combined.txt,omp-degree,ascending,4,parse_lines,8.343,parse
+facebook_combined.txt,omp-degree,ascending,4,read_lines,24.358,parse
+facebook_combined.txt,omp-degree,ascending,4,remap_ids_by_degree,0.205,degree orient
+facebook_combined.txt,omp-degree,ascending,4,remap_ids_without_spaces,16.749,dense remap
+facebook_combined.txt,omp-degree,ascending,4,vec_deduplicate,0.509,sort/dedup
+facebook_combined.txt,omp-degree,ascending,4,vec_sort by degree,8.579,degree orient
+facebook_combined.txt,omp-degree,ascending,4,vec_sort by id,9.359,sort/dedup
+facebook_combined.txt,omp-degree,ascending,4,vec_sort v_and_dvs,0.329,degree orient
+facebook_combined.txt,omp-degree,ascending,8,calculate_vertex_degrees,0.37,degree orient
+facebook_combined.txt,omp-degree,ascending,8,csr_init,0.404,CSR
+facebook_combined.txt,omp-degree,ascending,8,normalize_dataset,0.168,parse
+facebook_combined.txt,omp-degree,ascending,8,parse_lines,4.924,parse
+facebook_combined.txt,omp-degree,ascending,8,read_lines,23.126,parse
+facebook_combined.txt,omp-degree,ascending,8,remap_ids_by_degree,0.145,degree orient
+facebook_combined.txt,omp-degree,ascending,8,remap_ids_without_spaces,14.088,dense remap
+facebook_combined.txt,omp-degree,ascending,8,vec_deduplicate,0.521,sort/dedup
+facebook_combined.txt,omp-degree,ascending,8,vec_sort by degree,6.168,degree orient
+facebook_combined.txt,omp-degree,ascending,8,vec_sort by id,9.14,sort/dedup
+facebook_combined.txt,omp-degree,ascending,8,vec_sort v_and_dvs,0.3,degree orient
+facebook_combined.txt,omp-degree,ascending,16,calculate_vertex_degrees,0.401,degree orient
+facebook_combined.txt,omp-degree,ascending,16,csr_init,0.442,CSR
+facebook_combined.txt,omp-degree,ascending,16,normalize_dataset,0.184,parse
+facebook_combined.txt,omp-degree,ascending,16,parse_lines,3.4314999999999998,parse
+facebook_combined.txt,omp-degree,ascending,16,read_lines,19.363,parse
+facebook_combined.txt,omp-degree,ascending,16,remap_ids_by_degree,0.122,degree orient
+facebook_combined.txt,omp-degree,ascending,16,remap_ids_without_spaces,14.0395,dense remap
+facebook_combined.txt,omp-degree,ascending,16,vec_deduplicate,0.556,sort/dedup
+facebook_combined.txt,omp-degree,ascending,16,vec_sort by degree,6.4645,degree orient
+facebook_combined.txt,omp-degree,ascending,16,vec_sort by id,9.048,sort/dedup
+facebook_combined.txt,omp-degree,ascending,16,vec_sort v_and_dvs,0.3215,degree orient
+facebook_combined.txt,omp-degree-desc,descending,1,calculate_vertex_degrees,0.363,degree orient
+facebook_combined.txt,omp-degree-desc,descending,1,csr_init,0.399,CSR
+facebook_combined.txt,omp-degree-desc,descending,1,normalize_dataset,0.162,parse
+facebook_combined.txt,omp-degree-desc,descending,1,parse_lines,9.41,parse
+facebook_combined.txt,omp-degree-desc,descending,1,read_lines,24.11,parse
+facebook_combined.txt,omp-degree-desc,descending,1,remap_ids_by_degree,0.687,degree orient
+facebook_combined.txt,omp-degree-desc,descending,1,remap_ids_without_spaces,44.336,dense remap
+facebook_combined.txt,omp-degree-desc,descending,1,vec_deduplicate,0.503,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,1,vec_sort by degree,20.29,degree orient
+facebook_combined.txt,omp-degree-desc,descending,1,vec_sort by id,13.862,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,1,vec_sort v_and_dvs,0.735,degree orient
+facebook_combined.txt,omp-degree-desc,descending,2,calculate_vertex_degrees,0.366,degree orient
+facebook_combined.txt,omp-degree-desc,descending,2,csr_init,0.405,CSR
+facebook_combined.txt,omp-degree-desc,descending,2,normalize_dataset,0.163,parse
+facebook_combined.txt,omp-degree-desc,descending,2,parse_lines,13.436,parse
+facebook_combined.txt,omp-degree-desc,descending,2,read_lines,24.084,parse
+facebook_combined.txt,omp-degree-desc,descending,2,remap_ids_by_degree,0.366,degree orient
+facebook_combined.txt,omp-degree-desc,descending,2,remap_ids_without_spaces,25.871,dense remap
+facebook_combined.txt,omp-degree-desc,descending,2,vec_deduplicate,0.506,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,2,vec_sort by degree,11.88,degree orient
+facebook_combined.txt,omp-degree-desc,descending,2,vec_sort by id,9.596,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,2,vec_sort v_and_dvs,0.453,degree orient
+facebook_combined.txt,omp-degree-desc,descending,4,calculate_vertex_degrees,0.366,degree orient
+facebook_combined.txt,omp-degree-desc,descending,4,csr_init,0.401,CSR
+facebook_combined.txt,omp-degree-desc,descending,4,normalize_dataset,0.163,parse
+facebook_combined.txt,omp-degree-desc,descending,4,parse_lines,8.337,parse
+facebook_combined.txt,omp-degree-desc,descending,4,read_lines,24.399,parse
+facebook_combined.txt,omp-degree-desc,descending,4,remap_ids_by_degree,0.206,degree orient
+facebook_combined.txt,omp-degree-desc,descending,4,remap_ids_without_spaces,16.698,dense remap
+facebook_combined.txt,omp-degree-desc,descending,4,vec_deduplicate,0.507,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,4,vec_sort by degree,7.792,degree orient
+facebook_combined.txt,omp-degree-desc,descending,4,vec_sort by id,10.244,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,4,vec_sort v_and_dvs,0.324,degree orient
+facebook_combined.txt,omp-degree-desc,descending,8,calculate_vertex_degrees,0.37,degree orient
+facebook_combined.txt,omp-degree-desc,descending,8,csr_init,0.406,CSR
+facebook_combined.txt,omp-degree-desc,descending,8,normalize_dataset,0.168,parse
+facebook_combined.txt,omp-degree-desc,descending,8,parse_lines,4.979,parse
+facebook_combined.txt,omp-degree-desc,descending,8,read_lines,24.353,parse
+facebook_combined.txt,omp-degree-desc,descending,8,remap_ids_by_degree,0.145,degree orient
+facebook_combined.txt,omp-degree-desc,descending,8,remap_ids_without_spaces,13.377,dense remap
+facebook_combined.txt,omp-degree-desc,descending,8,vec_deduplicate,0.522,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,8,vec_sort by degree,6.488,degree orient
+facebook_combined.txt,omp-degree-desc,descending,8,vec_sort by id,8.993,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,8,vec_sort v_and_dvs,0.3,degree orient
+facebook_combined.txt,omp-degree-desc,descending,16,calculate_vertex_degrees,0.405,degree orient
+facebook_combined.txt,omp-degree-desc,descending,16,csr_init,0.442,CSR
+facebook_combined.txt,omp-degree-desc,descending,16,normalize_dataset,0.179,parse
+facebook_combined.txt,omp-degree-desc,descending,16,parse_lines,3.634,parse
+facebook_combined.txt,omp-degree-desc,descending,16,read_lines,20.037,parse
+facebook_combined.txt,omp-degree-desc,descending,16,remap_ids_by_degree,0.124,degree orient
+facebook_combined.txt,omp-degree-desc,descending,16,remap_ids_without_spaces,14.0,dense remap
+facebook_combined.txt,omp-degree-desc,descending,16,vec_deduplicate,0.558,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,16,vec_sort by degree,6.431,degree orient
+facebook_combined.txt,omp-degree-desc,descending,16,vec_sort by id,9.235,sort/dedup
+facebook_combined.txt,omp-degree-desc,descending,16,vec_sort v_and_dvs,0.313,degree orient
+facebook_combined.txt,omp-id,id,1,calculate_vertex_degrees,0.418,degree orient
+facebook_combined.txt,omp-id,id,1,csr_init,0.392,CSR
+facebook_combined.txt,omp-id,id,1,normalize_dataset,0.137,parse
+facebook_combined.txt,omp-id,id,1,parse_lines,9.325,parse
+facebook_combined.txt,omp-id,id,1,read_lines,24.718,parse
+facebook_combined.txt,omp-id,id,1,remap_ids_without_spaces,44.3,dense remap
+facebook_combined.txt,omp-id,id,1,vec_deduplicate,0.507,sort/dedup
+facebook_combined.txt,omp-id,id,1,vec_sort by id,13.738,sort/dedup
+facebook_combined.txt,omp-id,id,2,calculate_vertex_degrees,0.418,degree orient
+facebook_combined.txt,omp-id,id,2,csr_init,0.393,CSR
+facebook_combined.txt,omp-id,id,2,normalize_dataset,0.137,parse
+facebook_combined.txt,omp-id,id,2,parse_lines,13.322,parse
+facebook_combined.txt,omp-id,id,2,read_lines,24.356,parse
+facebook_combined.txt,omp-id,id,2,remap_ids_without_spaces,25.83,dense remap
+facebook_combined.txt,omp-id,id,2,vec_deduplicate,0.515,sort/dedup
+facebook_combined.txt,omp-id,id,2,vec_sort by id,9.753,sort/dedup
+facebook_combined.txt,omp-id,id,4,calculate_vertex_degrees,0.42,degree orient
+facebook_combined.txt,omp-id,id,4,csr_init,0.393,CSR
+facebook_combined.txt,omp-id,id,4,normalize_dataset,0.138,parse
+facebook_combined.txt,omp-id,id,4,parse_lines,8.296,parse
+facebook_combined.txt,omp-id,id,4,read_lines,24.586,parse
+facebook_combined.txt,omp-id,id,4,remap_ids_without_spaces,17.101,dense remap
+facebook_combined.txt,omp-id,id,4,vec_deduplicate,0.514,sort/dedup
+facebook_combined.txt,omp-id,id,4,vec_sort by id,9.709,sort/dedup
+facebook_combined.txt,omp-id,id,8,calculate_vertex_degrees,0.427,degree orient
+facebook_combined.txt,omp-id,id,8,csr_init,0.396,CSR
+facebook_combined.txt,omp-id,id,8,normalize_dataset,0.142,parse
+facebook_combined.txt,omp-id,id,8,parse_lines,4.9,parse
+facebook_combined.txt,omp-id,id,8,read_lines,24.082,parse
+facebook_combined.txt,omp-id,id,8,remap_ids_without_spaces,14.114,dense remap
+facebook_combined.txt,omp-id,id,8,vec_deduplicate,0.524,sort/dedup
+facebook_combined.txt,omp-id,id,8,vec_sort by id,8.501,sort/dedup
+facebook_combined.txt,omp-id,id,16,calculate_vertex_degrees,0.466,degree orient
+facebook_combined.txt,omp-id,id,16,csr_init,0.433,CSR
+facebook_combined.txt,omp-id,id,16,normalize_dataset,0.151,parse
+facebook_combined.txt,omp-id,id,16,parse_lines,3.452,parse
+facebook_combined.txt,omp-id,id,16,read_lines,20.239,parse
+facebook_combined.txt,omp-id,id,16,remap_ids_without_spaces,14.18,dense remap
+facebook_combined.txt,omp-id,id,16,vec_deduplicate,0.56,sort/dedup
+facebook_combined.txt,omp-id,id,16,vec_sort by id,9.871,sort/dedup
+facebook_combined.txt,seq-degree,ascending,1,calculate_vertex_degrees,0.402,degree orient
+facebook_combined.txt,seq-degree,ascending,1,csr_init,0.404,CSR
+facebook_combined.txt,seq-degree,ascending,1,normalize_dataset,0.162,parse
+facebook_combined.txt,seq-degree,ascending,1,parse_lines,10.086,parse
+facebook_combined.txt,seq-degree,ascending,1,read_lines,22.626,parse
+facebook_combined.txt,seq-degree,ascending,1,remap_ids_by_degree,0.67,degree orient
+facebook_combined.txt,seq-degree,ascending,1,remap_ids_without_spaces,42.861,dense remap
+facebook_combined.txt,seq-degree,ascending,1,vec_deduplicate,0.506,sort/dedup
+facebook_combined.txt,seq-degree,ascending,1,vec_sort by degree,20.052,degree orient
+facebook_combined.txt,seq-degree,ascending,1,vec_sort by id,13.525,sort/dedup
+facebook_combined.txt,seq-degree,ascending,1,vec_sort v_and_dvs,0.724,degree orient
+facebook_combined.txt,seq-degree-desc,descending,1,calculate_vertex_degrees,0.402,degree orient
+facebook_combined.txt,seq-degree-desc,descending,1,csr_init,0.404,CSR
+facebook_combined.txt,seq-degree-desc,descending,1,normalize_dataset,0.164,parse
+facebook_combined.txt,seq-degree-desc,descending,1,parse_lines,10.273,parse
+facebook_combined.txt,seq-degree-desc,descending,1,read_lines,22.841,parse
+facebook_combined.txt,seq-degree-desc,descending,1,remap_ids_by_degree,0.662,degree orient
+facebook_combined.txt,seq-degree-desc,descending,1,remap_ids_without_spaces,42.691,dense remap
+facebook_combined.txt,seq-degree-desc,descending,1,vec_deduplicate,0.501,sort/dedup
+facebook_combined.txt,seq-degree-desc,descending,1,vec_sort by degree,19.892,degree orient
+facebook_combined.txt,seq-degree-desc,descending,1,vec_sort by id,13.627,sort/dedup
+facebook_combined.txt,seq-degree-desc,descending,1,vec_sort v_and_dvs,0.717,degree orient
+facebook_combined.txt,seq-id,id,1,calculate_vertex_degrees,0.41,degree orient
+facebook_combined.txt,seq-id,id,1,csr_init,0.424,CSR
+facebook_combined.txt,seq-id,id,1,normalize_dataset,0.167,parse
+facebook_combined.txt,seq-id,id,1,parse_lines,10.368,parse
+facebook_combined.txt,seq-id,id,1,read_lines,26.074,parse
+facebook_combined.txt,seq-id,id,1,remap_ids_without_spaces,42.765,dense remap
+facebook_combined.txt,seq-id,id,1,vec_deduplicate,0.509,sort/dedup
+facebook_combined.txt,seq-id,id,1,vec_sort by id,12.813,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,1,calculate_vertex_degrees,52.795,degree orient
+wiki-Talk.txt,omp-degree,ascending,1,csr_init,27.984499999999997,CSR
+wiki-Talk.txt,omp-degree,ascending,1,normalize_dataset,10.7165,parse
+wiki-Talk.txt,omp-degree,ascending,1,parse_lines,620.9685,parse
+wiki-Talk.txt,omp-degree,ascending,1,read_lines,942.9605,parse
+wiki-Talk.txt,omp-degree,ascending,1,remap_ids_by_degree,49.144000000000005,degree orient
+wiki-Talk.txt,omp-degree,ascending,1,remap_ids_without_spaces,3340.5119999999997,dense remap
+wiki-Talk.txt,omp-degree,ascending,1,vec_deduplicate,29.2795,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,1,vec_sort by degree,1395.2440000000001,degree orient
+wiki-Talk.txt,omp-degree,ascending,1,vec_sort by id,1100.3375,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,1,vec_sort v_and_dvs,561.7055,degree orient
+wiki-Talk.txt,omp-degree,ascending,2,calculate_vertex_degrees,62.638000000000005,degree orient
+wiki-Talk.txt,omp-degree,ascending,2,csr_init,37.7655,CSR
+wiki-Talk.txt,omp-degree,ascending,2,normalize_dataset,10.668,parse
+wiki-Talk.txt,omp-degree,ascending,2,parse_lines,355.226,parse
+wiki-Talk.txt,omp-degree,ascending,2,read_lines,942.2755,parse
+wiki-Talk.txt,omp-degree,ascending,2,remap_ids_by_degree,36.14,degree orient
+wiki-Talk.txt,omp-degree,ascending,2,remap_ids_without_spaces,1955.3090000000002,dense remap
+wiki-Talk.txt,omp-degree,ascending,2,vec_deduplicate,29.875500000000002,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,2,vec_sort by degree,831.223,degree orient
+wiki-Talk.txt,omp-degree,ascending,2,vec_sort by id,658.5844999999999,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,2,vec_sort v_and_dvs,358.992,degree orient
+wiki-Talk.txt,omp-degree,ascending,4,calculate_vertex_degrees,59.899,degree orient
+wiki-Talk.txt,omp-degree,ascending,4,csr_init,38.277,CSR
+wiki-Talk.txt,omp-degree,ascending,4,normalize_dataset,10.658,parse
+wiki-Talk.txt,omp-degree,ascending,4,parse_lines,204.226,parse
+wiki-Talk.txt,omp-degree,ascending,4,read_lines,941.4925000000001,parse
+wiki-Talk.txt,omp-degree,ascending,4,remap_ids_by_degree,21.866500000000002,degree orient
+wiki-Talk.txt,omp-degree,ascending,4,remap_ids_without_spaces,1442.3875,dense remap
+wiki-Talk.txt,omp-degree,ascending,4,vec_deduplicate,29.4485,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,4,vec_sort by degree,563.443,degree orient
+wiki-Talk.txt,omp-degree,ascending,4,vec_sort by id,544.586,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,4,vec_sort v_and_dvs,280.8885,degree orient
+wiki-Talk.txt,omp-degree,ascending,8,calculate_vertex_degrees,60.3805,degree orient
+wiki-Talk.txt,omp-degree,ascending,8,csr_init,38.107,CSR
+wiki-Talk.txt,omp-degree,ascending,8,normalize_dataset,10.73,parse
+wiki-Talk.txt,omp-degree,ascending,8,parse_lines,123.9185,parse
+wiki-Talk.txt,omp-degree,ascending,8,read_lines,942.0060000000001,parse
+wiki-Talk.txt,omp-degree,ascending,8,remap_ids_by_degree,13.7335,degree orient
+wiki-Talk.txt,omp-degree,ascending,8,remap_ids_without_spaces,1045.162,dense remap
+wiki-Talk.txt,omp-degree,ascending,8,vec_deduplicate,29.6115,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,8,vec_sort by degree,439.23400000000004,degree orient
+wiki-Talk.txt,omp-degree,ascending,8,vec_sort by id,421.97249999999997,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,8,vec_sort v_and_dvs,218.09,degree orient
+wiki-Talk.txt,omp-degree,ascending,16,calculate_vertex_degrees,59.192,degree orient
+wiki-Talk.txt,omp-degree,ascending,16,csr_init,38.104,CSR
+wiki-Talk.txt,omp-degree,ascending,16,normalize_dataset,10.796,parse
+wiki-Talk.txt,omp-degree,ascending,16,parse_lines,84.933,parse
+wiki-Talk.txt,omp-degree,ascending,16,read_lines,942.241,parse
+wiki-Talk.txt,omp-degree,ascending,16,remap_ids_by_degree,8.085,degree orient
+wiki-Talk.txt,omp-degree,ascending,16,remap_ids_without_spaces,925.202,dense remap
+wiki-Talk.txt,omp-degree,ascending,16,vec_deduplicate,30.101,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,16,vec_sort by degree,439.983,degree orient
+wiki-Talk.txt,omp-degree,ascending,16,vec_sort by id,396.864,sort/dedup
+wiki-Talk.txt,omp-degree,ascending,16,vec_sort v_and_dvs,195.628,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,1,calculate_vertex_degrees,52.016,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,1,csr_init,27.9155,CSR
+wiki-Talk.txt,omp-degree-desc,descending,1,normalize_dataset,10.618500000000001,parse
+wiki-Talk.txt,omp-degree-desc,descending,1,parse_lines,620.8765000000001,parse
+wiki-Talk.txt,omp-degree-desc,descending,1,read_lines,943.763,parse
+wiki-Talk.txt,omp-degree-desc,descending,1,remap_ids_by_degree,49.386,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,1,remap_ids_without_spaces,3335.2475,dense remap
+wiki-Talk.txt,omp-degree-desc,descending,1,vec_deduplicate,29.173000000000002,sort/dedup
+wiki-Talk.txt,omp-degree-desc,descending,1,vec_sort by degree,1201.806,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,1,vec_sort by id,1098.7035,sort/dedup
+wiki-Talk.txt,omp-degree-desc,descending,1,vec_sort v_and_dvs,560.594,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,4,calculate_vertex_degrees,59.419,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,4,csr_init,28.0795,CSR
+wiki-Talk.txt,omp-degree-desc,descending,4,normalize_dataset,10.692,parse
+wiki-Talk.txt,omp-degree-desc,descending,4,parse_lines,203.115,parse
+wiki-Talk.txt,omp-degree-desc,descending,4,read_lines,941.7919999999999,parse
+wiki-Talk.txt,omp-degree-desc,descending,4,remap_ids_by_degree,22.547,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,4,remap_ids_without_spaces,1438.239,dense remap
+wiki-Talk.txt,omp-degree-desc,descending,4,vec_deduplicate,29.4515,sort/dedup
+wiki-Talk.txt,omp-degree-desc,descending,4,vec_sort by degree,516.8105,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,4,vec_sort by id,541.2304999999999,sort/dedup
+wiki-Talk.txt,omp-degree-desc,descending,4,vec_sort v_and_dvs,279.00350000000003,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,16,calculate_vertex_degrees,56.0065,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,16,csr_init,37.8715,CSR
+wiki-Talk.txt,omp-degree-desc,descending,16,normalize_dataset,10.7025,parse
+wiki-Talk.txt,omp-degree-desc,descending,16,parse_lines,85.4745,parse
+wiki-Talk.txt,omp-degree-desc,descending,16,read_lines,943.2455,parse
+wiki-Talk.txt,omp-degree-desc,descending,16,remap_ids_by_degree,8.2255,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,16,remap_ids_without_spaces,925.1565,dense remap
+wiki-Talk.txt,omp-degree-desc,descending,16,vec_deduplicate,30.17,sort/dedup
+wiki-Talk.txt,omp-degree-desc,descending,16,vec_sort by degree,365.5845,degree orient
+wiki-Talk.txt,omp-degree-desc,descending,16,vec_sort by id,397.1065,sort/dedup
+wiki-Talk.txt,omp-degree-desc,descending,16,vec_sort v_and_dvs,194.9735,degree orient
+wiki-Talk.txt,omp-id,id,1,calculate_vertex_degrees,53.923500000000004,degree orient
+wiki-Talk.txt,omp-id,id,1,csr_init,28.6875,CSR
+wiki-Talk.txt,omp-id,id,1,normalize_dataset,9.594999999999999,parse
+wiki-Talk.txt,omp-id,id,1,parse_lines,623.7505,parse
+wiki-Talk.txt,omp-id,id,1,read_lines,949.955,parse
+wiki-Talk.txt,omp-id,id,1,remap_ids_without_spaces,3341.9485,dense remap
+wiki-Talk.txt,omp-id,id,1,vec_deduplicate,28.717,sort/dedup
+wiki-Talk.txt,omp-id,id,1,vec_sort by id,1078.3629999999998,sort/dedup
+wiki-Talk.txt,omp-id,id,4,calculate_vertex_degrees,61.832,degree orient
+wiki-Talk.txt,omp-id,id,4,csr_init,28.4375,CSR
+wiki-Talk.txt,omp-id,id,4,normalize_dataset,9.549,parse
+wiki-Talk.txt,omp-id,id,4,parse_lines,201.709,parse
+wiki-Talk.txt,omp-id,id,4,read_lines,949.1714999999999,parse
+wiki-Talk.txt,omp-id,id,4,remap_ids_without_spaces,1438.1095,dense remap
+wiki-Talk.txt,omp-id,id,4,vec_deduplicate,28.9355,sort/dedup
+wiki-Talk.txt,omp-id,id,4,vec_sort by id,533.3085,sort/dedup
+wiki-Talk.txt,omp-id,id,16,calculate_vertex_degrees,58.096000000000004,degree orient
+wiki-Talk.txt,omp-id,id,16,csr_init,28.5315,CSR
+wiki-Talk.txt,omp-id,id,16,normalize_dataset,9.7305,parse
+wiki-Talk.txt,omp-id,id,16,parse_lines,82.4495,parse
+wiki-Talk.txt,omp-id,id,16,read_lines,951.139,parse
+wiki-Talk.txt,omp-id,id,16,remap_ids_without_spaces,921.2105,dense remap
+wiki-Talk.txt,omp-id,id,16,vec_deduplicate,29.5795,sort/dedup
+wiki-Talk.txt,omp-id,id,16,vec_sort by id,393.2925,sort/dedup
+wiki-Talk.txt,seq-degree,ascending,1,calculate_vertex_degrees,55.095,degree orient
+wiki-Talk.txt,seq-degree,ascending,1,csr_init,28.0985,CSR
+wiki-Talk.txt,seq-degree,ascending,1,normalize_dataset,10.5365,parse
+wiki-Talk.txt,seq-degree,ascending,1,parse_lines,659.2864999999999,parse
+wiki-Talk.txt,seq-degree,ascending,1,read_lines,925.2865,parse
+wiki-Talk.txt,seq-degree,ascending,1,remap_ids_by_degree,48.347,degree orient
+wiki-Talk.txt,seq-degree,ascending,1,remap_ids_without_spaces,3219.98,dense remap
+wiki-Talk.txt,seq-degree,ascending,1,vec_deduplicate,28.845999999999997,sort/dedup
+wiki-Talk.txt,seq-degree,ascending,1,vec_sort by degree,1370.6225,degree orient
+wiki-Talk.txt,seq-degree,ascending,1,vec_sort by id,1074.6680000000001,sort/dedup
+wiki-Talk.txt,seq-degree,ascending,1,vec_sort v_and_dvs,550.7435,degree orient
+wiki-Talk.txt,seq-degree-desc,descending,1,calculate_vertex_degrees,50.983999999999995,degree orient
+wiki-Talk.txt,seq-degree-desc,descending,1,csr_init,28.229,CSR
+wiki-Talk.txt,seq-degree-desc,descending,1,normalize_dataset,10.509,parse
+wiki-Talk.txt,seq-degree-desc,descending,1,parse_lines,662.373,parse
+wiki-Talk.txt,seq-degree-desc,descending,1,read_lines,931.0775,parse
+wiki-Talk.txt,seq-degree-desc,descending,1,remap_ids_by_degree,47.556,degree orient
+wiki-Talk.txt,seq-degree-desc,descending,1,remap_ids_without_spaces,3215.358,dense remap
+wiki-Talk.txt,seq-degree-desc,descending,1,vec_deduplicate,29.06,sort/dedup
+wiki-Talk.txt,seq-degree-desc,descending,1,vec_sort by degree,1184.1525,degree orient
+wiki-Talk.txt,seq-degree-desc,descending,1,vec_sort by id,1077.1950000000002,sort/dedup
+wiki-Talk.txt,seq-degree-desc,descending,1,vec_sort v_and_dvs,552.0255,degree orient
+wiki-Talk.txt,seq-id,id,1,calculate_vertex_degrees,53.197500000000005,degree orient
+wiki-Talk.txt,seq-id,id,1,csr_init,32.18899999999999,CSR
+wiki-Talk.txt,seq-id,id,1,normalize_dataset,10.654499999999999,parse
+wiki-Talk.txt,seq-id,id,1,parse_lines,667.4075,parse
+wiki-Talk.txt,seq-id,id,1,read_lines,992.6134999999999,parse
+wiki-Talk.txt,seq-id,id,1,remap_ids_without_spaces,3274.6985,dense remap
+wiki-Talk.txt,seq-id,id,1,vec_deduplicate,29.6185,sort/dedup
+wiki-Talk.txt,seq-id,id,1,vec_sort by id,1020.21,sort/dedup

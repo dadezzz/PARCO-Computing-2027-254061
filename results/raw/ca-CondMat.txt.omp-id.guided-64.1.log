@@ -1,19 +1,19 @@
 RUN,1
 STAT,dataset lines,186940
-STAT,timed read_lines,34.944
+STAT,timed read_lines,35.408
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,23.942
+STAT,timed parse_lines,23.574
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.020
-STAT,timed vec_sort by id,43.327
-STAT,timed vec_deduplicate,1.063
+STAT,timed normalize_dataset,1.015
+STAT,timed vec_sort by id,43.312
+STAT,timed vec_deduplicate,1.057
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.544
+STAT,timed remap_ids_without_spaces,57.299
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.524
-STAT,timed csr_init,0.487
-STAT,timed preprocess,165.540
-STAT,timed count_triangles,11.456
+STAT,timed calculate_vertex_degrees,0.492
+STAT,timed csr_init,0.467
+STAT,timed preprocess,165.385
+STAT,timed count_triangles,10.995
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -30,20 +30,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,2
 STAT,dataset lines,186940
-STAT,timed read_lines,40.241
+STAT,timed read_lines,46.913
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,24.503
+STAT,timed parse_lines,23.482
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.020
-STAT,timed vec_sort by id,43.132
-STAT,timed vec_deduplicate,1.058
+STAT,timed normalize_dataset,1.001
+STAT,timed vec_sort by id,43.222
+STAT,timed vec_deduplicate,1.055
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.169
+STAT,timed remap_ids_without_spaces,57.352
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.482
-STAT,timed csr_init,0.475
-STAT,timed preprocess,171.119
-STAT,timed count_triangles,11.396
+STAT,timed calculate_vertex_degrees,0.486
+STAT,timed csr_init,0.474
+STAT,timed preprocess,176.864
+STAT,timed count_triangles,11.512
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -60,20 +60,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,3
 STAT,dataset lines,186940
-STAT,timed read_lines,38.020
+STAT,timed read_lines,43.210
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,24.218
+STAT,timed parse_lines,23.424
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.016
-STAT,timed vec_sort by id,43.382
-STAT,timed vec_deduplicate,1.079
+STAT,timed normalize_dataset,1.006
+STAT,timed vec_sort by id,43.254
+STAT,timed vec_deduplicate,1.055
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,58.098
+STAT,timed remap_ids_without_spaces,57.131
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.488
-STAT,timed csr_init,0.471
-STAT,timed preprocess,169.491
-STAT,timed count_triangles,11.399
+STAT,timed calculate_vertex_degrees,0.493
+STAT,timed csr_init,0.468
+STAT,timed preprocess,172.833
+STAT,timed count_triangles,11.380
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -90,20 +90,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,4
 STAT,dataset lines,186940
-STAT,timed read_lines,39.457
+STAT,timed read_lines,45.219
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,24.921
+STAT,timed parse_lines,23.782
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.015
-STAT,timed vec_sort by id,43.380
-STAT,timed vec_deduplicate,1.060
+STAT,timed normalize_dataset,1.000
+STAT,timed vec_sort by id,43.164
+STAT,timed vec_deduplicate,0.966
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.281
+STAT,timed remap_ids_without_spaces,57.433
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.492
-STAT,timed csr_init,0.469
-STAT,timed preprocess,171.040
-STAT,timed count_triangles,11.442
+STAT,timed calculate_vertex_degrees,0.447
+STAT,timed csr_init,0.432
+STAT,timed preprocess,175.345
+STAT,timed count_triangles,11.126
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -120,20 +120,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,5
 STAT,dataset lines,186940
-STAT,timed read_lines,39.587
+STAT,timed read_lines,43.116
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.043
+STAT,timed parse_lines,23.909
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.030
-STAT,timed vec_sort by id,43.408
-STAT,timed vec_deduplicate,1.060
+STAT,timed normalize_dataset,1.016
+STAT,timed vec_sort by id,43.084
+STAT,timed vec_deduplicate,0.965
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.349
+STAT,timed remap_ids_without_spaces,57.401
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.491
-STAT,timed csr_init,0.471
-STAT,timed preprocess,171.436
-STAT,timed count_triangles,11.404
+STAT,timed calculate_vertex_degrees,0.490
+STAT,timed csr_init,0.450
+STAT,timed preprocess,173.216
+STAT,timed count_triangles,11.165
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -150,20 +150,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,6
 STAT,dataset lines,186940
-STAT,timed read_lines,39.897
+STAT,timed read_lines,45.171
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.129
+STAT,timed parse_lines,23.707
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.041
-STAT,timed vec_sort by id,43.524
-STAT,timed vec_deduplicate,1.062
+STAT,timed normalize_dataset,1.004
+STAT,timed vec_sort by id,43.236
+STAT,timed vec_deduplicate,1.055
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.325
+STAT,timed remap_ids_without_spaces,57.402
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.493
-STAT,timed csr_init,0.469
-STAT,timed preprocess,172.009
-STAT,timed count_triangles,11.418
+STAT,timed calculate_vertex_degrees,0.485
+STAT,timed csr_init,0.477
+STAT,timed preprocess,175.378
+STAT,timed count_triangles,11.123
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -180,20 +180,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,7
 STAT,dataset lines,186940
-STAT,timed read_lines,39.958
+STAT,timed read_lines,42.996
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.595
+STAT,timed parse_lines,23.646
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.056
-STAT,timed vec_sort by id,43.634
-STAT,timed vec_deduplicate,1.064
+STAT,timed normalize_dataset,1.012
+STAT,timed vec_sort by id,43.243
+STAT,timed vec_deduplicate,0.962
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.228
+STAT,timed remap_ids_without_spaces,57.419
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.484
-STAT,timed csr_init,0.477
-STAT,timed preprocess,172.750
-STAT,timed count_triangles,11.378
+STAT,timed calculate_vertex_degrees,0.485
+STAT,timed csr_init,0.485
+STAT,timed preprocess,172.990
+STAT,timed count_triangles,11.006
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -210,20 +210,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,8
 STAT,dataset lines,186940
-STAT,timed read_lines,39.577
+STAT,timed read_lines,42.195
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.142
+STAT,timed parse_lines,23.774
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.043
-STAT,timed vec_sort by id,43.208
-STAT,timed vec_deduplicate,1.063
+STAT,timed normalize_dataset,1.023
+STAT,timed vec_sort by id,43.420
+STAT,timed vec_deduplicate,1.040
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.349
+STAT,timed remap_ids_without_spaces,57.226
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.497
-STAT,timed csr_init,0.477
-STAT,timed preprocess,171.414
-STAT,timed count_triangles,11.425
+STAT,timed calculate_vertex_degrees,0.491
+STAT,timed csr_init,0.468
+STAT,timed preprocess,173.371
+STAT,timed count_triangles,11.118
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -240,20 +240,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,9
 STAT,dataset lines,186940
-STAT,timed read_lines,39.749
+STAT,timed read_lines,46.200
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.061
+STAT,timed parse_lines,23.736
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.036
-STAT,timed vec_sort by id,43.987
+STAT,timed normalize_dataset,0.921
+STAT,timed vec_sort by id,43.204
 STAT,timed vec_deduplicate,1.055
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.382
+STAT,timed remap_ids_without_spaces,57.225
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.494
-STAT,timed csr_init,0.491
-STAT,timed preprocess,172.486
-STAT,timed count_triangles,11.416
+STAT,timed calculate_vertex_degrees,0.447
+STAT,timed csr_init,0.433
+STAT,timed preprocess,175.998
+STAT,timed count_triangles,11.380
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -270,20 +270,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,10
 STAT,dataset lines,186940
-STAT,timed read_lines,40.661
+STAT,timed read_lines,46.687
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.414
+STAT,timed parse_lines,23.518
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.010
-STAT,timed vec_sort by id,43.933
-STAT,timed vec_deduplicate,1.054
+STAT,timed normalize_dataset,1.011
+STAT,timed vec_sort by id,43.212
+STAT,timed vec_deduplicate,1.057
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.710
+STAT,timed remap_ids_without_spaces,57.425
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.496
-STAT,timed csr_init,0.491
-STAT,timed preprocess,173.812
-STAT,timed count_triangles,11.434
+STAT,timed calculate_vertex_degrees,0.485
+STAT,timed csr_init,0.476
+STAT,timed preprocess,176.597
+STAT,timed count_triangles,11.437
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -300,20 +300,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,11
 STAT,dataset lines,186940
-STAT,timed read_lines,40.704
+STAT,timed read_lines,42.589
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.359
+STAT,timed parse_lines,23.637
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.028
-STAT,timed vec_sort by id,43.596
-STAT,timed vec_deduplicate,1.057
+STAT,timed normalize_dataset,1.012
+STAT,timed vec_sort by id,43.295
+STAT,timed vec_deduplicate,1.058
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.451
+STAT,timed remap_ids_without_spaces,56.961
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.502
-STAT,timed csr_init,0.485
-STAT,timed preprocess,173.375
-STAT,timed count_triangles,11.403
+STAT,timed calculate_vertex_degrees,0.486
+STAT,timed csr_init,0.473
+STAT,timed preprocess,172.304
+STAT,timed count_triangles,11.300
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -330,20 +330,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,12
 STAT,dataset lines,186940
-STAT,timed read_lines,40.209
+STAT,timed read_lines,44.191
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.221
+STAT,timed parse_lines,23.888
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.029
-STAT,timed vec_sort by id,43.551
-STAT,timed vec_deduplicate,1.061
+STAT,timed normalize_dataset,0.999
+STAT,timed vec_sort by id,42.971
+STAT,timed vec_deduplicate,1.053
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.322
+STAT,timed remap_ids_without_spaces,56.994
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.492
-STAT,timed csr_init,0.482
-STAT,timed preprocess,172.430
-STAT,timed count_triangles,11.476
+STAT,timed calculate_vertex_degrees,0.489
+STAT,timed csr_init,0.466
+STAT,timed preprocess,173.776
+STAT,timed count_triangles,11.126
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -360,20 +360,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,13
 STAT,dataset lines,186940
-STAT,timed read_lines,40.894
+STAT,timed read_lines,44.502
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.008
+STAT,timed parse_lines,23.558
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.028
-STAT,timed vec_sort by id,43.643
-STAT,timed vec_deduplicate,1.059
+STAT,timed normalize_dataset,1.007
+STAT,timed vec_sort by id,43.103
+STAT,timed vec_deduplicate,1.055
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.376
+STAT,timed remap_ids_without_spaces,56.837
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.515
-STAT,timed csr_init,0.485
-STAT,timed preprocess,173.226
-STAT,timed count_triangles,11.483
+STAT,timed calculate_vertex_degrees,0.495
+STAT,timed csr_init,0.467
+STAT,timed preprocess,173.824
+STAT,timed count_triangles,11.092
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -390,20 +390,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,14
 STAT,dataset lines,186940
-STAT,timed read_lines,40.398
+STAT,timed read_lines,50.023
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.175
+STAT,timed parse_lines,23.280
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.033
-STAT,timed vec_sort by id,43.875
-STAT,timed vec_deduplicate,1.072
+STAT,timed normalize_dataset,1.011
+STAT,timed vec_sort by id,42.822
+STAT,timed vec_deduplicate,1.057
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.396
+STAT,timed remap_ids_without_spaces,56.989
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.493
-STAT,timed csr_init,0.507
-STAT,timed preprocess,173.295
-STAT,timed count_triangles,11.492
+STAT,timed calculate_vertex_degrees,0.487
+STAT,timed csr_init,0.476
+STAT,timed preprocess,178.929
+STAT,timed count_triangles,11.226
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08
@@ -420,20 +420,20 @@ STAT,omp schedule chunk,64
 STAT,orient_by_degree,0
 RUN,15
 STAT,dataset lines,186940
-STAT,timed read_lines,39.630
+STAT,timed read_lines,42.308
 STAT,dataset malformed lines,4
-STAT,timed parse_lines,25.240
+STAT,timed parse_lines,23.610
 STAT,loop edges,58
-STAT,timed normalize_dataset,1.031
-STAT,timed vec_sort by id,43.850
-STAT,timed vec_deduplicate,1.056
+STAT,timed normalize_dataset,0.981
+STAT,timed vec_sort by id,43.050
+STAT,timed vec_deduplicate,0.967
 STAT,|E|,93439
-STAT,timed remap_ids_without_spaces,57.723
+STAT,timed remap_ids_without_spaces,56.913
 STAT,|V|,23133
-STAT,timed calculate_vertex_degrees,0.495
-STAT,timed csr_init,0.478
-STAT,timed preprocess,172.642
-STAT,timed count_triangles,11.432
+STAT,timed calculate_vertex_degrees,0.452
+STAT,timed csr_init,0.429
+STAT,timed preprocess,171.583
+STAT,timed count_triangles,11.125
 STAT,T(G),173361
 STAT,d(v) max,279
 STAT,d(v) mean,8.08

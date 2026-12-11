@@ -1,13 +1,20 @@
 GEN build/compile_flags.txt
 CC build/objects/compare.o
+CC build/objects/csr.o
 CC build/objects/dataset.o
 CC build/objects/main.o
 CC build/objects/count.o
 CC build/objects/vec/sort.o
 CC build/objects/vec/vec.o
-CC build/objects/csr.o
 In file included from src/vec/vec.h:8,
-                 from src/vec/vec.c:1:
+                 from src/dataset.h:4,
+                 from src/dataset.c:1:
+src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
+   13 | } Result;
+      | ^
+In file included from src/vec/vec.h:8,
+                 from src/csr.h:6,
+                 from src/csr.c:1:
 src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
    13 | } Result;
       | ^
@@ -18,14 +25,7 @@ src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only appli
    13 | } Result;
       | ^
 In file included from src/vec/vec.h:8,
-                 from src/dataset.h:4,
-                 from src/dataset.c:1:
-src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
-   13 | } Result;
-      | ^
-In file included from src/vec/vec.h:8,
-                 from src/csr.h:6,
-                 from src/csr.c:1:
+                 from src/vec/vec.c:1:
 src/vec/../result.h:13:1: warning: ‘warn_unused_result’ attribute only applies to function types [-Wattributes]
    13 | } Result;
       | ^
@@ -52,8 +52,8 @@ src/main.c:44:9: warning: variable ‘found’ set but not used [-Wunused-but-se
    44 |     int found;
       |         ^~~~~
 src/main.c: At top level:
-src/main.c:86:15: warning: ‘remap_ids_by_degree’ defined but not used [-Wunused-function]
-   86 | static Result remap_ids_by_degree(Vec* edges,
+src/main.c:84:15: warning: ‘remap_ids_by_degree’ defined but not used [-Wunused-function]
+   84 | static Result remap_ids_by_degree(Vec* edges, Vec* dvvs, size_t vertex_count) {
       |               ^~~~~~~~~~~~~~~~~~~
 LD build/out
 Compiled with:

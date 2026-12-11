@@ -101,8 +101,8 @@ configuration it claims to belong to.
 
 The kernel counts exactly: a 64-bit integer `+` under `reduction`, no atomics,
 no floating point. It must be identical for every thread count and schedule;
-`run.sh` aborts as soon as a run disagrees with the first run of its
-configuration. The [tiny graphs](#datasets) have hand-checked counts and
+`run.sh` aborts as soon as a run disagrees with the first run of that
+graph. The [tiny graphs](#datasets) have hand-checked counts and
 exercise the pipeline end to end.
 
 ## Datasets
@@ -154,7 +154,8 @@ with recording, and writes raw samples only:
 | `results/phases.csv`      | one row per run and preprocessing phase: `...,phase,ms`                                                 |
 | `results/meta.csv`        | the structural `STAT` lines, once per configuration                                                     |
 | `results/environment.txt` | machine, compiler, git commit and build flags                                                           |
-| `results/raw/*.log`       | the full output of every run, for auditing                                                              |
+| `results/raw/*.log`       | the full output of every measured run, for auditing                                                      |
 
 Median, 90th percentile, speedup $T_1/T_p$ and efficiency $S_p/p$ are computed
-later from `results/samples.csv`.
+from `results/samples.csv` by `analysis/analyze.py`, which writes the tables and
+figures into `analysis/out/` (see `analysis/README.md`).

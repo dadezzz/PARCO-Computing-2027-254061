@@ -1,4 +1,7 @@
 {
+  "[typst]": {
+    "editor.wordWrap": "wordWrapColumn"
+  },
   "chat.tools.terminal.autoApprove": {
     "build/out": true,
     "make": true
@@ -7,5 +10,7 @@
     ".clang-format": "yaml",
     ".clang-tidy": "yaml",
     "*.pbs": "shellscript"
-  }
+  },
+  "tinymist.formatterPrintWidth": 80,
+  "tinymist.formatterProseWrap": "fill"
 }
