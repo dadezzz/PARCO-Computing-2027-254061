@@ -4,84 +4,44 @@
 
 #include "edge.h"
 
-int compare_ids(const void* a, const void* b) {
-  uint32_t av = *(const uint32_t*)a;
-  uint32_t bv = *(const uint32_t*)b;
+int compare_ids(const void* _v_1, const void* _v_2) {
+  const uint32_t* v_1 = _v_1;
+  const uint32_t* v_2 = _v_2;
 
-  if (av < bv) {
+  if (*v_1 < *v_2) {
     return -1;
   }
 
-  if (av > bv) {
+  if (*v_1 > *v_2) {
     return 1;
   }
 
   return 0;
 }
 
-int compare_edges(const void* a, const void* b) {
-  Edge av = *(const Edge*)a;
-  Edge bv = *(const Edge*)b;
+int compare_edges(const void* _e_1, const void* _e_2) {
+  const Edge* e_1 = _e_1;
+  const Edge* e_2 = _e_2;
 
-  if (av.a < bv.a) {
+  int a_res = compare_ids(&e_1->a, &e_2->a);
+  if (a_res != 0) {
+    return a_res;
+  }
+
+  return compare_ids(&e_1->b, &e_2->b);
+}
+
+int compare_doubles(const void* _d_1, const void* _d_2) {
+  const double* d_1 = _d_1;
+  const double* d_2 = _d_2;
+
+  if (*d_1 < *d_2) {
     return -1;
   }
 
-  if (av.a > bv.a) {
-    return 1;
-  }
-
-  if (av.b < bv.b) {
-    return -1;
-  }
-
-  if (av.b > bv.b) {
+  if (*d_1 > *d_2) {
     return 1;
   }
 
   return 0;
-}
-
-int compare_doubles(const void* a, const void* b) {
-  double av = *(const double*)a;
-  double bv = *(const double*)b;
-
-  if (av < bv) {
-    return -1;
-  }
-
-  if (av > bv) {
-    return 1;
-  }
-
-  return 0;
-}
-
-int compare_vertex_rank(const void* a, const void* b) {
-  Edge av = *(const Edge*)a;
-  Edge bv = *(const Edge*)b;
-
-  if (av.b < bv.b) {
-    return -1;
-  }
-
-  if (av.b > bv.b) {
-    return 1;
-  }
-
-  if (av.a < bv.a) {
-    return -1;
-  }
-
-  if (av.a > bv.a) {
-    return 1;
-  }
-
-  return 0;
-}
-
-int compare_triangles_count(const void* a, const void* b) {
-  uint64_t aa = *(const uint64_t*)a;
-  uint64_t bb = *(const uint64_t*)b;
-  return aa == bb ? 0 : 1;
 }

@@ -51,7 +51,7 @@ for stage in $STAGES; do
         export DATASETS="$SMALL $WIKI"
         export THREAD_COUNTS="16"
         export SCHEDULES="static:1 static:64 static:4096 dynamic:1 dynamic:8 dynamic:512 dynamic:4096"
-        export WARMUP_RUNS=1 MEASURED_RUNS=10
+        export WARMUP_RUNS=1 MEASURED_RUNS=15
         ;;
       D)
         export VARIANTS="omp-id seq-id omp-degree-desc seq-degree-desc"

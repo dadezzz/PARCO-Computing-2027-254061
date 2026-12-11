@@ -58,17 +58,15 @@ pre_map_error:
   return res;
 }
 
-static void calculate_vertex_degrees(Vec* edges,
-                                     Vec* v_and_dvs,
-                                     size_t vertex_count) {
-  v_and_dvs->length = vertex_count;
+static void build_dvvs(Vec* edges, Vec* dvvs, size_t vertex_count) {
+  dvvs->length = vertex_count;
 
-  for (size_t i = 0; i < v_and_dvs->length; i++) {
-    Edge* v_rank = vec_at(v_and_dvs, i);
-    // The a number stores the vertex id to allow mapping after reordering.
-    v_rank->a = (uint32_t)i;
-    // The b number stores the vertex degree to compare in merge sort.
-    v_rank->b = 0;
+  for (size_t i = 0; i < dvvs->length; i++) {
+    Edge* dvv = vec_at(dvvs, i);
+    // The a number stores the vertex degree to compare in merge sort.
+    dvv->a = 0;
+    // The b number stores the vertex id to allow mapping after reordering.
+    dvv->b = (uint32_t)i;
   }
 
   // For each vertex id, augment its degree each time it is found connected to
@@ -76,27 +74,23 @@ static void calculate_vertex_degrees(Vec* edges,
   for (size_t i = 0; i < edges->length; i++) {
     Edge* edge = vec_at(edges, i);
 
-    Edge* vertex_a_degree = vec_at(v_and_dvs, edge->a);
-    vertex_a_degree->b++;
-    Edge* vertex_b_degree = vec_at(v_and_dvs, edge->b);
-    vertex_b_degree->b++;
+    Edge* dvv_a = vec_at(dvvs, edge->a);
+    dvv_a->a++;
+    Edge* dvv_b = vec_at(dvvs, edge->b);
+    dvv_b->a++;
   }
 }
 
-static Result remap_ids_by_degree(Vec* edges,
-                                  Vec* v_and_dvs,
-                                  size_t vertex_count) {
+static Result remap_ids_by_degree(Vec* edges, Vec* dvvs, size_t vertex_count) {
   Vec map;
   Result res = vec_init(&map, sizeof(uint32_t), vertex_count);
   ON_ERROR(res, goto pre_map_error);
   map.length = vertex_count;
 
-  // Assign an unique id in order of ascending rank.
-  // Vertices with low rank get low id.
-  // #pragma omp parallel for schedule(static)
+#pragma omp parallel for schedule(static)
   for (size_t new_id = 0; new_id < map.length; new_id++) {
-    Edge* v_and_dv = vec_at(v_and_dvs, new_id);
-    uint32_t* old_id = vec_at(&map, v_and_dv->a);
+    Edge* dvv = vec_at(dvvs, new_id);
+    uint32_t* old_id = vec_at(&map, dvv->b);
     *old_id = (uint32_t)new_id;
   }
 
@@ -188,19 +182,18 @@ int main(int argc, char* argv[]) {
   ON_ERROR(res, goto pre_csr_error);
   STAT("|V|", "%zu", vertex_count)
 
-  Vec v_and_dvs;
-  res = vec_init(&v_and_dvs, sizeof(Edge), vertex_count);
+  Vec dvvs;
+  res = vec_init(&dvvs, sizeof(Edge), vertex_count);
   ON_ERROR(res, goto pre_v_and_dvs_error);
-  TIMED("calculate_vertex_degrees",
-        calculate_vertex_degrees(&edges, &v_and_dvs, vertex_count));
+  TIMED("calculate_vertex_degrees", build_dvvs(&edges, &dvvs, vertex_count));
 
 #ifdef ORIENT_BY_DEGREE
   // Order by degree ascending.
-  TIMED("vec_sort v_and_dvs", res = vec_sort(&v_and_dvs, compare_vertex_rank));
+  TIMED("vec_sort v_and_dvs", res = vec_sort(&dvvs, compare_edges));
   ON_ERROR(res, goto pre_csr_error);
 
   TIMED("remap_ids_by_degree",
-        res = remap_ids_by_degree(&edges, &v_and_dvs, vertex_count));
+        res = remap_ids_by_degree(&edges, &dvvs, vertex_count));
   ON_ERROR(res, goto pre_csr_error);
 
   TIMED("vec_sort by degree", res = vec_sort(&edges, compare_edges));
@@ -225,8 +218,8 @@ int main(int argc, char* argv[]) {
   double work = 0.0;
 
   for (size_t v = 0; v < vertex_count; v++) {
-    Edge* v_and_dv = vec_at(&v_and_dvs, v);
-    uint32_t d = v_and_dv->b;
+    Edge* dvv = vec_at(&dvvs, v);
+    uint32_t d = dvv->a;
 
     // The CSR stores only out-edges, so the row length is the oriented
     // out-degree d+(v).
@@ -266,7 +259,7 @@ int main(int argc, char* argv[]) {
 
   csr_drop(&csr);
 pre_csr_error:
-  vec_drop(&v_and_dvs);
+  vec_drop(&dvvs);
 pre_v_and_dvs_error:
   vec_drop(&edges);
 pre_edges_error:
